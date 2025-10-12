@@ -1,0 +1,549 @@
+{ "frames": [
+   {
+    "filename": "loader.png",
+    "frame": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 240, "y": 0, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 480, "y": 0, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 720, "y": 0, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 960, "y": 0, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1200, "y": 0, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1440, "y": 0, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1680, "y": 0, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 0, "y": 240, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 240, "y": 240, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 480, "y": 240, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 720, "y": 240, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 960, "y": 240, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1200, "y": 240, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1440, "y": 240, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1680, "y": 240, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 0, "y": 480, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 240, "y": 480, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 480, "y": 480, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 720, "y": 480, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 960, "y": 480, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1200, "y": 480, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1440, "y": 480, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1680, "y": 480, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 0, "y": 720, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 240, "y": 720, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 480, "y": 720, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 720, "y": 720, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 960, "y": 720, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1200, "y": 720, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1440, "y": 720, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1680, "y": 720, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 0, "y": 960, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 240, "y": 960, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 480, "y": 960, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 720, "y": 960, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 960, "y": 960, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1200, "y": 960, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1440, "y": 960, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1680, "y": 960, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 0, "y": 1200, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 240, "y": 1200, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 480, "y": 1200, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 720, "y": 1200, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 960, "y": 1200, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1200, "y": 1200, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1440, "y": 1200, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1680, "y": 1200, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 0, "y": 1440, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 240, "y": 1440, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 480, "y": 1440, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 720, "y": 1440, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 960, "y": 1440, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1200, "y": 1440, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1440, "y": 1440, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 1680, "y": 1440, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 0, "y": 1680, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 240, "y": 1680, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   },
+   {
+    "filename": "loader.png",
+    "frame": { "x": 480, "y": 1680, "w": 240, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 240, "h": 240 },
+    "sourceSize": { "w": 240, "h": 240 },
+    "duration": 55
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14.3-dev",
+  "image": "loader1-sheet.png",
+  "format": "RGBA8888",
+  "size": { "w": 1920, "h": 1920 },
+  "scale": "1",
+  "frameTags": [
+  ],
+  "layers": [
+   { "name": "Layer", "opacity": 255, "blendMode": "normal" }
+  ],
+  "slices": [
+  ]
+ }
+}

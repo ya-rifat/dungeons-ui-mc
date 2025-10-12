@@ -1,0 +1,190 @@
+{
+  "namespace": "pack_settings",
+
+  "screen@common.base_screen": {
+    "$screen_bg_content": "common.empty_panel",
+    "$screen_animations": [
+      "@manifest_validation.offset_in",
+      "@manifest_validation.offset_out",
+      "@manifest_validation.alpha_in",
+      "@manifest_validation.alpha_out"
+    ]
+  },
+
+  "main_screen_content": {
+    "$show_close_button": false,
+    "$show_custom_close_button": true,
+    "$use_custom_title_control": true,
+    "$custom_title_label": "server_form.title_label",
+    "$title_size": [ "100% - 15px", 15 ],
+    "$title_max_size": [ "100% - 15px", 15 ]
+  },
+
+  "pack_scroll_panel": {
+    "offset": [10, 15],
+    "$scroll_size": [ 5, "100% - 2px" ],
+    "$scrolling_pane_size": [ "100% - 20px", "100% - 30px" ]
+  },
+
+  "content_tiering_panel": {
+    "type": "stack_panel",
+    "size": [ "100%", "100%c" ],
+    "bindings": [
+      {
+        "binding_name": "#has_content_tiering",
+        "binding_name_override": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "whatever": {
+          "type": "label",
+          "text": "Choose subpack:",
+          "font_scale_factor": 1.5,
+          "font_type": "MinecraftTen",
+          "size": ["default", 20]
+        }
+      },
+      {
+        "slider_panel": {
+          "type": "panel",
+          "size": [ "100%", 20 ],
+          "controls": [
+            {
+              "content_tier_slider@common.slider": {
+                "size": [ "100%-16px", 8 ],
+                "$slider_box_size": [ 18, 18 ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [1, 0],
+                "$slider_select_on_hover": true,
+                "$slider_deselected_button": "button.menu_exit",
+                "layer": 1,
+
+                "$slider_name": "content_tier_slider",
+
+                "$slider_binding_type": "global",
+                "$slider_value_binding_name": "#content_tier_value",
+
+                "$slider_steps_binding_type": "global",
+                "$slider_steps_binding_name": "#content_tier_steps",
+
+                "$slider_enabled_binding_type": "global",
+                "$slider_enabled_binding_name": "#has_content_tiering",
+
+                "$slider_tts_text_value": "#content_tier_slider_text_value"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "spacer": {
+          "type": "panel",
+          "size": [0, 5]
+        }
+      },
+      {
+        "whatever1": {
+          "type": "label",
+          "text": "Pack information:",
+          "font_scale_factor": 1.5,
+          "font_type": "MinecraftTen",
+          "size": ["default", 20]
+        }
+      },
+      {
+        "label_panel": {
+          "type": "panel",
+          "size": [ "100%", "100%c+2px" ],
+          "controls": [
+            {
+              "content_tier_label": {
+                "type": "label",
+                "text": "#text",
+                "color": "$body_text_color",
+                "size": [ "100%-8px", "default" ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [ 4, 2 ],
+                "layer": 1,
+                "localize": false,
+                "bindings": [
+                  {
+                    "binding_name": "#content_tier_label",
+                    "binding_name_override": "#text"
+                  },
+                  {
+                    "binding_name": "#content_tier_supported",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "unsupported_content_tier_label": {
+                "type": "label",
+                "text": "#text",
+                "color": "$error_text_color",
+                "size": [ "100%-8px", "default" ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [ 4, 2 ],
+                "layer": 1,
+                "localize": false,
+                "bindings": [
+                  {
+                    "binding_name": "#content_tier_label",
+                    "binding_name_override": "#text"
+                  },
+                  {
+                    "binding_name": "#content_tier_supported"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not #content_tier_supported)",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "incompatible_label_panel": {
+          "type": "panel",
+          "size": [ "100%", "100%c+2px" ],
+          "controls": [
+            {
+              "label": {
+                "type": "label",
+                "text": "#text",
+                "color": "$error_text_color",
+                "anchor_from": "bottom_left",
+                "anchor_to": "bottom_left",
+                "layer": 1,
+                "size": [ "100%-8px", "default" ],
+                "offset": [ 4, -2 ],
+                "bindings": [
+                  {
+                    "binding_name": "#content_tier_supported"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not #content_tier_supported)",
+                    "target_property_name": "#visible"
+                  },
+                  {
+                    "binding_name": "#incompatible_reason",
+                    "binding_name_override": "#text"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

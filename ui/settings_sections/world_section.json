@@ -1,0 +1,44 @@
+{
+  "selector_pane_content/game_button": {
+    "$toggle_group_forced_index": 101 //:)
+  },
+
+  "game_section": {
+    "$slider_size_section": [280, 16],
+    "$dropdown_size_section": [280, 20],
+    "$option_info_label_with_image_texture": "",
+    "$option_text_edit_control_with_button_size": [ 280, 18 ],
+    "$option_text_edit_control_size": [ 280, 18 ],
+    "size": ["95%", "100%c"]
+  },
+
+  "game_section/option_dropdown_3": {
+    "$label_offset": [0, 4]
+  },
+
+  "game_section/level_seed_selector": {
+    "$label_offset": [0, 2]
+  },
+
+  "game_section/player_sleep_percentage_slider": {
+    "$has_option_description": false
+  },
+
+  "game_section/random_tick_speed": {
+    "$button_text": "reset"
+  },
+
+  "multiplayer_section": {
+    "size": ["95%", "100%c"]
+  },
+
+  "level_texture_pack_section": {
+    "size": ["95%", "100%c"],
+    "$section_id": "world_rp"
+  },
+
+  "addon_section": {
+    "size": ["95%", "100%c"],
+    "$section_id": "world_bp"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "keyboard_and_mouse_section": {
+    "size": [ "95%", "100%c" ],
+    "$slider_size_section": [300, 16]
+  },
+
+  "controller_section": {
+    "$slider_size_section": [300, 16],
+    "size": [ "95%", "100%c" ]
+  },
+
+  "touch_section": {
+    "$slider_size_section": [300, 16],
+    "$dropdown_size_section": [300, 16],
+    "size": [ "95%", "100%c" ]
+  },
+
+  "touch_section/common_touch_settings/control_scheme_section/image_and_button/scheme_button_section/caption/selected_label": {
+    "font_scale_factor": 1
+  },
+
+  "touch_section/common_touch_settings/control_scheme_section/image_and_button/scheme_button_section/caption/selected_control": {
+    "font_scale_factor": 1
+  },
+
+  "touch_section/common_touch_settings/joystick_visibility_dropdown": {
+    "$dropdown_scroll_content_size": [ "100%", "300%" ]
+  },
+
+  "touch_section/common_touch_settings/sneak_dropdown": {
+    "$dropdown_scroll_content_size": [ "100%", "200%" ]
+  },
+
+  "binding_button": {
+    "$button_offset": [ 0, -0.5 ],
+    "$button_pressed_offset": [ 0, -0.5 ],
+    "$default_button_texture": "textures/dui/toggles/settings_toggle",
+    "$hover_button_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$pressed_button_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$default_state_border_visible": false,
+    "$hover_state_border_visible": false,
+    "$pressed_state_border_visible": false
+  },
+
+  "binding_button_content/default_label": {
+    "color": [1, 1, 1]
+  },
+
+  "image_binding_button": {
+    "$button_offset": [ 0, -0.5 ],
+    "$button_pressed_offset": [ 0, -0.5 ],
+    "$default_button_texture": "textures/dui/toggles/settings_toggle",
+    "$hover_button_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$pressed_button_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$default_state_border_visible": false,
+    "$hover_state_border_visible": false,
+    "$pressed_state_border_visible": false
+  },
+
+  "reset_binding_button": {
+    "$image_offset": [0, 1],
+    "$button_content_offset": [ 0, 1 ],
+    "$default_glyph_color": [1, 1, 1],
+    "$default_button_texture": "textures/dui/buttons/primary_button",
+    "$hover_button_texture": "textures/dui/buttons/primary_button_hover",
+    "$pressed_button_texture": "textures/dui/buttons/primary_button_hover",
+    "$border_visible": false
+  },
+
+  "keymapping_item_parent": {
+    "size": [ "100%", "100%c" ]
+  },
+
+  "keymapping_item": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "layer": 1,
+    "size": [ "100%", 30 ],
+    "controls": [
+      {
+        "front_spacer": {
+          "type": "panel",
+          "size": [50, "100%"],
+          "controls": [
+            {
+              "req_image": {
+                "type": "image",
+                "size": [7, 7],
+                "anchor_from": "right_middle",
+                "anchor_to": "right_middle",
+                "offset": [-5, 0],
+                "texture": "textures/dui/required"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "option_info_label_control": {
+          "type": "panel",
+          "size": [ "35%", "100%" ],
+          "controls": [
+            {
+              "keymapping_label_control": {
+                "type": "label",
+                "color": "$generic_button_text_color",
+                "size": [ "100% - 4px", "default" ],
+                "font_type": "smooth",
+                "layer": 1,
+                "text": "#keymapping_name",
+                "bindings": [
+                  {
+                    "binding_name": "#keymapping_name",
+                    "binding_type": "collection",
+                    "binding_collection_name": "$keymapping_collection"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "keymapping_button_0@binding_button": {
+          "$border_visible": false,
+          "$button_tts_header": "#audible_keymapping_name",
+          "size": [ "fill", "100%" ],
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "$keymapping_collection"
+            },
+            {
+              "binding_name": "#audible_keymapping_name",
+              "binding_type": "collection",
+              "binding_collection_name": "$keymapping_collection"
+            }
+          ]
+        }
+      },
+      {
+        "keymapping_button_1@controls_section.reset_binding_button": {
+          "size": [ 26, 26 ],
+          "$pressed_button_name": "button.reset_binding",
+          "$button_tts_header": "accessibility.settings.reset",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "$keymapping_collection"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "gamepad_mapping_item": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "layer": 1,
+    "size": [ "100%", 30 ],
+    "controls": [
+      {
+        "front_spacer": {
+          "type": "panel",
+          "size": [50, "100%"],
+          "controls": [
+            {
+              "req_image": {
+                "type": "image",
+                "size": [7, 7],
+                "anchor_from": "right_middle",
+                "anchor_to": "right_middle",
+                "offset": [-5, 0],
+                "texture": "textures/dui/required"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "option_info_label_control": {
+          "type": "panel",
+          "size": [ "35%", "100%" ],
+          "controls": [
+            {
+              "keymapping_label_control": {
+                "type": "label",
+                "color": "$generic_button_text_color",
+                "size": [ "100% - 4px", "default" ],
+                "font_type": "smooth",
+                "layer": 1,
+                "text": "#keymapping_name",
+                "bindings": [
+                  {
+                    "binding_name": "#keymapping_name",
+                    "binding_type": "collection",
+                    "binding_collection_name": "$keymapping_collection"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "keymapping_button_0@controls_section.image_binding_button": {
+          "$button_tts_header": "#audible_keymapping_name",
+          "size": [ "fill", "100%" ],
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "$keymapping_collection"
+            },
+            {
+              "binding_name": "#audible_keymapping_name",
+              "binding_type": "collection",
+              "binding_collection_name": "$keymapping_collection"
+            }
+          ]
+        }
+      },
+      {
+        "keymapping_button_1@controls_section.reset_binding_button": {
+          "size": [ 26, 26 ],
+          "$pressed_button_name": "button.reset_binding",
+          "$button_tts_header": "accessibility.settings.reset",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "$keymapping_collection"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

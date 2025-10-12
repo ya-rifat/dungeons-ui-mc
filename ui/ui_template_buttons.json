@@ -1,0 +1,11 @@
+{
+  "new_ui_binding_button_label": {
+    "$button_shadow_custom|default": false,
+    "shadow": "$button_shadow_custom"
+  },
+
+  "new_ui_form_fitting_button_panel/border": {
+    "$button_border_alpha_custom|default": 1,
+    "alpha": "$button_border_alpha_custom"
+  }
+}

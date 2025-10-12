@@ -1,0 +1,302 @@
+{
+  "namespace": "content_log_history",
+
+  "content_log_history_panel": {
+    "controls": [
+      {
+        "content_log_history_dialog": {
+          "type": "panel",
+          "$child_control": "content_log_history.main_stack_panel",
+          "$button_panel": "content_log_history.horizontal_button_stack_panel",
+          "size": [ "100%", "100%" ],
+          "controls": [
+            {
+              "background@dungeons_common.default_dungeons_background": {}
+            },
+            {
+              "version@dungeons_common.smooth_grey_text": {
+                "$text": "Dungeons UI v - 0.1",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [45, 30]
+              }
+            },
+            {
+              "settings_title@dungeons_common.colored_mcTen_label": {
+                "$text": "contentlog.history.title",
+                "$font_scale_factor": 2.5,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [45, 40]
+              }
+            },
+            {
+              "close_button@dungeons_common.close_button_common": {
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [-25, 25],
+                "layer": 5
+              }
+            },
+            {
+              "child_control@$child_control": {}
+            },
+            {
+              "button_stack@$button_panel": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "horizontal_button_stack_panel": {
+    "anchor_from": "bottom_right",
+    "anchor_to": "bottom_right",
+    "offset": [-25, -25],
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": ["100%c", "100%cm"],
+    "controls": [
+      {
+        "clipboard_button@content_log_history.clipboard_button": {}
+      },
+      {
+        "spacer": {
+          "type": "panel",
+          "size": [5, 0]
+        }
+      },
+      {
+        "clear_button@content_log_history.clear_button": {}
+      }
+    ]
+  },
+
+  "clipboard_button@dungeons_common.primary_button": {
+    "size": [ 140, 30 ],
+    "$pressed_button_name": "button.copy_to_clipboard",
+    "$button_content_panel": "content_log_history.clipboard_icon_wrapper"
+  },
+
+  "clipboard_icon": {
+    "size": [ 9, 11 ]
+  },
+
+  "clipboard_icon_wrapper": {
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "size": ["100%c", "100%c"],
+    "controls": [
+      {
+        "stack_panel": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": ["100%c", "100%cm"],
+          "controls": [
+            {
+              "icon@content_log_history.clipboard_icon": {}
+            },
+            {
+              "offset": {
+                "type": "panel",
+                "size": [ 4, 0 ]
+              }
+            },
+            {
+              "label": {
+                "type": "label",
+                "text": "contentlog.history.copyToClipboard",
+                "shadow": true,
+                "color": [1, 1, 1]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "clear_button@dungeons_common.primary_button": {
+    "$button_color": "_red",
+    "size": [ 140, 30 ],
+    "$pressed_button_name": "button.clear",
+    "$button_content_panel": "content_log_history.clear_icon_wrapper"
+  },
+
+  "clear_icon": {
+    "size": [ 11, 11 ]
+  },
+
+  "clear_icon_wrapper": {
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "size": ["100%c", "100%c"],
+    "controls": [
+      {
+        "stack_panel": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": ["100%c", "100%cm"],
+          "controls": [
+            {
+              "icon@content_log_history.clear_icon": {}
+            },
+            {
+              "offset": {
+                "type": "panel",
+                "size": [ 4, 0 ]
+              }
+            },
+            {
+              "label": {
+                "type": "label",
+                "layer": 5,
+                "shadow": true,
+                "text": "contentlog.history.clear",
+                "color": [1, 1, 1]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "content_log_message": {
+    "size": [ "fill", "default" ],
+    "bindings": [
+      {
+        "binding_type": "collection",
+        "binding_name": "#content_log_text",
+        "binding_collection_name": "content_log_message"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#content_log_text - '[warning]' - '[error]' - '[inform]' - '[verbose]')",
+        "target_property_name": "#text"
+      }
+    ]
+  },
+
+  "content_log_message_panel": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [ "100%", "100%cm" ],
+    "controls": [
+      {
+        "log_type_panel": {
+          "type": "panel",
+          "size": [110, "100%sm"],
+          "controls": [
+            {
+              "text_bindings": {
+                "type": "panel",
+                "size": [0, 0],
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_name": "#content_log_text",
+                    "binding_name_override": "#text",
+                    "binding_collection_name": "content_log_message"
+                  }
+                ]
+              }
+            },
+            {
+              "warning@dungeons_common.tag": {
+                "$tag_text": "Warning",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [10, -5],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "text_bindings",
+                    "source_property_name": "(not (#text - '[warning]-' = #text))",
+                    "target_property_name": "#visible",
+                    "resolve_sibling_scope": true
+                  }
+                ]
+              }
+            },
+            {
+              "error@dungeons_common.tag": {
+                "$tag_text": "Error",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "$tag_text_color": [1, 1, 1],
+                "$tag_bg_color": [0.8, 0.3, 0.35],
+                "offset": [10, -5],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "text_bindings",
+                    "source_property_name": "(not (#text - '[error]-' = #text))",
+                    "target_property_name": "#visible",
+                    "resolve_sibling_scope": true
+                  }
+                ]
+              }
+            },
+            {
+              "info@dungeons_common.tag": {
+                "$tag_text": "Information",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [10, -5],
+                "$tag_text_color": [1, 1, 1],
+                "$tag_bg_color": [0.25, 0.55, 0.3],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "text_bindings",
+                    "source_property_name": "(not (#text - '[inform]-' = #text))",
+                    "target_property_name": "#visible",
+                    "resolve_sibling_scope": true
+                  }
+                ]
+              }
+            },
+            {
+              "verbose@dungeons_common.tag": {
+                "$tag_text": "Verbose",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [10, -5],
+                "$tag_text_color": [0, 0, 0],
+                "$tag_bg_color": [1, 1, 1],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "text_bindings",
+                    "source_property_name": "(not (#text - '[verbose]-' = #text))",
+                    "target_property_name": "#visible",
+                    "resolve_sibling_scope": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "content_log_message@content_log_history.content_log_message": {}
+      }
+    ]
+  },
+
+  "main_stack_panel": {
+    "offset": [0, 10],
+    "size": [ "90%", "65%" ]
+  },
+
+  "content_log_history_screen": {
+    "$screen_animations": [
+      "@common.screen_exit_animation_push_fade",
+      "@common.screen_exit_animation_pop_fade",
+      "@common.screen_entrance_animation_push_fade",
+      "@common.screen_entrance_animation_pop_fade"
+    ]
+  }
+}

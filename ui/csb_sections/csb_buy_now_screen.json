@@ -1,0 +1,8 @@
+{
+  "namespace": "csb_buy",
+
+  "button_text": {
+    "color": [1, 1, 1],
+    "font_type": "default"
+  }
+}

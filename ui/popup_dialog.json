@@ -1,0 +1,363 @@
+{
+  "namespace": "popup_dialog",
+
+  "offset_in": {
+    "anim_type": "offset",
+    "easing": "out_circ",
+    "from": [0, -30], 
+    "to": [0, 0],
+    "duration": 0.25
+  },
+
+  "alpha_in": {
+    "anim_type": "alpha",
+    "easing": "out_circ",
+    "from": 0,
+    "to": 1,
+    "duration": 0.25
+  },
+
+  "popup_dialog": {
+    "anims": [
+      "@popup_dialog.offset_in",
+      "@popup_dialog.alpha_in"
+    ]
+  },
+
+  "form_fit_screen_with_title_and_close/panel_content": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "close_button@dungeons_common.close_button": {
+              "$pressed_button_name": "$popup_dialog_escape_button_name"
+            }
+          }
+        ]
+      }
+    ]
+  },
+
+  "form_fit_screen_with_title_and_close/panel_content/header/header_content": {
+    "color": [1, 1, 1],
+    "offset": [0, 7],
+    "font_scale_factor": 1.5
+  },
+
+  "popup_dialog_button@dungeons_common.primary_button": {
+    "layer": 101,
+    "size": [ "40%", "20%" ]
+  },
+
+  "popup_dialog_button_with_binding@dungeons_common.primary_button": {
+    "layer": 101,
+    "size": [ "40%", "20%" ]
+  },
+
+  "form_fit_modal_dialog_popup": {
+    "anims": [
+      "@popup_dialog.offset_in",
+      "@popup_dialog.alpha_in"
+    ]
+  },
+
+  "modal_dialog_popup": {
+    "anims": [
+      "@popup_dialog.offset_in",
+      "@popup_dialog.alpha_in"
+    ],
+    "variables": [
+      {
+        "requires": "$three_buttons_visible",
+        "$modal_screen_size": [ 240, 260 ],
+        "$dialog_background_override": "dialog_background_hollow_6",
+        "$button_panel": "popup_dialog.three_buttons_panel",
+        "$modal_panel_label_size": [ "100% - 16px", "100% - 153px" ]
+      },
+      {
+        "requires": "$two_buttons_checkbox_visible",
+        "$modal_screen_size": [ 240, 160 ],
+        "$dialog_background_override": "dialog_background_hollow_6",
+        "$button_panel": "popup_dialog.two_buttons_checkbox_panel",
+        "$modal_panel_label_size": [ "100% - 16px", "100% - 153px" ]
+      },
+      {
+        "requires": "$destructive_three_buttons_visible",
+        "$modal_screen_size": [ 240, 260 ],
+        "$dialog_background_override": "dialog_background_hollow_6",
+        "$button_panel": "popup_dialog.destructive_three_buttons_panel",
+        "$modal_panel_label_size": [ "100% - 16px", "100% - 153px" ]
+      },
+      {
+        "requires": "$two_buttons_visible",
+        "$modal_screen_size": [ 325, 150 ],
+        "$dialog_background_override": "dialog_background_hollow_1",
+        "$button_panel": "popup_dialog.two_buttons_panel",
+        "$modal_panel_label_size": [ "100% - 16px", "100% - 90px" ]
+      },
+      {
+        "requires": "$destructive_two_buttons_visible",
+        "$modal_screen_size": [ 325, 150 ],
+        "$dialog_background_override": "dialog_background_hollow_1",
+        "$button_panel": "popup_dialog.destructive_two_buttons_panel",
+        "$modal_panel_label_size": [ "100% - 16px", "100% - 90px" ]
+      },
+      {
+        "requires": "$single_button_visible",
+        "$modal_screen_size": [ 225, 150 ],
+        "$dialog_background_override": "dialog_background_hollow_2",
+        "$button_panel": "popup_dialog.single_button_panel",
+        "$modal_panel_label_size": [ "100% - 16px", "100% - 90px" ]
+      },
+      {
+        "requires": "$single_button_checkbox_visible",
+        "$modal_screen_size": [ 325, 150 ],
+        "$dialog_background_override": "dialog_background_hollow_1",
+        "$button_panel": "popup_dialog.single_button_checkbox_panel",
+        "$modal_panel_label_size": [ "100% - 16px", "100% - 90px" ]
+      },
+      {
+        // not done
+        "requires": "$no_buttons_visible",
+        "$modal_screen_size": [ 214, 100 ],
+        "$dialog_background_override": "dialog_background_hollow_3",
+        "$button_panel": "common.empty_panel",
+        "$modal_panel_label_size": [ "100% - 16px", "100% - 28px" ]
+      }
+    ]
+  },
+
+  "modal_label_panel": {
+    "$scrolling_pane_size": [ "100% - 20px", "100% - 4px" ],
+    "$scrolling_pane_offset": [ 15, 0 ],
+    "$scroll_size": [ 5, "100% - 4px" ]
+  },
+
+  "modal_title_text": {
+    "$title_text_offset|default": [ 0, 14 ],
+    "$title_text_anchor|default": "top_middle",
+    "$title_text_alignment|default": "center",
+    "font_scale_factor": 1.5,
+    "color": [1, 1, 1]
+  },
+
+  "modal_label_text/text": {
+    "font_scale_factor": 1.2
+  },
+
+  "modal_label_text/padding": {
+    "size": [0, 0]
+  },
+
+  "modal_label_text": {
+    "offset": [0, 0]
+  },
+
+  "modal_dialog_with_buttons": {
+    "controls": [
+      {
+        "background_with_buttons@common.common_panel": {
+          "$dialog_background": "$dialog_background_override",
+          "$fill_alpha": 0.3
+        }
+      },
+      { "title@popup_dialog.modal_title_text": {} },
+      {
+        "text@popup_dialog.modal_label_panel": {
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [ 0, 38 ],
+          "size": "$modal_panel_label_size"
+        }
+      },
+      {
+        "button_panel@$button_panel": {}
+      }
+    ]
+  },
+
+  "modal_left_button@dungeons_common.primary_button": {
+    "anchor_to": "top_middle",
+    "anchor_from": "top_middle",
+    "size": [ "100%", "50%-1px" ],
+    "$pressed_button_name": "$popup_dialog_left_button_name",
+    "$button_text": "#modal_left_button_text",
+    "$left_focus_number|default": 0,
+    "default_focus_precedence": "$left_focus_number"
+  },
+
+  "modal_rightcancel_button@dungeons_common.primary_button": {
+    "anchor_to": "bottom_middle",
+    "anchor_from": "bottom_middle",
+    "size": [ "100%", "50%-1px" ],
+    "$pressed_button_name": "$popup_dialog_rightcancel_button_name",
+    "$button_text": "#modal_rightcancel_button_text",
+    "$right_focus_number|default": 1,
+    "default_focus_precedence": "$right_focus_number"
+  },
+
+  "modal_middle_button@dungeons_common.primary_button": {
+    "anchor_to": "center",
+    "anchor_from": "center",
+    "size": [ "100%", "50%-1px" ],
+    "$pressed_button_name": "$popup_dialog_middle_button_name",
+    "$button_text": "#modal_middle_button_text",
+    "$middle_focus_number|default": 0,
+    "default_focus_precedence": "$middle_focus_number"
+  },
+
+  "modal_checkbox_button/header_description_stack_panel/buffer_panel/label": {
+    "color": [1, 1, 1]
+  },
+
+  "three_buttons_panel": {
+    "size": [ "100%-50px", 90 ],
+    "offset": [ 0, -20 ],
+    "controls": [
+      {
+        "left@popup_dialog.modal_left_button": {
+          "size": [ "100%", 28 ]
+        }
+      },
+      {
+        "middle@popup_dialog.modal_middle_button": {
+          "size": [ "100%", 28 ]
+        }
+      },
+      {
+        "right@popup_dialog.modal_rightcancel_button": {
+          "size": [ "100%", 28 ]
+        }
+      }
+    ]
+  },
+
+  "two_buttons_checkbox_panel": {
+    "size": [ "100%-50px", 90 ],
+    "offset": [ 0, -20 ],
+    "controls": [
+      {
+        "left@popup_dialog.modal_left_button": {
+          "size": [ "100%", 28 ]
+        }
+      },
+      {
+        "middle@popup_dialog.modal_middle_button": {
+          "size": [ "100%", 28 ]
+        }
+      },
+      {
+        "checkbox@popup_dialog.modal_checkbox_button": {
+          "size": [ "100%", 28 ]
+        }
+      }
+    ]
+  },
+
+  "destructive_three_buttons_panel": {
+    "size": [ "100%-50px", 90 ],
+    "offset": [ 0, -20 ],
+    "controls": [
+      {
+        "left@popup_dialog.modal_left_button": {
+          "size": [ "100%", 28 ]
+        }
+      },
+      {
+        "middle@popup_dialog.modal_middle_button": {
+          "size": [ "100%", 28 ]
+        }
+      },
+      {
+        "right@popup_dialog.modal_rightcancel_button": {
+          "size": [ "100%", 28 ]
+        }
+      }
+    ]
+  },
+
+  "two_buttons_panel": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [ "100%-45px", 30 ],
+    "offset": [ 0, -20 ],
+    "controls": [
+      {
+        "left@popup_dialog.modal_left_button": {
+          "size": ["fill", "100%"]
+        }
+      },
+      {
+        "spacer": {
+          "type": "panel",
+          "size": [8, 0]
+        }
+      },
+      {
+        "right@popup_dialog.modal_rightcancel_button": {
+          "size": ["fill", "100%"]
+        }
+      }
+    ]
+  },
+
+  "single_button_panel": {
+    "size": [ "100%-45px", 30 ],
+    "offset": [ 0, -20 ],
+    "controls": [
+      { "left@popup_dialog.modal_middle_button": { "size": [ "100%", "100%" ] } }
+    ]
+  },
+
+  "single_button_checkbox_panel": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [ "100%-45px", 30 ],
+    "offset": [ 0, -20 ],
+    "controls": [
+      {
+        "left@popup_dialog.modal_left_button": {
+          "size": ["fill", "100%"]
+        }
+      },
+      {
+        "spacer": {
+          "type": "panel",
+          "size": [8, 0]
+        }
+      },
+      {
+        "checkbox@popup_dialog.modal_checkbox_button": {
+          "size": [80, "100%"]
+        }
+      }
+    ]
+  },
+
+  "destructive_two_buttons_panel": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [ "100%-45px", 30 ],
+    "offset": [ 0, -20 ],
+    "controls": [
+      {
+        "left@popup_dialog.modal_left_button": {
+          "size": ["fill", "100%"]
+        }
+      },
+      {
+        "spacer": {
+          "type": "panel",
+          "size": [8, 0]
+        }
+      },
+      {
+        "right@popup_dialog.modal_rightcancel_button": {
+          "size": ["fill", "100%"]
+        }
+      }
+    ]
+  }
+}

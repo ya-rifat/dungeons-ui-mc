@@ -1,0 +1,70 @@
+{
+  "namespace": "host_options",
+
+  "host_image_panel": {
+    "type": "panel",
+    "size": [ "100%", "100%" ],
+    "controls": [
+      {
+        "host_image": {
+          "type": "label",
+          "text": "/"
+        }
+      }
+    ]
+  },
+
+  "host_main_button@dungeons_common.primary_button": {
+    "$default_button_texture": "",
+    "$pressed_button_offset": [0, 0],
+    "$hover_button_texture": "textures/ui/White",
+    "$pressed_button_texture": "textures/ui/White",
+    "$hover_button_alpha": 0.5,
+    "$pressed_button_alpha": 0.5,
+    "$pressed_button_name": "button.host_toggle",
+    "anchor_from": "bottom_right",
+    "anchor_to": "bottom_right",
+    "size": [ 18, 18 ],
+    "$focus_id": "host_main_button_focus_id",
+    "$button_content_panel": "host_options.host_image_panel",
+    "bindings": [
+      {
+        "binding_name": "#cheats_on",
+        "binding_name_override": "#visible"
+      },
+      {
+        "binding_name": "#host_main_button_focus_override_up",
+        "binding_name_override": "#focus_change_up"
+      },
+      {
+        "binding_name": "#host_main_button_focus_override_down",
+        "binding_name_override": "#focus_change_down"
+      }
+    ]
+  },
+
+  "scrolling_panel/background": {
+    "texture": "",
+    "size": [ "100% + 4px", "100%" ]
+  },
+
+  "host_panel": {
+    "offset": [ 5, -35 ],
+    "$default_text_color": [1, 1, 1],
+    "$button_label_shadow": true,
+    "$border_visible": false,
+    "$default_checked_text_color": [1, 1, 1],
+    "$hover_checked_text_color": [1, 1, 1],
+    "$default_state_border_visible": false,
+    "$hover_state_border_visible": false,
+    "$default_border_visible": false,
+    "$hover_border_visible": false,
+    "$default_texture": "textures/dui/buttons/primary_button",
+    "$pressed_no_hover_texture": "textures/dui/buttons/primary_button_hover",
+    "$hover_texture": "textures/dui/buttons/primary_button",
+    "$pressed_texture": "textures/dui/buttons/primary_button_hover",
+    "$default_button_texture": "textures/dui/buttons/primary_button",
+    "$hover_button_texture": "textures/dui/buttons/primary_button_hover",
+    "$pressed_button_texture": "$hover_button_texture"
+  }
+}

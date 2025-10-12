@@ -1,0 +1,7 @@
+{
+  "namespace": "permissions",
+
+  "permission_level_dropdown_state_content/label_panel/label": {
+    "max_size": ["100%", "default"]
+  }
+}

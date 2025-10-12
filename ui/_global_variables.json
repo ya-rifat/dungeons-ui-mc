@@ -1,0 +1,15 @@
+{
+  //config options
+  "$world_loading_background": "loading_1",
+
+
+
+
+
+  //not recommended to modify these
+  "$settings_primary_color": [0.8, 0.8, 0.8],
+  
+  "$dropdown_radio_background_unchecked_color": [ 0, 0, 0, 0 ],
+  "$dropdown_radio_background_checked_color": [ 0.29, 0.28, 0.29 ],
+  "$dropdown_radio_background_hover_color": [ 0.45, 0.45, 0.45 ]
+}

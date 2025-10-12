@@ -1,0 +1,160 @@
+{
+  "namespace": "server_form",
+
+  "third_party_server_screen": {
+    "$screen_animations": [
+      "@server_form.offset_anim_in",
+      "@server_form.alpha_anim_in",
+      "@server_form.offset_anim_out",
+      "@server_form.alpha_anim_out"
+    ],
+    "$background_animations": [
+      "@server_form.offset_anim_in",
+      "@server_form.alpha_anim_in",
+      "@server_form.offset_anim_out",
+      "@server_form.alpha_anim_out"
+    ]
+  },
+
+  "main_screen_content": {
+    "size": ["100%", "100%"]
+  },
+
+  "offset_anim_in": {
+    "anim_type": "offset",
+    "from": [0, -30],
+    "to": [0, 0],
+    "duration": 0.2,
+    "easing": "out_circ"
+  },
+
+  "offset_anim_out": {
+    "anim_type": "offset",
+    "from": [0, 0],
+    "to": [0, 30],
+    "duration": 0.2,
+    "easing": "out_circ",
+    "play_event": "screen.exit_pop",
+    "end_event": "screen.exit_end"
+  },
+
+  "alpha_anim_in": {
+    "anim_type": "alpha",
+    "from": 0, 
+    "to": 1,
+    "duration": 0.2,
+    "easing": "out_circ"
+  },
+
+  "alpha_anim_out": {
+    "anim_type": "alpha",
+    "from": 1, 
+    "to": 0,
+    "duration": 0.2,
+    "easing": "out_circ",
+    "play_event": "screen.exit_pop",
+    "end_event": "screen.exit_end"
+  },
+
+  "title_label": {
+    "type": "label",
+    "size": [ "default", 15 ],
+    "$title_max_size|default": [ "default", 15 ],
+    "max_size": "$title_max_size",
+    "color": [1, 1, 1],
+    "font_scale_factor": 1.5,
+    "text": "$text_name",
+    "layer": 4,
+    "shadow": false,
+    "property_bag": {
+      "#tts_dialog_title": "$text_name"
+    },
+    "bindings": [
+      {
+        "binding_type": "$title_text_binding_type",
+        "binding_condition": "$title_binding_condition",
+        "binding_name": "$text_name",
+        "binding_name_override": "$text_name"
+      },
+      {
+        "binding_type": "global",
+        "binding_condition": "once",
+        "binding_name": "#tts_dialog_title"
+      }
+    ]
+  },
+
+  "long_form": {
+    "$use_custom_title_control": true,
+    "$custom_title_label": "server_form.title_label",
+    "$title_size": [ "100% - 15px", 15 ],
+    "$title_max_size": [ "100% - 15px", 15 ],
+    "$show_close_button": false,
+    "$show_custom_close_button": true,
+    "max_size": [240, 260],
+    "size": [240, "100% - 40px"]
+  },
+
+  "long_form_panel": {
+    "size": ["95%", "90%"],
+    "offset": ["2.5%", "5%"]
+  },
+
+  "dynamic_button": {
+    "size": ["100%", 34],
+    "$default_button_texture": "textures/dui/buttons/primary_button",
+    "$hover_button_texture": "textures/dui/buttons/primary_button_hover",
+    "$pressed_button_texture": "$hover_button_texture",
+    "$border_visible": false,
+    "$default_text_color": [1, 1, 1],
+    "$button_shadow_custom": true
+  },
+
+  "custom_form_scrolling_content/submit_button": {
+    "$default_button_texture": "textures/dui/buttons/primary_button",
+    "$hover_button_texture": "textures/dui/buttons/primary_button_hover",
+    "$pressed_button_texture": "$hover_button_texture",
+    "$border_visible": false,
+    "$default_text_color": [1, 1, 1],
+    "$button_shadow_custom": true
+  },
+
+  "custom_form": {
+    "$use_custom_title_control": true,
+    "$custom_title_label": "server_form.title_label",
+    "$title_size": [ "100% - 15px", 15 ],
+    "$title_max_size": [ "100% - 15px", 15 ],
+    "$show_close_button": false,
+    "$show_custom_close_button": true,
+    "max_size": [240, 260],
+    "size": [240, "100% - 40px"]
+  },
+
+  "custom_form_panel": {
+    "size": ["95%", "90%"],
+    "offset": ["2.5%", "5%"]
+  },
+
+  "custom_toggle": {
+    "$server_form_layout": true
+  },
+
+  "custom_slider": {
+    "$server_form_layout": true
+  },
+
+  "custom_step_slider": {
+    "$server_form_layout": true
+  },
+
+  "custom_dropdown": {
+    "$control_offset_form": [0, 0],
+    "$dropdown_size_section": ["100% - 15px", 18],
+    "$server_form_layout": true
+  },
+
+  "custom_input": {
+    "$control_offset_form": [0, 0],
+    "$server_form_layout": true
+  }
+}

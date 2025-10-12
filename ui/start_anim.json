@@ -1,0 +1,750 @@
+{
+  "namespace": "start_anim",
+
+  "frame": {
+    "type": "image",
+    "keep_ratio": false,
+    "bindings": [
+      {
+        "binding_name": "#collection_index",
+        "binding_type": "collection_details",
+        "binding_collection_name": "animation_collection"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "('textures/start_anim/frame_' + #collection_index)",
+        "target_property_name": "#texture"
+      }
+    ]
+  },
+
+  "background_animation": {
+    "size": ["1400%", "1000%"],
+    "type": "grid",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "grid_dimensions": [14, 10],
+    "offset": "@start_anim.frame_0",
+
+    "grid_item_template": "start_anim.frame",
+    "$frame_time|default": 0.05,
+    "collection_name": "animation_collection",
+    "property_bag": {
+      "#frames": 140
+    },
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_property_name": "#frames",
+        "target_property_name": "#maximum_grid_items"
+      }
+    ]
+  },
+
+  "start_anim_base": {
+    "anim_type": "offset",
+    "duration": "$frame_time",
+    "from": "$frame_offset",
+    "to": "$frame_offset"
+  },
+
+  "frame_0@start_anim.start_anim_base": {
+    "$frame_offset": ["0%", "0%"],
+    "next": "@start_anim.frame_1"
+  },
+
+  "frame_1@start_anim.start_anim_base": {
+    "$frame_offset": ["-100%", "0%"],
+    "next": "@start_anim.frame_2"
+  },
+
+  "frame_2@start_anim.start_anim_base": {
+    "$frame_offset": ["-200%", "0%"],
+    "next": "@start_anim.frame_3"
+  },
+
+  "frame_3@start_anim.start_anim_base": {
+    "$frame_offset": ["-300%", "0%"],
+    "next": "@start_anim.frame_4"
+  },
+
+  "frame_4@start_anim.start_anim_base": {
+    "$frame_offset": ["-400%", "0%"],
+    "next": "@start_anim.frame_5"
+  },
+
+  "frame_5@start_anim.start_anim_base": {
+    "$frame_offset": ["-500%", "0%"],
+    "next": "@start_anim.frame_6"
+  },
+
+  "frame_6@start_anim.start_anim_base": {
+    "$frame_offset": ["-600%", "0%"],
+    "next": "@start_anim.frame_7"
+  },
+
+  "frame_7@start_anim.start_anim_base": {
+    "$frame_offset": ["-700%", "0%"],
+    "next": "@start_anim.frame_8"
+  },
+
+  "frame_8@start_anim.start_anim_base": {
+    "$frame_offset": ["-800%", "0%"],
+    "next": "@start_anim.frame_9"
+  },
+
+  "frame_9@start_anim.start_anim_base": {
+    "$frame_offset": ["-900%", "0%"],
+    "next": "@start_anim.frame_10"
+  },
+
+  "frame_10@start_anim.start_anim_base": {
+    "$frame_offset": ["-1000%", "0%"],
+    "next": "@start_anim.frame_11"
+  },
+
+  "frame_11@start_anim.start_anim_base": {
+    "$frame_offset": ["-1100%", "0%"],
+    "next": "@start_anim.frame_12"
+  },
+
+  "frame_12@start_anim.start_anim_base": {
+    "$frame_offset": ["-1200%", "0%"],
+    "next": "@start_anim.frame_13"
+  },
+
+  "frame_13@start_anim.start_anim_base": {
+    "$frame_offset": ["-1300%", "0%"],
+    "next": "@start_anim.frame_14"
+  },
+
+  "frame_14@start_anim.start_anim_base": {
+    "$frame_offset": ["0%", "-100%"],
+    "next": "@start_anim.frame_15"
+  },
+
+  "frame_15@start_anim.start_anim_base": {
+    "$frame_offset": ["-100%", "-100%"],
+    "next": "@start_anim.frame_16"
+  },
+
+  "frame_16@start_anim.start_anim_base": {
+    "$frame_offset": ["-200%", "-100%"],
+    "next": "@start_anim.frame_17"
+  },
+
+  "frame_17@start_anim.start_anim_base": {
+    "$frame_offset": ["-300%", "-100%"],
+    "next": "@start_anim.frame_18"
+  },
+
+  "frame_18@start_anim.start_anim_base": {
+    "$frame_offset": ["-400%", "-100%"],
+    "next": "@start_anim.frame_19"
+  },
+
+  "frame_19@start_anim.start_anim_base": {
+    "$frame_offset": ["-500%", "-100%"],
+    "next": "@start_anim.frame_20"
+  },
+
+  "frame_20@start_anim.start_anim_base": {
+    "$frame_offset": ["-600%", "-100%"],
+    "next": "@start_anim.frame_21"
+  },
+
+  "frame_21@start_anim.start_anim_base": {
+    "$frame_offset": ["-700%", "-100%"],
+    "next": "@start_anim.frame_22"
+  },
+
+  "frame_22@start_anim.start_anim_base": {
+    "$frame_offset": ["-800%", "-100%"],
+    "next": "@start_anim.frame_23"
+  },
+
+  "frame_23@start_anim.start_anim_base": {
+    "$frame_offset": ["-900%", "-100%"],
+    "next": "@start_anim.frame_24"
+  },
+
+  "frame_24@start_anim.start_anim_base": {
+    "$frame_offset": ["-1000%", "-100%"],
+    "next": "@start_anim.frame_25"
+  },
+
+  "frame_25@start_anim.start_anim_base": {
+    "$frame_offset": ["-1100%", "-100%"],
+    "next": "@start_anim.frame_26"
+  },
+
+  "frame_26@start_anim.start_anim_base": {
+    "$frame_offset": ["-1200%", "-100%"],
+    "next": "@start_anim.frame_27"
+  },
+
+  "frame_27@start_anim.start_anim_base": {
+    "$frame_offset": ["-1300%", "-100%"],
+    "next": "@start_anim.frame_28"
+  },
+
+  "frame_28@start_anim.start_anim_base": {
+    "$frame_offset": ["0%", "-200%"],
+    "next": "@start_anim.frame_29"
+  },
+
+  "frame_29@start_anim.start_anim_base": {
+    "$frame_offset": ["-100%", "-200%"],
+    "next": "@start_anim.frame_30"
+  },
+
+  "frame_30@start_anim.start_anim_base": {
+    "$frame_offset": ["-200%", "-200%"],
+    "next": "@start_anim.frame_31"
+  },
+
+  "frame_31@start_anim.start_anim_base": {
+    "$frame_offset": ["-300%", "-200%"],
+    "next": "@start_anim.frame_32"
+  },
+
+  "frame_32@start_anim.start_anim_base": {
+    "$frame_offset": ["-400%", "-200%"],
+    "next": "@start_anim.frame_33"
+  },
+
+  "frame_33@start_anim.start_anim_base": {
+    "$frame_offset": ["-500%", "-200%"],
+    "next": "@start_anim.frame_34"
+  },
+
+  "frame_34@start_anim.start_anim_base": {
+    "$frame_offset": ["-600%", "-200%"],
+    "next": "@start_anim.frame_35"
+  },
+
+  "frame_35@start_anim.start_anim_base": {
+    "$frame_offset": ["-700%", "-200%"],
+    "next": "@start_anim.frame_36"
+  },
+
+  "frame_36@start_anim.start_anim_base": {
+    "$frame_offset": ["-800%", "-200%"],
+    "next": "@start_anim.frame_37"
+  },
+
+  "frame_37@start_anim.start_anim_base": {
+    "$frame_offset": ["-900%", "-200%"],
+    "next": "@start_anim.frame_38"
+  },
+
+  "frame_38@start_anim.start_anim_base": {
+    "$frame_offset": ["-1000%", "-200%"],
+    "next": "@start_anim.frame_39"
+  },
+
+  "frame_39@start_anim.start_anim_base": {
+    "$frame_offset": ["-1100%", "-200%"],
+    "next": "@start_anim.frame_40"
+  },
+
+  "frame_40@start_anim.start_anim_base": {
+    "$frame_offset": ["-1200%", "-200%"],
+    "next": "@start_anim.frame_41"
+  },
+
+  "frame_41@start_anim.start_anim_base": {
+    "$frame_offset": ["-1300%", "-200%"],
+    "next": "@start_anim.frame_42"
+  },
+
+  "frame_42@start_anim.start_anim_base": {
+    "$frame_offset": ["0%", "-300%"],
+    "next": "@start_anim.frame_43"
+  },
+
+  "frame_43@start_anim.start_anim_base": {
+    "$frame_offset": ["-100%", "-300%"],
+    "next": "@start_anim.frame_44"
+  },
+
+  "frame_44@start_anim.start_anim_base": {
+    "$frame_offset": ["-200%", "-300%"],
+    "next": "@start_anim.frame_45"
+  },
+
+  "frame_45@start_anim.start_anim_base": {
+    "$frame_offset": ["-300%", "-300%"],
+    "next": "@start_anim.frame_46"
+  },
+
+  "frame_46@start_anim.start_anim_base": {
+    "$frame_offset": ["-400%", "-300%"],
+    "next": "@start_anim.frame_47"
+  },
+
+  "frame_47@start_anim.start_anim_base": {
+    "$frame_offset": ["-500%", "-300%"],
+    "next": "@start_anim.frame_48"
+  },
+
+  "frame_48@start_anim.start_anim_base": {
+    "$frame_offset": ["-600%", "-300%"],
+    "next": "@start_anim.frame_49"
+  },
+
+  "frame_49@start_anim.start_anim_base": {
+    "$frame_offset": ["-700%", "-300%"],
+    "next": "@start_anim.frame_50"
+  },
+
+  "frame_50@start_anim.start_anim_base": {
+    "$frame_offset": ["-800%", "-300%"],
+    "next": "@start_anim.frame_51"
+  },
+
+  "frame_51@start_anim.start_anim_base": {
+    "$frame_offset": ["-900%", "-300%"],
+    "next": "@start_anim.frame_52"
+  },
+
+  "frame_52@start_anim.start_anim_base": {
+    "$frame_offset": ["-1000%", "-300%"],
+    "next": "@start_anim.frame_53"
+  },
+
+  "frame_53@start_anim.start_anim_base": {
+    "$frame_offset": ["-1100%", "-300%"],
+    "next": "@start_anim.frame_54"
+  },
+
+  "frame_54@start_anim.start_anim_base": {
+    "$frame_offset": ["-1200%", "-300%"],
+    "next": "@start_anim.frame_55"
+  },
+
+  "frame_55@start_anim.start_anim_base": {
+    "$frame_offset": ["-1300%", "-300%"],
+    "next": "@start_anim.frame_56"
+  },
+
+  "frame_56@start_anim.start_anim_base": {
+    "$frame_offset": ["0%", "-400%"],
+    "next": "@start_anim.frame_57"
+  },
+
+  "frame_57@start_anim.start_anim_base": {
+    "$frame_offset": ["-100%", "-400%"],
+    "next": "@start_anim.frame_58"
+  },
+
+  "frame_58@start_anim.start_anim_base": {
+    "$frame_offset": ["-200%", "-400%"],
+    "next": "@start_anim.frame_59"
+  },
+
+  "frame_59@start_anim.start_anim_base": {
+    "$frame_offset": ["-300%", "-400%"],
+    "next": "@start_anim.frame_60"
+  },
+
+  "frame_60@start_anim.start_anim_base": {
+    "$frame_offset": ["-400%", "-400%"],
+    "next": "@start_anim.frame_61"
+  },
+
+  "frame_61@start_anim.start_anim_base": {
+    "$frame_offset": ["-500%", "-400%"],
+    "next": "@start_anim.frame_62"
+  },
+
+  "frame_62@start_anim.start_anim_base": {
+    "$frame_offset": ["-600%", "-400%"],
+    "next": "@start_anim.frame_63"
+  },
+
+  "frame_63@start_anim.start_anim_base": {
+    "$frame_offset": ["-700%", "-400%"],
+    "next": "@start_anim.frame_64"
+  },
+
+  "frame_64@start_anim.start_anim_base": {
+    "$frame_offset": ["-800%", "-400%"],
+    "next": "@start_anim.frame_65"
+  },
+
+  "frame_65@start_anim.start_anim_base": {
+    "$frame_offset": ["-900%", "-400%"],
+    "next": "@start_anim.frame_66"
+  },
+
+  "frame_66@start_anim.start_anim_base": {
+    "$frame_offset": ["-1000%", "-400%"],
+    "next": "@start_anim.frame_67"
+  },
+
+  "frame_67@start_anim.start_anim_base": {
+    "$frame_offset": ["-1100%", "-400%"],
+    "next": "@start_anim.frame_68"
+  },
+
+  "frame_68@start_anim.start_anim_base": {
+    "$frame_offset": ["-1200%", "-400%"],
+    "next": "@start_anim.frame_69"
+  },
+
+  "frame_69@start_anim.start_anim_base": {
+    "$frame_offset": ["-1300%", "-400%"],
+    "next": "@start_anim.frame_70"
+  },
+
+  "frame_70@start_anim.start_anim_base": {
+    "$frame_offset": ["0%", "-500%"],
+    "next": "@start_anim.frame_71"
+  },
+
+  "frame_71@start_anim.start_anim_base": {
+    "$frame_offset": ["-100%", "-500%"],
+    "next": "@start_anim.frame_72"
+  },
+
+  "frame_72@start_anim.start_anim_base": {
+    "$frame_offset": ["-200%", "-500%"],
+    "next": "@start_anim.frame_73"
+  },
+
+  "frame_73@start_anim.start_anim_base": {
+    "$frame_offset": ["-300%", "-500%"],
+    "next": "@start_anim.frame_74"
+  },
+
+  "frame_74@start_anim.start_anim_base": {
+    "$frame_offset": ["-400%", "-500%"],
+    "next": "@start_anim.frame_75"
+  },
+
+  "frame_75@start_anim.start_anim_base": {
+    "$frame_offset": ["-500%", "-500%"],
+    "next": "@start_anim.frame_76"
+  },
+
+  "frame_76@start_anim.start_anim_base": {
+    "$frame_offset": ["-600%", "-500%"],
+    "next": "@start_anim.frame_77"
+  },
+
+  "frame_77@start_anim.start_anim_base": {
+    "$frame_offset": ["-700%", "-500%"],
+    "next": "@start_anim.frame_78"
+  },
+
+  "frame_78@start_anim.start_anim_base": {
+    "$frame_offset": ["-800%", "-500%"],
+    "next": "@start_anim.frame_79"
+  },
+
+  "frame_79@start_anim.start_anim_base": {
+    "$frame_offset": ["-900%", "-500%"],
+    "next": "@start_anim.frame_80"
+  },
+
+  "frame_80@start_anim.start_anim_base": {
+    "$frame_offset": ["-1000%", "-500%"],
+    "next": "@start_anim.frame_81"
+  },
+
+  "frame_81@start_anim.start_anim_base": {
+    "$frame_offset": ["-1100%", "-500%"],
+    "next": "@start_anim.frame_82"
+  },
+
+  "frame_82@start_anim.start_anim_base": {
+    "$frame_offset": ["-1200%", "-500%"],
+    "next": "@start_anim.frame_83"
+  },
+
+  "frame_83@start_anim.start_anim_base": {
+    "$frame_offset": ["-1300%", "-500%"],
+    "next": "@start_anim.frame_84"
+  },
+
+  "frame_84@start_anim.start_anim_base": {
+    "$frame_offset": ["0%", "-600%"],
+    "next": "@start_anim.frame_85"
+  },
+
+  "frame_85@start_anim.start_anim_base": {
+    "$frame_offset": ["-100%", "-600%"],
+    "next": "@start_anim.frame_86"
+  },
+
+  "frame_86@start_anim.start_anim_base": {
+    "$frame_offset": ["-200%", "-600%"],
+    "next": "@start_anim.frame_87"
+  },
+
+  "frame_87@start_anim.start_anim_base": {
+    "$frame_offset": ["-300%", "-600%"],
+    "next": "@start_anim.frame_88"
+  },
+
+  "frame_88@start_anim.start_anim_base": {
+    "$frame_offset": ["-400%", "-600%"],
+    "next": "@start_anim.frame_89"
+  },
+
+  "frame_89@start_anim.start_anim_base": {
+    "$frame_offset": ["-500%", "-600%"],
+    "next": "@start_anim.frame_90"
+  },
+
+  "frame_90@start_anim.start_anim_base": {
+    "$frame_offset": ["-600%", "-600%"],
+    "next": "@start_anim.frame_91"
+  },
+
+  "frame_91@start_anim.start_anim_base": {
+    "$frame_offset": ["-700%", "-600%"],
+    "next": "@start_anim.frame_92"
+  },
+
+  "frame_92@start_anim.start_anim_base": {
+    "$frame_offset": ["-800%", "-600%"],
+    "next": "@start_anim.frame_93"
+  },
+
+  "frame_93@start_anim.start_anim_base": {
+    "$frame_offset": ["-900%", "-600%"],
+    "next": "@start_anim.frame_94"
+  },
+
+  "frame_94@start_anim.start_anim_base": {
+    "$frame_offset": ["-1000%", "-600%"],
+    "next": "@start_anim.frame_95"
+  },
+
+  "frame_95@start_anim.start_anim_base": {
+    "$frame_offset": ["-1100%", "-600%"],
+    "next": "@start_anim.frame_96"
+  },
+
+  "frame_96@start_anim.start_anim_base": {
+    "$frame_offset": ["-1200%", "-600%"],
+    "next": "@start_anim.frame_97"
+  },
+
+  "frame_97@start_anim.start_anim_base": {
+    "$frame_offset": ["-1300%", "-600%"],
+    "next": "@start_anim.frame_98"
+  },
+
+  "frame_98@start_anim.start_anim_base": {
+    "$frame_offset": ["0%", "-700%"],
+    "next": "@start_anim.frame_99"
+  },
+
+  "frame_99@start_anim.start_anim_base": {
+    "$frame_offset": ["-100%", "-700%"],
+    "next": "@start_anim.frame_100"
+  },
+
+  "frame_100@start_anim.start_anim_base": {
+    "$frame_offset": ["-200%", "-700%"],
+    "next": "@start_anim.frame_101"
+  },
+
+  "frame_101@start_anim.start_anim_base": {
+    "$frame_offset": ["-300%", "-700%"],
+    "next": "@start_anim.frame_102"
+  },
+
+  "frame_102@start_anim.start_anim_base": {
+    "$frame_offset": ["-400%", "-700%"],
+    "next": "@start_anim.frame_103"
+  },
+
+  "frame_103@start_anim.start_anim_base": {
+    "$frame_offset": ["-500%", "-700%"],
+    "next": "@start_anim.frame_104"
+  },
+
+  "frame_104@start_anim.start_anim_base": {
+    "$frame_offset": ["-600%", "-700%"],
+    "next": "@start_anim.frame_105"
+  },
+
+  "frame_105@start_anim.start_anim_base": {
+    "$frame_offset": ["-700%", "-700%"],
+    "next": "@start_anim.frame_106"
+  },
+
+  "frame_106@start_anim.start_anim_base": {
+    "$frame_offset": ["-800%", "-700%"],
+    "next": "@start_anim.frame_107"
+  },
+
+  "frame_107@start_anim.start_anim_base": {
+    "$frame_offset": ["-900%", "-700%"],
+    "next": "@start_anim.frame_108"
+  },
+
+  "frame_108@start_anim.start_anim_base": {
+    "$frame_offset": ["-1000%", "-700%"],
+    "next": "@start_anim.frame_109"
+  },
+
+  "frame_109@start_anim.start_anim_base": {
+    "$frame_offset": ["-1100%", "-700%"],
+    "next": "@start_anim.frame_110"
+  },
+
+  "frame_110@start_anim.start_anim_base": {
+    "$frame_offset": ["-1200%", "-700%"],
+    "next": "@start_anim.frame_111"
+  },
+
+  "frame_111@start_anim.start_anim_base": {
+    "$frame_offset": ["-1300%", "-700%"],
+    "next": "@start_anim.frame_112"
+  },
+
+  "frame_112@start_anim.start_anim_base": {
+    "$frame_offset": ["0%", "-800%"],
+    "next": "@start_anim.frame_113"
+  },
+
+  "frame_113@start_anim.start_anim_base": {
+    "$frame_offset": ["-100%", "-800%"],
+    "next": "@start_anim.frame_114"
+  },
+
+  "frame_114@start_anim.start_anim_base": {
+    "$frame_offset": ["-200%", "-800%"],
+    "next": "@start_anim.frame_115"
+  },
+
+  "frame_115@start_anim.start_anim_base": {
+    "$frame_offset": ["-300%", "-800%"],
+    "next": "@start_anim.frame_116"
+  },
+
+  "frame_116@start_anim.start_anim_base": {
+    "$frame_offset": ["-400%", "-800%"],
+    "next": "@start_anim.frame_117"
+  },
+
+  "frame_117@start_anim.start_anim_base": {
+    "$frame_offset": ["-500%", "-800%"],
+    "next": "@start_anim.frame_118"
+  },
+
+  "frame_118@start_anim.start_anim_base": {
+    "$frame_offset": ["-600%", "-800%"],
+    "next": "@start_anim.frame_119"
+  },
+
+  "frame_119@start_anim.start_anim_base": {
+    "$frame_offset": ["-700%", "-800%"],
+    "next": "@start_anim.frame_120"
+  },
+
+  "frame_120@start_anim.start_anim_base": {
+    "$frame_offset": ["-800%", "-800%"],
+    "next": "@start_anim.frame_121"
+  },
+
+  "frame_121@start_anim.start_anim_base": {
+    "$frame_offset": ["-900%", "-800%"],
+    "next": "@start_anim.frame_122"
+  },
+
+  "frame_122@start_anim.start_anim_base": {
+    "$frame_offset": ["-1000%", "-800%"],
+    "next": "@start_anim.frame_123"
+  },
+
+  "frame_123@start_anim.start_anim_base": {
+    "$frame_offset": ["-1100%", "-800%"],
+    "next": "@start_anim.frame_124"
+  },
+
+  "frame_124@start_anim.start_anim_base": {
+    "$frame_offset": ["-1200%", "-800%"],
+    "next": "@start_anim.frame_125"
+  },
+
+  "frame_125@start_anim.start_anim_base": {
+    "$frame_offset": ["-1300%", "-800%"],
+    "next": "@start_anim.frame_126"
+  },
+
+  "frame_126@start_anim.start_anim_base": {
+    "$frame_offset": ["0%", "-900%"],
+    "next": "@start_anim.frame_127"
+  },
+
+  "frame_127@start_anim.start_anim_base": {
+    "$frame_offset": ["-100%", "-900%"],
+    "next": "@start_anim.frame_128"
+  },
+
+  "frame_128@start_anim.start_anim_base": {
+    "$frame_offset": ["-200%", "-900%"],
+    "next": "@start_anim.frame_129"
+  },
+
+  "frame_129@start_anim.start_anim_base": {
+    "$frame_offset": ["-300%", "-900%"],
+    "next": "@start_anim.frame_130"
+  },
+
+  "frame_130@start_anim.start_anim_base": {
+    "$frame_offset": ["-400%", "-900%"],
+    "next": "@start_anim.frame_131"
+  },
+
+  "frame_131@start_anim.start_anim_base": {
+    "$frame_offset": ["-500%", "-900%"],
+    "next": "@start_anim.frame_132"
+  },
+
+  "frame_132@start_anim.start_anim_base": {
+    "$frame_offset": ["-600%", "-900%"],
+    "next": "@start_anim.frame_133"
+  },
+
+  "frame_133@start_anim.start_anim_base": {
+    "$frame_offset": ["-700%", "-900%"],
+    "next": "@start_anim.frame_134"
+  },
+
+  "frame_134@start_anim.start_anim_base": {
+    "$frame_offset": ["-800%", "-900%"],
+    "next": "@start_anim.frame_135"
+  },
+
+  "frame_135@start_anim.start_anim_base": {
+    "$frame_offset": ["-900%", "-900%"],
+    "next": "@start_anim.frame_136"
+  },
+
+  "frame_136@start_anim.start_anim_base": {
+    "$frame_offset": ["-1000%", "-900%"],
+    "next": "@start_anim.frame_137"
+  },
+
+  "frame_137@start_anim.start_anim_base": {
+    "$frame_offset": ["-1100%", "-900%"],
+    "next": "@start_anim.frame_138"
+  },
+
+  "frame_138@start_anim.start_anim_base": {
+    "$frame_offset": ["-1200%", "-900%"],
+    "next": "@start_anim.frame_139"
+  },
+
+  "frame_139@start_anim.start_anim_base": {
+    "$frame_offset": ["-1300%", "-900%"],
+    "next": "@start_anim.frame_0"
+  }
+}

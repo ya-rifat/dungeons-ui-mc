@@ -1,0 +1,455 @@
+{
+  "namespace": "storage_management",
+
+  "lock_icon": {
+    "type": "image",
+    "texture": "textures/ui/lock"
+  },
+
+  "storage_header_panel": {
+    "$default_button_texture": "textures/dui/toggles/settings_toggle",
+    "$hover_button_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$pressed_button_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$locked_button_texture": "textures/dui/toggles/settings_toggle_locked",
+    "$default_text_color": "$settings_primary_color",
+    "$new_ui_label_offset": [0, -1],
+    "$border_visible": false
+  },
+
+  "storage_header_panel/header_panel/panel": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [ "100%", 30 ],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "spacer": {
+              "type": "panel",
+              "size": [5, 0]
+            }
+          },
+          {
+            "header": {
+              "type": "label",
+              "font_type": "MinecraftTen",
+              "text": "Storage Actions:",
+              "font_scale_factor": 1.5,
+              "size": ["fill", "default"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+
+  "storage_header_panel/header_panel/panel/multiselect_button": {
+    "$default_texture": "textures/dui/toggles/settings_toggle",
+    "$hover_texture": "textures/dui/toggles/settings_toggle_pressed_no_hover",
+    "$pressed_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$pressed_no_hover_texture": "textures/dui/toggles/settings_toggle_pressed",
+    "$default_border_visible": false,
+    "$hover_border_visible": false,
+    "$pressed_border_visible": false,
+    "size": [100, 24]
+  },
+
+  "storage_scroll_pane": {
+    "$default_button_texture": "textures/dui/toggles/settings_toggle",
+    "$hover_button_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$pressed_button_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$locked_button_texture": "textures/dui/toggles/settings_toggle_locked",
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "replace",
+        "control_name": "multiselect_padding",
+        "value": [
+          {
+            "multiselect_padding": {
+              "type": "panel",
+              "anchor_from": "bottom_left",
+              "anchor_to": "bottom_left",
+              "size": [ "100%", 10 ],
+              "bindings": [
+                {
+                  "binding_name": "#multiselectEnabled",
+                  "binding_name_override": "#visible"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "delete_button@common_buttons.light_text_button": {
+              "$default_text_color": "$settings_primary_color",
+              "$hover_text_color": "$settings_primary_color",
+              "$pressed_text_color": "$settings_primary_color",
+              "$locked_text_color": "$settings_primary_color",
+              "$new_ui_label_offset": [0, -1],
+              "$border_visible": false,
+              "$pressed_button_name": "button.deleteResources",
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "size": [ "100%", 30 ],
+              "$button_text": "storageManager.multiselectDelete",
+              "bindings": [
+                {
+                  "binding_type": "global",
+                  "binding_condition": "always",
+                  "binding_name": "#delete_button_enabled",
+                  "binding_name_override": "#enabled"
+                },
+                {
+                  "binding_name": "#multiselectEnabled",
+                  "binding_name_override": "#visible"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+
+  "generic_button/picture": {
+    "size": [ 12, 12 ],
+    "$offset|default": [ 5, -0.5 ],
+    "variables": [
+      {
+        "requires": "($toggle_checked or $toggle_checked_hover)",
+        "$button_texture": "textures/ui/invertedmultiselecticon",
+        "$offset": [5, 0.5]
+      }
+    ],
+    "offset": "$offset"
+  },
+
+  "generic_button/text": {
+    "$offset|default": [ 25, 0 ],
+    "variables": [
+      {
+        "requires": "($toggle_unchecked or $toggle_unchecked_hover)",
+        "$offset": [25, -1]
+      }
+    ],
+    "color": "$settings_primary_color",
+    "offset": "$offset"
+  },
+
+  "storage_main_item_toggle": {
+    "$default_texture": "textures/dui/toggles/settings_toggle",
+    "$hover_texture": "textures/dui/toggles/settings_toggle_pressed_no_hover",
+    "$pressed_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$pressed_no_hover_texture": "textures/dui/toggles/settings_toggle_pressed",
+    "$default_border_visible": false,
+    "$hover_border_visible": false,
+    "$pressed_border_visible": false
+  },
+
+  "main_item_text": {
+    "$text_controls": [
+      {
+        "glyph_and_name": {
+          "type": "stack_panel",
+          "size": [ "65%", "default" ],
+          "orientation": "horizontal",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [ 4, 5 ],
+
+          "$glyph_binding": [
+            {
+              "binding_type": "global",
+              "binding_name": "('#' + $panel_prefix + _ + $binding_name)",
+              "binding_name_override": "#visible"
+            }
+          ],
+
+          "controls": [
+            {
+              "main_label@storage_management.common_label": {
+                "color": "$settings_primary_color",
+                "size": [ "default", "default" ],
+                "text": "$name_text",
+                "bindings": "$name_bindings"
+              }
+            },
+            {
+              "padding": {
+                "type": "panel",
+                "size": [ 2, "100%" ]
+              }
+            },
+            {
+              "glyph_warning@storage_management.base_glyph": {
+                "size": [ 9, 9 ],
+                "$binding_name": "warning",
+                "$glyph_texture": "textures/ui/WarningGlyph",
+                "bindings": "$glyph_binding"
+              }
+            },
+            {
+              "glyph_error@storage_management.base_glyph": {
+                "size": [ 9, 9 ],
+                "$binding_name": "error",
+                "$glyph_texture": "textures/ui/ErrorGlyph",
+                "bindings": "$glyph_binding"
+              }
+            },
+            {
+              "glyph_update@storage_management.base_glyph": {
+                "size": [ 9, 9 ],
+                "$binding_name": "update",
+                "$glyph_texture": "textures/ui/UpdateGlyph",
+                "bindings": "$glyph_binding"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "size_label@storage_management.common_label": {
+          "size": "$right_label_size",
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [ 4, -5 ],
+          "color": "$settings_primary_color",
+          "text": "$size_text",
+          "bindings": "$size_bindings"
+        }
+      },
+      {
+        "arrow_down": {
+          "type": "image",
+          "layer": 2,
+          "offset": [ -10, 0 ],
+          "anchor_from": "right_middle",
+          "anchor_to": "right_middle",
+          "size": [ 8, 8 ],
+          "texture": "textures/ui/arrowDown",
+          "visible": true,
+          "bindings": [
+            {
+              "binding_name": "#storage_dropdown",
+              "binding_name_override": "#visible",
+              "binding_type": "collection",
+              "binding_collection_name": "storage_panel"
+            }
+          ]
+        }
+      },
+      {
+        "arrow_right": {
+          "type": "image",
+          "layer": 2,
+          "offset": [ -10, 0 ],
+          "anchor_from": "right_middle",
+          "anchor_to": "right_middle",
+          "size": [ 8, 8 ],
+          "texture": "textures/ui/arrowRight",
+          "bindings": [
+            {
+              "binding_name": "(not #storage_dropdown)",
+              "binding_name_override": "#visible",
+              "binding_type": "collection",
+              "binding_collection_name": "storage_panel"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "resource_toggle": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [ "100%", "100%cm" ],
+    "controls": [
+      {
+        "content_toggle@common.toggle": {
+          "size": [ "fill", "100%c" ],
+
+          "checked_control": "default",
+          "unchecked_control": "unchecked",
+          "checked_hover_control": "hover",
+          "unchecked_hover_control": "unchecked_hover",
+          "checked_locked_control": "default",
+          "unchecked_locked_control": "unchecked",
+          "checked_locked_hover_control": "hover",
+          "unchecked_locked_hover_control": "unchecked_hover",
+
+          "$toggle_grid_collection_name": "($panel_prefix + _panel)",
+          "$toggle_name": "($panel_prefix + _item_dropdown)",
+          "$toggle_binding_type": "collection",
+          "$toggle_state_binding_name": "($panel_prefix + _toggle_check)",
+
+          "$focus_override_right": "FOCUS_OVERRIDE_STOP",
+
+          "bindings": [
+            {
+              "binding_name": "('#' + $panel_prefix + _isSelected)",
+              "binding_name_override": "#toggle_state",
+              "binding_type": "collection",
+              "binding_collection_name": "($panel_prefix + _panel)"
+            }
+          ],
+
+          "controls": [
+            {
+              "default@$item_template": {
+                "$button_state": "default",
+                "$checked_state": true
+              }
+            },
+            {
+              "hover@$item_template": {
+                "$button_state": "hover",
+                "$checked_state": true,
+                "layer": 4
+              }
+            },
+            {
+              "unchecked@$item_template": {
+                "$button_state": "default",
+                "$checked_state": false
+              }
+            },
+            {
+              "unchecked_hover@$item_template": {
+                "$button_state": "hover",
+                "$checked_state": false,
+                "layer": 4
+              }
+            }
+          ]
+        }
+      },
+      {
+        "item_button_panel": {
+          "type": "input_panel",
+          "modal": true,
+          "inline_modal": true,
+          "focus_enabled": false,
+          "visible": false,
+          "layer": 1,
+          "size": [ "100%c", "100%sm" ],
+          "controls": [
+            {
+              "button_panel": {
+                "type": "stack_panel",
+                "$default_button_texture": "textures/dui/buttons/primary_button_red",
+                "$hover_button_texture": "textures/dui/buttons/primary_button_hover_red",
+                "$pressed_button_texture": "textures/dui/buttons/primary_button_hover_red",
+                "$default_state_border_visible": false,
+                "$hover_state_border_visible": false,
+                "$pressed_state_border_visible": false,
+                "orientation": "horizontal",
+                "size": [ "100%c", "100% - 6px" ],
+                "offset": [1.5, 0],
+
+                "controls": [
+                  {
+                    "delete_button@storage_management.sub_item_tray_button": {
+                      "size": ["100%y", "100%"],
+                      "$glyph_size": [ 15, 16 ],
+                      "$pressed_button_name": "button.deleteResources",
+                      "$button_texture": "textures/ui/trash",
+                      "$button_tts_header": "storageManager.multiselectDelete",
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "sp_panel": {
+                      "type": "panel",
+                      "size": [1.5, 0]
+                    }
+                  },
+                  {
+                    "dependency_button@storage_management.sub_item_tray_button": {
+                      "size": ["100%y", "100%"],
+                      "$glyph_size": [ 13, 20 ],
+                      "$pressed_button_name": "button.warningDependency",
+                      "$button_texture": "#pack_info_texture",
+                      "$button_texture_binding_type": "collection",
+                      "$button_texture_collection_name": "($panel_prefix + _panel)",
+
+                      "$warning_binding|default": "collection",
+                      "bindings": [
+                        {
+                          "binding_type": "$warning_binding",
+                          "binding_collection_name": "($panel_prefix + _panel)",
+                          "binding_name": "('#sub_' + $panel_prefix + _warning_button)",
+                          "binding_name_override": "#visible"
+                        },
+                        {
+                          "binding_type": "collection_details"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "sp_pane": {
+                      "type": "panel",
+                      "size": [1.5, 0]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_name_override": "#visible",
+              "binding_name": "('#' + $panel_prefix + _optionsVisible)",
+              "binding_collection_name": "($panel_prefix + _panel)"
+            },
+            {
+              "binding_name": "#is_using_gamepad",
+              "binding_name_override": "#modal",
+              "binding_type": "global"
+            }
+          ],
+
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_cancel",
+              "to_button_id": "button.deselect_resource",
+              "mapping_type": "global"
+            },
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.deselect_resource",
+              "mapping_type": "global",
+              "consume_event": false
+            },
+            {
+              "from_button_id": "button.menu_left",
+              "to_button_id": "button.menu_left",
+              "mapping_type": "global",
+              "scope": "view"
+            },
+            {
+              "from_button_id": "button.menu_right",
+              "to_button_id": "button.menu_right",
+              "mapping_type": "global",
+              "scope": "view"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

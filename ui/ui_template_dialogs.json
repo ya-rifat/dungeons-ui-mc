@@ -1,0 +1,28 @@
+{
+  "main_panel_no_buttons": {
+    "$show_custom_close_button|default": false,
+    "controls": [
+      {
+        "common_panel@common.common_panel": { "$dialog_background": "$custom_background" }
+      },
+      {
+        "title_label@common_dialogs.title_label": {}
+      },
+      {
+        "panel_indent": {
+          "type": "panel",
+          "size": "$panel_indent_size",
+          "offset": [ 0, 23 ],
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "controls": [
+            { "inside_header_panel@$child_control": {} }
+          ]
+        }
+      },
+      {
+        "close_button@dungeons_common.close_button": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,569 @@
+{
+  "settings_content": {
+    "type": "panel",
+    "controls": [
+      {
+        "background@dungeons_common.default_dungeons_background": {}
+      },
+      {
+        "version@dungeons_common.smooth_grey_text": {
+          "$text": "Dungeons UI v - 0.1",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [45, 30]
+        }
+      },
+      {
+        "settings_title@dungeons_common.colored_mcTen_label": {
+          "$text": "Settings",
+          "$font_scale_factor": 2.5,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [45, 40],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "content_visible_toggle",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "section_title@dungeons_common.colored_mcTen_label": {
+          "$text": "#section_title",
+          "$label_bindings": [
+            {
+              "binding_name": "#section_title"
+            }
+          ],
+          "$font_scale_factor": 2.5,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [45, 40],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "content_visible_toggle",
+              "source_property_name": "(not #toggle_state)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "content_close@common_toggles.light_text_toggle": {
+          "size": [28, 28],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [-24, 24],
+          "$button_text": "",
+          "$radio_toggle_group": true,
+          "$toggle_group_forced_index": 0,
+          "$toggle_default_state": true,
+          "$toggle_name": "navigation_tab",
+          "$toggle_view_binding_name": "content_visible_toggle",
+          "$default_texture": "textures/dui/buttons/close_button_default",
+          "$hover_texture": "textures/dui/buttons/close_button_default",
+          "$pressed_texture": "textures/dui/buttons/close_button_hover",
+          "$pressed_no_hover_texture": "textures/dui/buttons/close_button_hover",
+          "$default_border_visible": false,
+          "$hover_border_visible": false,
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "content_visible_toggle",
+              "source_property_name": "(not #toggle_state)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "close_button@dungeons_common.close_button_common": {
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [-25, 25],
+          "layer": 5,
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "content_visible_toggle",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "selector_area@settings_common.selector_area": {}
+      },
+      {
+        "content_area@settings_common.content_area": {}
+      }
+    ]
+  },
+
+  "selector_area": {
+    "type": "panel",
+    "offset": [ 45, 80 ],
+    "size": [ "100%", "100%" ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "layer": 2,
+    "controls": [
+      {
+        "scrolling_panel@common.scrolling_panel": {
+          "$scrolling_pane_size": [ "90%", "100% - 100px" ],
+          "$scroll_track_image_control": "dungeons_common.scroll_indent_image",
+          "$scroll_box_mouse_image_control": "dungeons_common.scrollbar_box_image",
+          "$scroll_box_touch_image_control": "dungeons_common.touch_scrollbar_box_image",
+          "$scrolling_content": "settings_common.scrollable_selector_area_content",
+          "$show_background": false,
+          "$scroll_size": [ 3, "100% - 4px" ],
+          "$scroll_bar_left_padding_size": [ 10, 0 ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "content_visible_toggle",
+        "source_property_name": "#toggle_state",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  "content_area": {
+    "type": "panel",
+    "offset": [ 45, 80 ],
+    "size": [ "100%", "100%" ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "layer": 2,
+
+    "focus_container": true,
+    "use_last_focus": false,
+    "$focus_navigation_mode_override_down|default": "contained",
+    "$focus_navigation_mode_override_up|default": "contained",
+    "$focus_navigation_mode_override_left|default": "",
+    "$focus_navigation_mode_override_right|default": "",
+    "focus_navigation_mode_down": "$focus_navigation_mode_override_down",
+    "focus_navigation_mode_up": "$focus_navigation_mode_override_up",
+    "focus_navigation_mode_left": "$focus_navigation_mode_override_left",
+    "focus_navigation_mode_right": "$focus_navigation_mode_override_right",
+    "ttsSectionContainer": true,
+
+    "controls": [
+      {
+        "control": {
+          "type": "stack_panel",
+          "size": [ "100%", "100%" ],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "controls": [
+            {
+              "header_panel": {
+                "type": "panel",
+                "layer": 20,
+                "size": [ "100%", "100%c" ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "controls": [
+                  {
+                    "content@$section_header_panels": {}
+                  }
+                ]
+              }
+            },
+            {
+              "scrolling_panel@common.scrolling_panel": {
+                "$scrolling_content": "$section_content_panels",
+                "$scrolling_pane_size": [ "90%", "100% - 100px" ],
+                "$scroll_track_image_control": "dungeons_common.scroll_indent_image",
+                "$scroll_box_mouse_image_control": "dungeons_common.scrollbar_box_image",
+                "$scroll_box_touch_image_control": "dungeons_common.touch_scrollbar_box_image",
+                "$show_background": false,
+                "$scroll_size": [ 3, "100% - 4px" ],
+                "$scroll_bar_left_padding_size": [ 10, 0 ]
+              }
+            },
+            {
+              "footer_panel": {
+                "type": "panel",
+                "layer": 20,
+                "size": [ "100%", "100%c" ],
+                "anchor_from": "bottom_left",
+                "anchor_to": "bottom_left",
+                "controls": [
+                  {
+                    "content@$section_footer_panels": {}
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "content_visible_toggle",
+        "source_property_name": "(not #toggle_state)",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  "section_toggle_base": {
+    "size": [ "60% + 2px", 30 ],
+    "$button_size_override": [ "100%", "100%" ],
+    "$default_border_visible": false,
+    "$hover_border_visible": false,
+    "$default_texture": "textures/dui/toggles/settings_toggle",
+    "$hover_texture": "textures/dui/toggles/settings_toggle",
+    "$pressed_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$pressed_no_hover_texture": "textures/dui/toggles/settings_toggle_hover"
+  },
+
+  "selector_group_label": {
+    "size": [ "100%", 15 ],
+    "font_type": "smooth"
+  },
+
+  "toggle_button_control": {
+    "type": "panel",
+    "$button_label_offset|default": [ 7.5, -1 ],
+    "layer": 2,
+    "controls": [
+      {
+        "tab_button_text": {
+          "type": "label",
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "size": [ "100% - 20px", "default" ],
+          "max_size": [ "100% - 20px", "default" ],
+          "offset": "$button_label_offset",
+          "text": "$button_text",
+          "layer": 3,
+          "color": "$settings_primary_color",
+          "alpha": "$content_alpha",
+          "font_type": "smooth",
+          "font_scale_factor": 1.2,
+
+          "$button_text_binding_type|default": "none",
+          "$button_text_grid_collection_name|default": "",
+          "$button_text_binding_condition|default": "none",
+
+          "bindings": [
+            {
+              "binding_type": "$button_text_binding_type",
+              "binding_condition": "$button_text_binding_condition",
+              "binding_collection_name": "$button_text_grid_collection_name",
+              "binding_name": "$button_text",
+              "binding_name_override": "$button_text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  
+  "option_generic": {
+    "type": "panel",
+    "$option_generic_panel_size|default": [ "100%", "100%c" ],
+    "size": "$option_generic_panel_size",
+    "$enabled|default": true,
+    "$option_enabled_binding_name|default": "",
+    "controls": [
+      { "option_generic_core@dungeons_common.option_generic_core": {} }
+    ]
+  },
+  
+  "action_button": {
+    "$default_button_texture": "textures/dui/toggles/settings_toggle",
+    "$hover_button_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$pressed_button_texture": "textures/dui/toggles/settings_toggle_pressed",
+    "$locked_button_texture": "textures/dui/toggles/settings_toggle_locked",
+    "$default_text_color": [1, 1, 1],
+    "$border_visible": false,
+    "size": [ "100%", 30 ],
+    "$font_type": "smooth",
+    "$button_text_max_size": [ "100%", 15 ],
+    "$new_ui_label_offset": [0, -0.5],
+    "$button_font_scale_factor": 1.2
+  },
+
+  "link_button@common_buttons.hyperlink_button": {
+    "$default_button_texture": "textures/dui/toggles/settings_toggle",
+    "$hover_button_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$pressed_button_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$default_text_color": [1, 1, 1],
+    "$border_visible": false,
+    "$font_type": "smooth",
+    "$new_ui_label_offset": [0, -0.5],
+    "$button_text_max_size": [ "100%", 15 ],
+    "$button_font_scale_factor": 1.2,
+    "$button_size_override": [ "100%", 30 ]
+  },
+
+  /*
+    * Option Things *
+  */
+
+  "option_info_label_with_image": {
+    "texture": "$option_info_label_with_image_texture",
+    "$option_info_label_with_image_texture|default": "textures/ui/text_label_box"
+
+  },
+
+  "option_text_edit": {
+    "$label_offset": [0, 2]
+  },
+  
+  "option_text_edit_control": {
+    "$option_text_edit_control_size|default": [ 150, 18 ]
+  },
+
+  "option_text_edit_control_with_button": {
+    "size": "$option_text_edit_control_size",
+    "$option_text_edit_control_size|default": [ 150, 18 ]
+  },
+
+  "option_text_edit_control_with_text_button": {
+    "$option_text_edit_control_with_button_size|default": [ 150, 18 ]
+  },
+
+  "option_text_edit_control_with_text_button/text_box": {
+    "size": ["85%", "100%"]
+  },
+
+  "option_text_edit_control_with_text_button/button": {
+    "$default_button_texture": "textures/dui/buttons/primary_button",
+    "$hover_button_texture": "textures/dui/buttons/primary_button_hover",
+    "$pressed_button_texture": "$hover_button_texture",
+    "$border_visible": false,
+    "$default_text_color": [1, 1, 1]
+  },
+
+  "dynamic_dialog_screen": {
+    "$screen_animations": [
+      "@common.screen_exit_animation_push_fade",
+      "@common.screen_exit_animation_pop_fade",
+      "@common.screen_entrance_animation_push_fade",
+      "@common.screen_entrance_animation_pop_fade"
+    ]
+  },
+
+  "option_text_edit_control_with_button/button": {
+    "size": ["fill", "100% - 1px"]
+  },
+
+  "option_text_edit_with_text_button": {
+    "$label_offset": [0, 2]
+  },
+
+  "option_slider": {
+    "$label_offset": [0, 1]
+  },
+
+  "option_toggle": {
+    "$label_offset": [0, 2]
+  },
+
+  "option_slider_control": {
+    "type": "panel",
+    "size": "$slider_size_section",
+    "$slider_size_section|default": [ 150, 16 ],
+    "controls": [
+      {
+        "slider@common.slider": {
+          "size": [ "100%-16px", 8 ],
+          "$slider_box_size": [ 18, 18 ],
+          "layer": 5,
+          "offset": [ 1, 0 ],
+
+          "$option_label|default": "",
+
+          "$slider_tts_header": "$option_label",
+          "$slider_tts_header_binding_type": "global",
+
+          "enabled": "$enabled",
+          "$slider_enabled_binding_name": "$option_enabled_binding_name",
+          "$slider_enabled_binding_type": "global",
+          "variables": [
+            {
+              "requires": "(not $option_enabled_binding_name or not $enabled)",
+              "$slider_enabled_binding_name": "#not_data_bound",
+              "$slider_enabled_binding_type": "none"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "option_dropdown": {
+    "$label_offset": [0, 2.5],
+    "$default_texture": "textures/ui/slider_background",
+    "$hover_texture": "textures/ui/slider_background",
+    "$pressed_texture": "textures/ui/slider_background",
+    "$pressed_no_hover_texture": "textures/ui/slider_background",
+    "$dropdown_size_section|default": [150, 20],
+    "$option_dropdown_size": "$dropdown_size_section",
+    "$default_text_color": [1, 1, 1],
+    "$default_border_visible": false,
+    "$hover_border_visible": false,
+    "$default_chevron": "textures/dui/dropdown_arrow_down",
+    "$default_chevron_hover": "textures/dui/dropdown_arrow_down",
+    "$default_chevron_nohover": "textures/dui/dropdown_arrow_down"
+  },
+
+  "option_dropdown_control_no_scroll": {
+    "$label_offset": [0, 2.5],
+    "$default_texture": "textures/ui/slider_background",
+    "$hover_texture": "textures/ui/slider_background",
+    "$pressed_texture": "textures/ui/slider_background",
+    "$pressed_no_hover_texture": "textures/ui/slider_background",
+    "$dropdown_size_section|default": [150, 20],
+    "$option_dropdown_size": "$dropdown_size_section",
+    "$default_text_color": [1, 1, 1],
+    "$default_border_visible": false,
+    "$hover_border_visible": false,
+    "$default_chevron": "textures/dui/dropdown_arrow_down",
+    "$default_chevron_hover": "textures/dui/dropdown_arrow_down",
+    "$default_chevron_nohover": "textures/dui/dropdown_arrow_down"
+  },
+
+  "default_options_dropdown_toggle_button_state_content/label_panel/label": {
+    "max_size": ["100%", 18],
+    "font_type": "smooth",
+    "offset": [0, -1]
+  },
+
+  "radio_visuals/radio_image": {
+    "anchor_from": "right_middle",
+    "anchor_to": "right_middle"
+  },
+
+  "radio_visuals/radio_label": {
+    "font_type": "smooth",
+    "offset": [0, 0]
+  },
+
+  "radio_visuals": {
+    "size": [ "100%", 15 ]
+  },
+
+  "radio_visuals/accessibility_selection_highlight": {
+    "$selection_highlight_size|default": [ "100% + 4px", "100% + 2px" ]
+  },
+
+  "option_toggle_state_template_image": {
+    "type": "image",
+    "size": [ 32, 18 ],
+    "$texture|default": "",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "texture": "$texture"
+  },
+
+  "option_toggle_state_template_new": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [ "100%c", 18 ],
+    "propagate_alpha": true,
+    "controls": [
+      {
+        "wrapper_panel0": {
+          "type": "panel",
+          "size": ["100%c", "100%"],
+          "controls": [
+            {
+              "label_off": {
+                "type": "label",
+                "text": "OFF",
+                "$off_alpha|default": 1,
+                "alpha": "$off_alpha",
+                "font_type": "smooth",
+                "font_scale_factor": 1.2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "spacer0": {
+          "type": "panel",
+          "size": [5, 0]
+        }
+      },
+      {
+        "image@settings_common.option_toggle_state_template_image": {}
+      },
+      {
+        "spacer1": {
+          "type": "panel",
+          "size": [5, 0]
+        }
+      },
+      {
+        "wrapper_panel1": {
+          "type": "panel",
+          "size": ["100%c", "100%"],
+          "controls": [
+            {
+              "label_on": {
+                "type": "label",
+                "text": "ON",
+                "$on_alpha|default": 1,
+                "alpha": "$on_alpha",
+                "font_type": "smooth",
+                "font_scale_factor": 1.2
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "option_toggle_on@settings_common.option_toggle_state_template_new": {
+    "$texture": "textures/ui/toggle_on",
+    "$off_alpha": 0.4
+  },
+
+  "option_toggle_off@settings_common.option_toggle_state_template_new": {
+    "$texture": "textures/ui/toggle_off",
+    "$on_alpha": 0.4
+  },
+
+  "option_toggle_on_hover@settings_common.option_toggle_state_template_new": {
+    "$texture": "textures/ui/toggle_on_hover",
+    "$off_alpha": 0.4
+  },
+
+  "option_toggle_off_hover@settings_common.option_toggle_state_template_new": {
+    "$texture": "textures/ui/toggle_off_hover",
+    "$on_alpha": 0.4
+  },
+
+  "option_toggle_on_locked@settings_common.option_toggle_state_template_new": {
+    "$texture": "textures/ui/toggle_on",
+    "$off_alpha": 0.4,
+    "alpha": 0.4
+  },
+
+  "option_toggle_off_locked@settings_common.option_toggle_state_template_new": {
+    "$texture": "textures/ui/toggle_off",
+    "$on_alpha": 0.4,
+    "alpha": 0.4
+  },
+
+  "option_toggle_control": {
+    "size": [ "100%c", "100%c" ]
+  }
+}

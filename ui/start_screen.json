@@ -1,0 +1,1026 @@
+{
+  "namespace": "start",
+
+  // "start_screen": {
+  //   "$screen_bg_content": "animation.animation_panel"
+  // },
+
+  //some anims
+  "title_offset_in": {
+    "anim_type": "offset",
+    "from": [-45, -50],
+    "to": [-45, 0],
+    "duration": 0.5,
+    "easing": "out_circ"
+  },
+
+  "play_offset_in": {
+    "anim_type": "offset",
+    "from": [10, 60],
+    "to": [10, -10],
+    "duration": 0.5,
+    "easing": "out_circ"
+  },
+
+  "button_stack_offset_in": {
+    "anim_type": "offset",
+    "from": [-10, 40],
+    "to": [-10, -10],
+    "duration": 0.5,
+    "easing": "out_circ"
+  },
+
+  "online_button_offset_in": {
+    "anim_type": "offset",
+    "from": [-5, -40],
+    "to": [-10, 10],
+    "duration": 0.5,
+    "easing": "out_circ"
+  },
+  
+  "start_screen_content": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "title_panel_content@common_art.start_title_panel_content": {
+              "size": [350, 250],
+              "offset": "@start.title_offset_in",
+              "anchor_from": "top_left",
+              "anchor_to": "top_left"
+            }
+          },
+          {
+            "background@dungeons_common.menu_background": {
+              "$ui_background_texture": "textures/dui_backgrounds/main_menu"
+            }
+          },
+          {
+            "dui_play_button@start.dui_play_button": {}
+          },
+          {
+            "dui_button_stack@start.dui_button_stack": {}
+          },
+          {
+            "skin_panel@start.skin_panel": {
+              "anchor_from": "center",
+              "anchor_to": "center",
+              "offset": [0, 0],
+              "size": ["50% - 75px", 150]
+            }
+          }
+        ]
+      },
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "text_panel"
+      },
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "main_buttons_and_title_panel"
+      },
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "skin_panel"
+      }
+    ]
+  },
+
+  "start_screen_content/online_button_stack": {
+    "anchor_to": "top_right",
+    "anchor_from": "top_right",
+    "size": [ "100%", "100%c" ],
+    "offset": "@start.online_button_offset_in",
+    "controls": [
+      {
+        "lower_online_buttons_panel@start.lower_online_buttons_panel": {}
+      },
+      {
+        "upper_online_buttons_panel@start.upper_online_buttons_panel": {}
+      },
+      {
+        "gathering_panel@start.gathering_panel": {}
+      }
+    ]
+  },
+
+  "lower_online_buttons_panel": {
+    "type": "panel",
+    "size": [ "100%", "100%c" ],
+    "controls": [
+      {
+        "stacked_column": {
+          "type": "stack_panel",
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "size": [ "100%c", "100%cm" ],
+          "orientation": "horizontal",
+          "controls": [
+            {
+              "feedback@dungeons_common.secondary_button": {
+                "$pressed_button_name": "button.feedback_button_pressed",
+                "size": [20, 20],
+                "$button_type": "image",
+                "$button_image_texture": "textures/dui/icons/feedback",
+                "$button_image_size": [14, 14]
+              }
+            },
+            {
+              "spacer0": {
+                "type": "panel",
+                "size": [8, 0]
+              }
+            },
+            {
+              "achievements@dungeons_common.secondary_button": {
+                "$pressed_button_name": "button.menu_achievements",
+                "size": [20, 20],
+                "$button_type": "image",
+                "$button_image_texture": "textures/dui/icons/achievements",
+                "$button_image_size": [11, 15]
+              }
+            },
+            {
+              "spacer1": {
+                "type": "panel",
+                "size": [8, 0]
+              }
+            },
+            {
+              "inbox_icon_button": {
+                "type": "panel",
+                "size": [20, 20],
+                "controls": [
+                  { "unread_notification_icon@start.unread_notification_icon": { "offset": [2, -2] } },
+                  {
+                    "inbox_button@dungeons_common.secondary_button": {
+                      "$pressed_button_name": "button.menu_inbox",
+                      "size": [20, 20],
+                      "$button_type": "image",
+                      "$button_image_texture": "textures/dui/icons/inbox",
+                      "$button_image_size": [12, 13]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "profile_btn_padding": {
+                "type": "panel",
+                "size": [ 8, 0 ],
+                "bindings": [
+                  {
+                    "binding_name": "#profile_button_a_visible",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "profile_btn": {
+                "type": "panel",
+                "size": [ "100%c", 20 ],
+                "controls": [
+                  {
+                    "profile_button@common_buttons.light_content_button": {
+                      "size": [55, 20],
+                      "$pressed_button_name": "button.menu_profile",
+                      "$button_content_size_override": [ "100%c", "100%c - 4px" ],
+                      "$button_content": "start.profile_button_content",
+                      "$default_button_texture": "textures/dui/buttons/secondary_button",
+                      "$hover_button_texture": "textures/dui/buttons/secondary_button_hover",
+                      "$pressed_button_texture": "textures/dui/buttons/secondary_button_hover",
+                      "$default_state_border_visible": false,
+                      "$hover_state_border_visible": false,
+                      "$pressed_state_border_visible": false
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#profile_button_a_visible",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "upper_online_buttons_panel": {
+    "type": "panel",
+    "size": [ "100%", "100%c + 10px" ],
+    "controls": [
+      {
+        "stacked_column": {
+          "type": "stack_panel",
+          "anchor_from": "right_middle",
+          "anchor_to": "right_middle",
+          "size": [ "100%c", "100%cm" ],
+          "orientation": "horizontal",
+          "controls": [
+            {
+              "signin_text_panel": {
+                "type": "image",
+                "texture": "textures/dui/buttons/secondary_button",
+                "size": ["100%c + 10px", 20],
+                "controls": [
+                  {
+                    "signingin": {
+                      "type": "label",
+                      "font_type": "smooth",
+                      "font_scale_factor": 1.2,
+                      "text": "#signingin_text",
+                      "bindings": [
+                        {
+                          "binding_name": "#signingin_text"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#signingin_visible",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "signin_padding": {
+                "ignored": "($nx_os or $is_ps4)",
+                "type": "panel",
+                "size": [ 8, 0 ],
+                "bindings": [
+                  {
+                    "binding_name": "#sign_in_visible",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "signin@dungeons_common.secondary_button": {
+                "$pressed_button_name": "button.signin",
+                "size": [55, 20],
+                "$button_type": "image_text",
+                "$button_image_texture": "textures/dui/icons/signin",
+                "$button_image_size": [12, 11],
+                "$button_text": "Sign In",
+                "$button_font_type": "smooth",
+                "$button_font_scale_factor": 1.2,
+                "bindings": [
+                  {
+                    "binding_name": "#sign_in_visible",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#sign_in_visible"
+      },
+      {
+        "binding_name": "#signingin_visible"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#sign_in_visible or #signingin_visible)",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  "gathering_panel@common.empty_panel": {
+    "size": [ "100%", "100%c" ],
+    "controls": [
+      {
+        "inner_panel": {
+          "type": "image",
+          "texture": "textures/dui/modal_background_thin",
+          "size": [200, 50],
+          "anchor_to": "right_middle",
+          "anchor_from": "right_middle",
+          "controls": [
+            {
+              "event": {
+                "type": "label",
+                "text": "event",
+                "font_type": "MinecraftTen",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [90, 7]
+              }
+            },
+            {
+              "caption_and_padding": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [90, 19],
+                "size": [ "100%c", "100%c" ],
+                "layer": 14,
+                "controls": [
+                  {
+                    "caption@start.gathering_caption_label": {}
+                  }
+                ]
+              }
+            },
+            {
+              "badge_and_padding": {
+                "type": "panel",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [10, 0],
+                "size": [ "100%c", 30 ],
+                "controls": [
+                  {
+                    "badge@start.gathering_badge": {}
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#gathering_badge_visible",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "gathering_button@dungeons_common.primary_button": {
+                "size": [ 20, 20 ],
+                "anchor_from": "right_middle",
+                "anchor_to": "right_middle",
+                "offset": [-10, 0],
+                "$button_text_offset": [1, 0],
+                "$pressed_button_name": "button.gathering",
+                "$button_text": "§r>",
+                "$focus_override_right": "play_button",
+                "bindings": [
+                  {
+                    "binding_name": "#gathering_button_enabled",
+                    "binding_name_override": "#enabled"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#gathering_enabled",
+        "binding_name_override": "#visible"
+      }
+    ]
+  },
+
+  "gathering_badge": {
+    "type": "image",
+    "size": [ "237%y", "100%" ],
+    "texture": "textures/ui/hud_tip_text_background",
+    "layer": 20,
+    "bindings": [
+      {
+        "binding_name": "#gathering_badge",
+        "binding_name_override": "#texture"
+      }
+    ]
+  },
+  
+  "gathering_caption_label": {
+    "type": "label",
+    "text": "#text",
+    "size": [ 88, "default" ],
+    "layer": 10,
+    "font_type": "smooth",
+    "$gathering_caption_foreground_color|default": "$0_color_format",
+    "color": "$gathering_caption_foreground_color",
+    "bindings": [
+      {
+        "binding_name": "#gathering_countdown_text",
+        "binding_name_override": "#text",
+        "binding_condition": "always_when_visible"
+      },
+      {
+        "binding_name": "#gathering_caption_foreground_color",
+        "binding_name_override": "#color"
+      }
+    ]
+  },
+
+  "gamerpic": {
+    "size": [ 12, 12 ]
+  },
+
+  "alex_icon": {
+    "size": [ 12, 12 ]
+  },
+
+  "profile_button_content": {
+    "type": "stack_panel",
+    "size": [ "100%c", 24 ],
+    "orientation": "horizontal",
+    "controls": [
+      {
+        "gamerpic_offset_wrapper": {
+          "type": "panel",
+          "size": [ "100%c", "100%c" ],
+          "controls": [
+            {
+              "gamerpic_with_border": {
+                "type": "panel",
+                "size": [ 12, 12 ],
+                "offset": [ -2, 6 ],
+                "controls": [
+                  {
+                    "gamerpic@start.gamerpic": {
+                      "$gamerpic_visible": "#show_gamerpic"
+                    }
+                  },
+                  {
+                    "alex_icon@start.alex_icon": {
+                      "bindings": [
+                        {
+                          "binding_name": "(not #show_gamerpic)",
+                          "binding_name_override": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "padding_middle": {
+          "type": "panel",
+          "size": [ 3, 0 ]
+        }
+      },
+      {
+        "vertically_central_text": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "size": [ "100%c", "100%c" ],
+          "controls": [
+            {
+              "top_padding": {
+                "type": "panel",
+                "size": [ "0px", 6 ]
+              }
+            },
+            {
+              "profile_button_label": {
+                "type": "label",
+                "text": "Profile",
+                "font_type": "smooth",
+                "font_scale_factor": 1.2
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "main_buttons_stack_panel": {
+    "ignored": true
+  },
+
+  "skin_or_profile_panel": {
+    "type": "panel",
+    "size": [ "100%c", "100%c" ],
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_middle",
+    "variables": [
+      {
+        "requires": "($showing_new_player_flow_buttons)",
+        "$anim_type": "@start.anim_main_buttons_panel_alpha"
+      },
+      {
+        "requires": "(not $showing_new_player_flow_buttons)",
+        "$anim_type": 1.0
+      }
+    ],
+    "alpha": "$anim_type",
+    "controls": [
+      {
+        "background": {
+          "type": "image",
+          "texture": "textures/dui/skin_panel_bg",
+          "alpha": 0.8,
+          "size": ["100%c + 15px", "100%c + 15px"],
+          "controls": [
+            {
+              "name_and_button": {
+                "type": "stack_panel",
+                "size": ["100%cm", "100%c"],
+                "controls": [
+                  {
+                    "name_tag": {
+                      "type": "label",
+                      "layer": 2,
+                      "text": "#text",
+                      "size": ["100%sm", "default"],
+                      "text_alignment": "center",
+                      "font_type": "smooth",
+                      "color": [0.61, 0.64, 0.66],
+                      "font_scale_factor": 1.3,
+                      "alpha": 0.8,
+                      "bindings": [
+                        {
+                          "binding_name": "#playername",
+                          "binding_name_override": "#text"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "spacer": {
+                      "type": "panel",
+                      "size": [0, 5]
+                    }
+                  },
+                  {
+                    "dressing_room_button@dungeons_common.outlined_button": {
+                      "$pressed_button_name": "button.to_profile_screen",
+                      "size": [110, 25],
+                      "$button_font_scale_factor": 1.5,
+                      "$button_text": "Switch Skin"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "skin_viewer_panel": {
+    "type": "input_panel",
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "size": [ "100%", "100% - 24px" ],
+    "offset": [0, -20],
+    "gesture_tracking_button": "button.turn_doll",
+    "tts_ignore_count": true,
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "button.turn_doll",
+        "mapping_type": "pressed",
+        "button_up_right_of_first_refusal": true
+      }
+    ],
+    "controls": [
+      {
+        "paper_doll_panel": {
+          "type": "panel",
+          "size": [ "100%", "100% - 10px" ],
+
+          "controls": [
+            {
+              "paper_doll": {
+                "type": "custom",
+                "renderer": "paper_doll_renderer",
+                "camera_tilt_degrees": -10,
+                "starting_rotation": 20,
+                "layer": 2,
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "rotation": "gesture_x",
+                "size": [ "100%", "100%" ],
+                "offset": [ 0, -22 ],
+                "animation_reset_name": "screen_animation_reset",
+                "anims": [
+                  "@common.screen_exit_size_animation_push",
+                  "@common.screen_exit_size_animation_pop",
+                  "@common.screen_entrance_size_animation_push",
+                  "@common.screen_entrance_size_animation_pop"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "viewer_panel",
+                    "source_property_name": "#gesture_delta_source",
+                    "target_property_name": "#gesture_delta_source"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "viewer_panel",
+                    "source_property_name": "#gesture_mouse_delta_x",
+                    "target_property_name": "#gesture_mouse_delta_x"
+                  },
+                  {
+                    "binding_name": "#is_appearance_visible",
+                    "binding_name_override": "#visible",
+                    "binding_condition": "always"
+                  }
+                ]
+              }
+            },
+            {
+              "appearacne_loading_panel@common_store.progress_loading": {
+                "$hide_failure_text": true,
+                "$hide_progress_loading_outline": true,
+                "$source_control_name": "paper_doll",
+                "$source_property_name": "(not #visible)"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  //new contents
+
+  "dui_play_button": {
+    "type": "panel",
+    "anchor_from": "bottom_left",
+    "anchor_to": "bottom_left",
+    "offset": "@start.play_offset_in",
+    "size": ["100%cm", 68],
+    "controls": [
+      {
+        "play_button_toggle@common_toggles.light_text_toggle": {
+          "size": [152, 30],
+          "layer": 0,
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "$button_text": "",
+          "$toggle_name": "online_offline",
+          "$toggle_view_binding_name": "base_toggle_state",
+          "$default_texture": "textures/dui/buttons/primary_button",
+          "$pressed_texture": "textures/dui/buttons/primary_button",
+          "$default_texture_alpha": 0.4,
+          "$hover_texture_alpha": 0.7,
+          "$default_checked_texture_alpha": 0,
+          "$hover_checked_texture_alpha": 0,
+          "$default_border_visible": false,
+          "$hover_border_visible": false
+        }
+      },
+      {
+        "toggle_top_panel": {
+          "layer": 7,
+          "type": "stack_panel",
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "size": ["100%c", "100%cm"],
+          "orientation": "horizontal",
+          "offset": [0, 7],
+          "controls": [
+            {
+              "online_game": {
+                "type": "label",
+                "font_type": "smooth",
+                "font_scale_factor": 1.3,
+                "text": "Online Game",
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "online_toggle_state",
+                    "source_property_name": "#toggle_state",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "offline_game": {
+                "type": "label",
+                "font_type": "smooth",
+                "font_scale_factor": 1.3,
+                "text": "Offline Game",
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "offline_toggle_state",
+                    "source_property_name": "#toggle_state",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "divider": {
+                "type": "panel",
+                "size": ["100%c + 6px", "100%c"],
+                "controls": [
+                  {
+                    "divider_image": {
+                      "type": "image",
+                      "offset": [-1, 0],
+                      "texture": "textures/dui/divider_start_scrn",
+                      "size": [2, 13]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "change": {
+                "type": "label",
+                "font_type": "smooth",
+                "font_scale_factor": 1.3,
+                "text": "Change"
+              }
+            },
+            {
+              "up_arrow": {
+                "type": "panel",
+                "size": ["100%c + 6px", "100%c"],
+                "controls": [
+                  {
+                    "divider_image": {
+                      "type": "image",
+                      "texture": "textures/dui/up_arrow_start_scrn",
+                      "size": [10, 12]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "base_toggle_state",
+              "source_property_name": "(not #toggle_state)",
+              "target_property_name": "#visible",
+              "resolve_sibling_scope": true
+            }
+          ]
+        }
+      },
+      {
+        "toggled_panel": {
+          "type": "image",
+          "texture": "textures/dui/buttons/primary_button",
+          "alpha": 0.4,
+          "anchor_from": "top_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [0, 30],
+          "size": [150, 59],
+          "layer": 9,
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "base_toggle_state",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible",
+              "resolve_sibling_scope": true
+            }
+          ],
+          "controls": [
+            {
+              "online_toggle@common_toggles.light_text_toggle": {
+                "$button_type_panel": "start.top_button_panel",
+                "size": [146, 25],
+                "offset": [0, 2],
+                "$radio_toggle_group": true,
+                "$toggle_group_forced_index": 1,
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "$button_text": "ONLINE GAME",
+                "$toggle_name": "online_offline_toggle",
+                "$toggle_view_binding_name": "online_toggle_state",
+                "$pressed_no_hover_texture": "textures/dui/buttons/sp_button_hover",
+                "$pressed_texture": "textures/dui/buttons/sp_button_hover",
+                "$default_texture_alpha": 0,
+                "$default_checked_texture_alpha": 0,
+                "$default_border_visible": false,
+                "$hover_border_visible": false
+              }
+            },
+            {
+              "offline_toggle@common_toggles.light_text_toggle": {
+                "$button_type_panel": "start.top_button_panel",
+                "size": [146, 25],
+                "$radio_toggle_group": true,
+                "$toggle_group_forced_index": 0,
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [0, 25],
+                "$button_text": "OFFLINE GAME",
+                "$toggle_name": "online_offline_toggle",
+                "$toggle_view_binding_name": "offline_toggle_state",
+                "$pressed_no_hover_texture": "textures/dui/buttons/sp_button_hover",
+                "$pressed_texture": "textures/dui/buttons/sp_button_hover",
+                "$default_texture_alpha": 0,
+                "$default_checked_texture_alpha": 0,
+                "$default_border_visible": false,
+                "$hover_border_visible": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "play_button_toggle_2@common_toggles.light_text_toggle": {
+          "size": [17, 17],
+          "layer": 0,
+          "$radio_toggle_group": true,
+          "$toggle_default_state": true,
+          "$toggle_group_forced_index": 1,
+          "anchor_from": "top_right",
+          "anchor_to": "bottom_right",
+          "offset": [18, -14],
+          "$button_text": "x",
+          "$new_ui_label_offset": [0.5, -0.5],
+          "$toggle_name": "online_offline",
+          "$default_text_color": [1, 1, 1],
+          "$hover_text_color": [1, 1, 1],
+          "$default_checked_text_color": [1, 1, 1],
+          "$hover_checked_text_color": [1, 1, 1],
+          "$toggle_view_binding_name": "toggled_toggle_state",
+          "$default_texture": "textures/dui/buttons/keyboard_button",
+          "$pressed_texture": "textures/dui/buttons/keyboard_button",
+          "$hover_texture": "textures/dui/buttons/keyboard_button",
+          "$pressed_no_hover_texture": "textures/dui/buttons/keyboard_button",
+          "$default_texture_alpha": 0.7,
+          "$default_checked_texture_alpha": 0.7,
+          "$default_border_visible": false,
+          "$hover_border_visible": false,
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "base_toggle_state",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible",
+              "resolve_sibling_scope": true
+            }
+          ]
+        }
+      },
+      {
+        "play_button@dungeons_common.primary_button": {
+          "size": [150, 45],
+          "layer": 10,
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "$button_font_scale_factor": 1.5,
+          "$pressed_button_name": "$play_button_target",
+          "$button_text": "start game",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "offline_toggle_state",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "play_button_SERVER@dungeons_common.primary_button": {
+          "size": [150, 45],
+          "layer": 10,
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "$button_font_scale_factor": 1.5,
+          "$pressed_button_name": "button.menu_servers",
+          "$button_text": "online game",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "online_toggle_state",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "dui_button_stack": {
+    "type": "stack_panel",
+    "size": ["100%c", "100%cm"],
+    "orientation": "horizontal",
+    "anchor_from": "bottom_right",
+    "anchor_to": "bottom_right",
+    "offset": "@start.button_stack_offset_in",
+    "controls": [
+      {
+        "settings@dungeons_common.secondary_button": {
+          "$pressed_button_name": "button.menu_settings",
+          "size": [65, 20],
+          "$button_type": "image_text",
+          "$button_image_texture": "textures/dui/icons/settings",
+          "$button_image_size": [11, 11],
+          "$button_text": "Settings",
+          "$button_font_type": "smooth",
+          "$button_font_scale_factor": 1.2
+        }
+      },
+      {
+        "spacer@dungeons_common.spacer": {
+          "size": [8, 0]
+        }
+      },
+      {
+        "realms@dungeons_common.secondary_button": {
+          "$pressed_button_name": "button.menu_realms",
+          "size": [60, 20],
+          "$button_type": "image_text",
+          "$button_image_texture": "textures/dui/icons/realms",
+          "$button_image_size": [8, 10],
+          "$button_image_offset": [0, 1],
+          "$button_text": "Realms",
+          "$button_font_type": "smooth",
+          "$button_font_scale_factor": 1.2
+        }
+      },
+      {
+        "spacer1@dungeons_common.spacer": {
+          "size": [8, 0]
+        }
+      },
+      {
+        "marketplace@dungeons_common.secondary_button": {
+          "$pressed_button_name": "button.menu_store",
+          "size": [85, 20],
+          "$button_type": "image_text",
+          "$button_image_texture": "textures/dui/icons/marketplace",
+          "$button_image_size": [12, 12],
+          "$button_text": "Marketplace",
+          "$button_font_type": "smooth",
+          "$button_font_scale_factor": 1.2
+        }
+      },
+      {
+        "spacer2@dungeons_common.spacer": {
+          "size": [8, 0]
+        }
+      },
+      {
+        "exit@dungeons_common.secondary_button": {
+          "$pressed_button_name": "button.menu_exit",
+          "size": [45, 20],
+          "$button_type": "image_text",
+          "$button_image_texture": "textures/dui/icons/exit",
+          "$button_image_size": [12, 11],
+          "$button_text": "Exit",
+          "$button_font_type": "smooth",
+          "$button_font_scale_factor": 1.2
+        }
+      }
+    ]
+  },
+
+  "top_button_panel": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": ["100% - 8px", "100% - 7px"],
+    "controls": [
+      {
+        "button_text": {
+          "type": "label",
+          "size": ["fill", "default"],
+          "text": "$button_text",
+          "font_type": "smooth",
+          "font_scale_factor": 1.2,
+          "$color|default": [1, 1, 1],
+          "variables": [
+            {
+              "requires": "($toggle_checked_hover or $toggle_unchecked_hover)",
+              "$color": [0.38, 0.81, 0.45]
+            }
+          ],
+          "color": "$color"
+        }
+      },
+      {
+        "tick_mark": {
+          "type": "image",
+          "size": [10.5, 10.5],
+          "texture": "textures/dui/tick_mark_start_scrn",
+          "visible": "($toggle_checked or $toggle_checked_hover)"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "namespace": "chat_settings",
+
+  "chat_settings_popup": {
+    "$no_close_button": true,
+    "$show_custom_close_button": true,
+    "$screen_background_alpha": 0,
+    "$fill_alpha": 0
+  },
+
+  "chat_settings_scrolling_content": {
+    "size": [ "100% - 1px", "100%c" ]
+  },
+
+  "reset_button@dungeons_common.primary_button": {
+    "size": [ "100%", 25 ],
+    "$pressed_button_name": "button.reset_chat_settings",
+    "$button_text": "options.resetSettings",
+
+    "$focus_id": "reset_button_focus_id",
+    "$focus_override_down": "mute_all_toggle_focus_id"
+  },
+
+  "chat_setting_scrolling_panel": {
+    "size": [ 240, 190 ],
+    "offset": [0, 3],
+    "$scroll_bar_left_padding_size": [ 3, 0 ],
+    "$scroll_size": [5, "100%"],
+    "$scroll_bar_right_padding_size": [ 2, 0 ]
+  }
+}
