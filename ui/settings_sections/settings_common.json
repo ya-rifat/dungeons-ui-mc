@@ -3,9 +3,6 @@
     "type": "panel",
     "controls": [
       {
-        "background@dungeons_common.default_dungeons_background": {}
-      },
-      {
         "version@dungeons_common.smooth_grey_text": {
           "$text": "Dungeons UI v - 0.1",
           "anchor_from": "top_left",
@@ -77,6 +74,48 @@
               "source_property_name": "(not #toggle_state)",
               "target_property_name": "#visible"
             }
+          ],
+          "$button_mappings": [
+            {
+              "from_button_id": "button.menu_cancel",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "global"
+            },
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed"
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.menu_ok",
+              "mapping_type": "focused"
+            },
+            {
+              "from_button_id": "button.controller_back",
+              "to_button_id": "button.controller_back",
+              "mapping_type": "focused",
+              "ignored": "(not $allow_controller_back_button_mapping)"
+            },
+            {
+              "ignored": "(not $enable_directional_toggling)",
+              "from_button_id": "button.menu_left",
+              "to_button_id": "$toggle_off_button",
+              "mapping_type": "pressed",
+              "input_mode_condition": "gamepad"
+            },
+            {
+              "ignored": "(not $enable_directional_toggling)",
+              "from_button_id": "button.menu_right",
+              "to_button_id": "$toggle_on_button",
+              "mapping_type": "pressed",
+              "input_mode_condition": "gamepad"
+            },
+            {
+              "ignored": "(not $enable_hover_event_mapping)",
+              "to_button_id": "$toggle_hover_event_mapping",
+              "mapping_type": "pressed"
+            }
           ]
         }
       },
@@ -86,6 +125,23 @@
           "anchor_to": "top_right",
           "offset": [-25, 25],
           "layer": 5,
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_cancel",
+              "to_button_id": "$pressed_button_name",
+              "mapping_type": "global"
+            },
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "$pressed_button_name",
+              "mapping_type": "pressed"
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "$pressed_button_name",
+              "mapping_type": "focused"
+            }
+          ],
           "bindings": [
             {
               "binding_type": "view",
@@ -350,6 +406,23 @@
   },
 
   "dynamic_dialog_screen": {
+    "$screen_bg_content": "dungeons_common.default_dungeons_background",
+    "$header_safezone_control": "common.empty_panel",
+    "$header_bar_control": "common.empty_panel",
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_tab_left",
+        "to_button_id": "button.menu_tab_left",
+        "mapping_type": "global",
+        "scope": "view"
+      },
+      {
+        "from_button_id": "button.menu_tab_right",
+        "to_button_id": "button.menu_tab_right",
+        "mapping_type": "global",
+        "scope": "view"
+      }
+    ],
     "$screen_animations": [
       "@common.screen_exit_animation_push_fade",
       "@common.screen_exit_animation_pop_fade",

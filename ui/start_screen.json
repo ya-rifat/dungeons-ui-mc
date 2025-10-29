@@ -1,9 +1,9 @@
 {
   "namespace": "start",
 
-  // "start_screen": {
-  //   "$screen_bg_content": "animation.animation_panel"
-  // },
+  "start_screen": {
+    "$screen_bg_content": "start.background"
+  },
 
   //some anims
   "title_offset_in": {
@@ -37,6 +37,10 @@
     "duration": 0.5,
     "easing": "out_circ"
   },
+
+  "background@dungeons_common.menu_background": {
+    "$ui_background_texture": "textures/dui_backgrounds/main_menu"
+  },
   
   "start_screen_content": {
     "modifications": [
@@ -50,11 +54,6 @@
               "offset": "@start.title_offset_in",
               "anchor_from": "top_left",
               "anchor_to": "top_left"
-            }
-          },
-          {
-            "background@dungeons_common.menu_background": {
-              "$ui_background_texture": "textures/dui_backgrounds/main_menu"
             }
           },
           {
@@ -306,7 +305,7 @@
   },
 
   "gathering_panel@common.empty_panel": {
-    "size": [ "100%", "100%c" ],
+    "size": [ "100%", "100%c + 10px" ],
     "controls": [
       {
         "inner_panel": {
@@ -319,11 +318,16 @@
             {
               "event": {
                 "type": "label",
-                "text": "event",
+                "text": "#gathering_button_text",
                 "font_type": "MinecraftTen",
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
-                "offset": [90, 7]
+                "offset": [90, 7],
+                "bindings": [
+                  {
+                    "binding_name": "#gathering_button_text"
+                  }
+                ]
               }
             },
             {
@@ -342,24 +346,7 @@
               }
             },
             {
-              "badge_and_padding": {
-                "type": "panel",
-                "anchor_from": "left_middle",
-                "anchor_to": "left_middle",
-                "offset": [10, 0],
-                "size": [ "100%c", 30 ],
-                "controls": [
-                  {
-                    "badge@start.gathering_badge": {}
-                  }
-                ],
-                "bindings": [
-                  {
-                    "binding_name": "#gathering_badge_visible",
-                    "binding_name_override": "#visible"
-                  }
-                ]
-              }
+              "badge_and_caption@start.badge_and_caption": {}
             },
             {
               "gathering_button@dungeons_common.primary_button": {
@@ -387,6 +374,17 @@
       {
         "binding_name": "#gathering_enabled",
         "binding_name_override": "#visible"
+      }
+    ]
+  },
+
+  "badge_and_caption": {
+    "size": ["80%", 30],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "caption_and_padding"
       }
     ]
   },
@@ -670,6 +668,8 @@
           "anchor_from": "top_middle",
           "anchor_to": "top_middle",
           "$button_text": "",
+          "$radio_toggle_group": true,
+          "$toggle_group_forced_index": 1,
           "$toggle_name": "online_offline",
           "$toggle_view_binding_name": "base_toggle_state",
           "$default_texture": "textures/dui/buttons/primary_button",
@@ -777,14 +777,76 @@
       },
       {
         "toggled_panel": {
-          "type": "image",
-          "texture": "textures/dui/buttons/primary_button",
-          "alpha": 0.4,
+          "type": "input_panel",
+          "size": ["100%c", "100%c"],
           "anchor_from": "top_middle",
           "anchor_to": "bottom_middle",
           "offset": [0, 30],
-          "size": [150, 59],
           "layer": 9,
+          "modal": true,
+          "$updated_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "mapping_type": "pressed",
+              "consume_event": false
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.menu_ok",
+              "mapping_type": "focused",
+              "consume_event": false
+            },
+            {
+              "from_button_id": "button.controller_back",
+              "to_button_id": "button.controller_back",
+              "mapping_type": "focused",
+              "ignored": "(not $allow_controller_back_button_mapping)",
+              "consume_event": false
+            },
+            {
+              "ignored": "(not $enable_directional_toggling)",
+              "from_button_id": "button.menu_left",
+              "to_button_id": "$toggle_off_button",
+              "mapping_type": "pressed",
+              "input_mode_condition": "gamepad",
+              "consume_event": false
+            },
+            {
+              "ignored": "(not $enable_directional_toggling)",
+              "from_button_id": "button.menu_right",
+              "to_button_id": "$toggle_on_button",
+              "mapping_type": "pressed",
+              "input_mode_condition": "gamepad",
+              "consume_event": false
+            },
+            {
+              "ignored": "(not $enable_hover_event_mapping)",
+              "to_button_id": "$toggle_hover_event_mapping",
+              "mapping_type": "pressed",
+              "consume_event": false
+            }
+          ],
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.close_submenu",
+              "mapping_type": "global",
+              "scope": "global"
+            },
+            {
+              "from_button_id": "button.menu_cancel",
+              "to_button_id": "button.close_submenu",
+              "mapping_type": "global",
+              "scope": "global"
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.close_submenu",
+              "mapping_type": "pressed",
+              "scope": "global"
+            }
+          ],
           "bindings": [
             {
               "binding_type": "view",
@@ -796,81 +858,80 @@
           ],
           "controls": [
             {
-              "online_toggle@common_toggles.light_text_toggle": {
-                "$button_type_panel": "start.top_button_panel",
-                "size": [146, 25],
-                "offset": [0, 2],
-                "$radio_toggle_group": true,
-                "$toggle_group_forced_index": 1,
-                "anchor_from": "top_middle",
-                "anchor_to": "top_middle",
-                "$button_text": "ONLINE GAME",
-                "$toggle_name": "online_offline_toggle",
-                "$toggle_view_binding_name": "online_toggle_state",
-                "$pressed_no_hover_texture": "textures/dui/buttons/sp_button_hover",
-                "$pressed_texture": "textures/dui/buttons/sp_button_hover",
-                "$default_texture_alpha": 0,
-                "$default_checked_texture_alpha": 0,
-                "$default_border_visible": false,
-                "$hover_border_visible": false
+              "toggled_content": {
+                "type": "image",
+                "texture": "textures/dui/buttons/primary_button",
+                "alpha": 0.4,
+                "size": [150, 59],
+                "controls": [
+                  {
+                    "play_button_toggle_2@common_toggles.light_template_toggle": {
+                      "size": [0, 0],
+                      "layer": 0,
+                      "$radio_toggle_group": true,
+                      "$toggle_default_state": true,
+                      "$toggle_group_forced_index": 0,
+                      "sound_volume": 0.0,
+                      "sound_pitch": 0.0,
+                      "$toggle_name": "online_offline",
+                      "$button_type_panel": "common.empty_panel",
+                      "$hover_texture_alpha": 0,
+                      "$hover_checked_texture_alpha": 0,
+                      "$default_texture_alpha": 0,
+                      "$default_checked_texture_alpha": 0,
+                      "$button_mappings": [
+                        {
+                          "from_button_id": "button.close_submenu",
+                          "to_button_id": "button.menu_select",
+                          "mapping_type": "global"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "online_toggle@common_toggles.light_text_toggle": {
+                      "$button_type_panel": "start.top_button_panel",
+                      "size": [146, 25],
+                      "offset": [0, 2],
+                      "$radio_toggle_group": true,
+                      "$toggle_group_forced_index": 1,
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "$button_text": "ONLINE GAME",
+                      "$toggle_name": "online_offline_toggle",
+                      "$toggle_view_binding_name": "online_toggle_state",
+                      "$pressed_no_hover_texture": "textures/dui/buttons/sp_button_hover",
+                      "$pressed_texture": "textures/dui/buttons/sp_button_hover",
+                      "$default_texture_alpha": 0,
+                      "$default_checked_texture_alpha": 0,
+                      "$default_border_visible": false,
+                      "$hover_border_visible": false,
+                      "$button_mappings": "$updated_mappings"
+                    }
+                  },
+                  {
+                    "offline_toggle@common_toggles.light_text_toggle": {
+                      "$button_type_panel": "start.top_button_panel",
+                      "size": [146, 25],
+                      "$radio_toggle_group": true,
+                      "$toggle_group_forced_index": 0,
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [0, 25],
+                      "$button_text": "OFFLINE GAME",
+                      "$toggle_name": "online_offline_toggle",
+                      "$toggle_view_binding_name": "offline_toggle_state",
+                      "$pressed_no_hover_texture": "textures/dui/buttons/sp_button_hover",
+                      "$pressed_texture": "textures/dui/buttons/sp_button_hover",
+                      "$default_texture_alpha": 0,
+                      "$default_checked_texture_alpha": 0,
+                      "$default_border_visible": false,
+                      "$hover_border_visible": false,
+                      "$button_mappings": "$updated_mappings"
+                    }
+                  }
+                ]
               }
-            },
-            {
-              "offline_toggle@common_toggles.light_text_toggle": {
-                "$button_type_panel": "start.top_button_panel",
-                "size": [146, 25],
-                "$radio_toggle_group": true,
-                "$toggle_group_forced_index": 0,
-                "anchor_from": "top_middle",
-                "anchor_to": "top_middle",
-                "offset": [0, 25],
-                "$button_text": "OFFLINE GAME",
-                "$toggle_name": "online_offline_toggle",
-                "$toggle_view_binding_name": "offline_toggle_state",
-                "$pressed_no_hover_texture": "textures/dui/buttons/sp_button_hover",
-                "$pressed_texture": "textures/dui/buttons/sp_button_hover",
-                "$default_texture_alpha": 0,
-                "$default_checked_texture_alpha": 0,
-                "$default_border_visible": false,
-                "$hover_border_visible": false
-              }
-            }
-          ]
-        }
-      },
-      {
-        "play_button_toggle_2@common_toggles.light_text_toggle": {
-          "size": [17, 17],
-          "layer": 0,
-          "$radio_toggle_group": true,
-          "$toggle_default_state": true,
-          "$toggle_group_forced_index": 1,
-          "anchor_from": "top_right",
-          "anchor_to": "bottom_right",
-          "offset": [18, -14],
-          "$button_text": "x",
-          "$new_ui_label_offset": [0.5, -0.5],
-          "$toggle_name": "online_offline",
-          "$default_text_color": [1, 1, 1],
-          "$hover_text_color": [1, 1, 1],
-          "$default_checked_text_color": [1, 1, 1],
-          "$hover_checked_text_color": [1, 1, 1],
-          "$toggle_view_binding_name": "toggled_toggle_state",
-          "$default_texture": "textures/dui/buttons/keyboard_button",
-          "$pressed_texture": "textures/dui/buttons/keyboard_button",
-          "$hover_texture": "textures/dui/buttons/keyboard_button",
-          "$pressed_no_hover_texture": "textures/dui/buttons/keyboard_button",
-          "$default_texture_alpha": 0.7,
-          "$default_checked_texture_alpha": 0.7,
-          "$default_border_visible": false,
-          "$hover_border_visible": false,
-          "bindings": [
-            {
-              "binding_type": "view",
-              "source_control_name": "base_toggle_state",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#visible",
-              "resolve_sibling_scope": true
             }
           ]
         }

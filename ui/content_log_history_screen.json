@@ -11,9 +11,6 @@
           "size": [ "100%", "100%" ],
           "controls": [
             {
-              "background@dungeons_common.default_dungeons_background": {}
-            },
-            {
               "version@dungeons_common.smooth_grey_text": {
                 "$text": "Dungeons UI v - 0.1",
                 "anchor_from": "top_left",
@@ -292,6 +289,7 @@
   },
 
   "content_log_history_screen": {
+    "$screen_bg_content": "dungeons_common.default_dungeons_background",
     "$screen_animations": [
       "@common.screen_exit_animation_push_fade",
       "@common.screen_exit_animation_pop_fade",

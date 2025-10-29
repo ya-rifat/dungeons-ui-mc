@@ -7,5 +7,10 @@
   "new_ui_form_fitting_button_panel/border": {
     "$button_border_alpha_custom|default": 1,
     "alpha": "$button_border_alpha_custom"
+  },
+
+  "new_ui_height_fitting_button_panel/border": {
+    "$button_border_alpha_custom|default": 1,
+    "alpha": "$button_border_alpha_custom"
   }
 }

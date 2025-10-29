@@ -17,27 +17,12 @@
     "easing": "linear"
   },
 
-  "loading_background": {
-    "type": "image",
-    "keep_ratio": false,
-    "layer": -50,
-    "size": ["100%", "100%"],
-    "texture": "textures/dui_backgrounds/settings_background",
-    "controls": [
-      {
-        "background_frame": {
-          "type": "image",
-          "texture": "textures/dui_backgrounds/background_frame",
-          "alpha": 0.5,
-          "layer": 5,
-          "size": [ "100% - 10px", "100% - 10px" ]
-        }
-      }
-    ]
-  },
-
   "simple_popup_dialog_base": {
     "$button_size": [ "90%", 28 ]
+  },
+
+  "modal_progress_screen": {
+    "$screen_bg_content": "dungeons_common.default_dungeons_background"
   },
 
   "modal_progress_panel_with_cancel": {
@@ -47,7 +32,7 @@
     "controls": [
       {
         "common_panel@common.common_panel": {
-          "$dialog_background": "progress.loading_background",
+          "$dialog_background": "common.empty_panel",
           "$fill_alpha": "$background_fill_alpha",
           "$show_close_button": false
         }
@@ -249,12 +234,13 @@
     ]
   },
 
+  "world_saving_progress_screen": {
+    "$screen_bg_content": "dungeons_common.default_dungeons_background"
+  },
+
   "world_save_modal_progress_screen_content": {
     "type": "panel",
     "controls": [
-      {
-        "loading_background@progress.loading_background": {}
-      },
       {
         "loading_anim_image": {
           "type": "image",
@@ -386,18 +372,25 @@
     ]
   },
 
+  "world_loading_background": {
+    "type": "image",
+    "keep_ratio": false,
+    "layer": -50,
+    "size": ["100%", "100%"],
+    "$texture_path": "('textures/dui_backgrounds/default/' + $world_loading_background)",
+    "texture": "$texture_path"
+  },
+
+  "world_loading_progress_screen": {
+    "$screen_bg_content": "progress.world_loading_background"
+  },
+
+  "world_convert_modal_progress_screen": {
+    "$screen_bg_content": "progress.world_loading_background"
+  },
+
   "world_convert_modal_progress_screen_content": {
     "controls": [
-      {
-        "loading_background": {
-          "type": "image",
-          "keep_ratio": false,
-          "layer": -50,
-          "size": ["100%", "100%"],
-          "$texture_path": "('textures/dui_backgrounds/default/' + $world_loading_background)",
-          "texture": "$texture_path"
-        }
-      },
       {
         "difficulty_decor": {
           "type": "image",
@@ -459,7 +452,6 @@
           },
           "$foreground_color": [1, 0.8, 0.3],
           "$shadow_color": [0.93, 0.415, 0.1],
-          "$shadow_offset": [1.5, 1.5],
           "$localize_label": false,
           "$font_scale_factor": 3,
           "bindings": [

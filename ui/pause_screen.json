@@ -239,6 +239,15 @@
     "$border_visible": false
   },
 
+  "social_buttons_panel": {
+    "$default_button_texture": "textures/dui/buttons/primary_button",
+    "$hover_button_texture": "textures/dui/buttons/primary_button_hover",
+    "$pressed_button_texture": "textures/dui/buttons/primary_button_hover",
+    "$button_border_alpha_custom": 0,
+    "$default_text_color": [1, 1, 1],
+    "$button_shadow_custom": true
+  },
+
   "info_panel_new": {
     "type": "stack_panel",
     "anchor_from": "top_right",
@@ -246,7 +255,7 @@
     "layer": 100,
     "orientation": "horizontal",
     "size": ["100%c", "100%"],
-    "offset": [200, 0],
+    "offset": [225, 0],
     "controls": [
       {
         "close_panel": {
@@ -279,7 +288,7 @@
         "content": {
           "type": "image",
           "texture": "textures/dui/player_list_bg",
-          "size": [ 175, "100%" ],
+          "size": [ 200, "100%" ],
           "ignored": "$trial",
           "bindings": [
             {
@@ -319,7 +328,7 @@
     "anim_type": "size",
     "duration": 0.5,
     "from": [0, 0],
-    "to": [200, 0],
+    "to": [225, 0],
     "easing": "out_circ"
   },
 

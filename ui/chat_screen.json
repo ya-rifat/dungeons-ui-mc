@@ -279,7 +279,7 @@
   },
 
   "chat_screen": {
-    "$screen_bg_content": "common.empty_panel",
+    "$screen_bg_content": "chat.background",
     "close_on_player_hurt": false,
     "$screen_animations": [
       "@common.screen_exit_animation_push_fade",
@@ -287,6 +287,11 @@
       "@common.screen_entrance_animation_push_fade",
       "@common.screen_entrance_animation_pop_fade"
     ]
+  },
+
+  "background@dungeons_common.default_dungeons_background": {
+    "$frame_visible": false,
+    "$background_alpha": 0.8
   },
 
   "chat_screen_content": {
@@ -310,12 +315,6 @@
         "array_name": "controls",
         "operation": "insert_back",
         "value": [
-          {
-            "background@dungeons_common.default_dungeons_background": {
-              "$frame_visible": false,
-              "$background_alpha": 0.8
-            }
-          },
           {
             "version@dungeons_common.smooth_grey_text": {
               "$text": "Dungeons UI v - 0.1",

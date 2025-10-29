@@ -36,7 +36,7 @@
     "size": ["100%cm", "100%cm"],
     "$text|default": "",
     "$font_scale_factor|default": 1,
-    "$shadow_offset|default": [1.25, 1.25],
+    "$shadow_offset|default": [0, 1.5],
     "$label_bindings|default": [],
     "$localize_label|default": true,
     "controls": [
@@ -1001,7 +1001,7 @@
     "type": "image",
     "texture": "textures/dui_backgrounds/settings_background",
     "keep_ratio": false,
-    "layer": -50,
+    "layer": -100,
     "alpha": "$background_alpha",
     "size": [ "100%", "100%" ],
     "anchor_from": "top_left",
