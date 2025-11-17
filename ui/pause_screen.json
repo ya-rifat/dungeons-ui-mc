@@ -252,7 +252,7 @@
         "operation": "insert_after",
         "control_name": "return_to_game_button",
         "value": [
-          { "1@pause.vertical_padding": {} },
+          { "aa@pause.vertical_padding": {} },
           { "settings_button@pause.settings_button": {} }
         ]
       },
