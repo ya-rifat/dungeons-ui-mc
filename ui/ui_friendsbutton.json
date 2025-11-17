@@ -1,0 +1,27 @@
+{
+  "namespace": "friendsbutton",
+
+  "friendsdrawer_button_content_": {
+    "type": "panel",
+    "size": ["100%c", 28],
+    "controls": [
+      {
+        "friendsdrawer_button_content@friendsbutton.friendsdrawer_button_content": {}
+      }
+    ]
+  },
+
+  "button": {
+    "$button_content": "friendsbutton.friendsdrawer_button_content_"
+  },
+
+  "friendsdrawer_button_content": {
+    "size": ["100%c + 6px", 24],
+    "offset": [3, 1],
+    "$button_shadow_custom": true
+  },
+
+  "friendsdrawer_button_content/vertically_centered_text/top_padding": {
+    "size": [0, 2]
+  }
+}

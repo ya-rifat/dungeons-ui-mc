@@ -843,7 +843,7 @@
             {
               "from_button_id": "button.menu_ok",
               "to_button_id": "button.close_submenu",
-              "mapping_type": "pressed",
+              "mapping_type": "global",
               "scope": "global"
             }
           ],

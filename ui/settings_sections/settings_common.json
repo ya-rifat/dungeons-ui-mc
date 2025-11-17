@@ -406,6 +406,7 @@
   },
 
   "dynamic_dialog_screen": {
+    "$settings_layout": true,
     "$screen_bg_content": "dungeons_common.default_dungeons_background",
     "$header_safezone_control": "common.empty_panel",
     "$header_bar_control": "common.empty_panel",

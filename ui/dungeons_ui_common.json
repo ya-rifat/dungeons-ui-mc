@@ -268,7 +268,7 @@
     "$show_option_label|default": true,
     "$label_bindings|default": [],
 
-    "$server_form_layout|default": false,
+    "$settings_layout|default": false,
 
     "$has_option_description|default": false,
     "$option_description|default": "",
@@ -301,20 +301,20 @@
     ],
     "controls": [
       {
-        "common_layout@dungeons_common.settings_content_background": {
-          "ignored": "$server_form_layout",
+        "settings_layout@dungeons_common.settings_content_background": {
+          "ignored": "(not $settings_layout)",
           "size": ["100%", 28],
-          "$button_content_panel": "dungeons_common.common_layout"
+          "$button_content_panel": "dungeons_common.settings_layout"
         }
       },
       {
-        "server_form_layout": {
-          "ignored": "(not $server_form_layout)",
+        "general_layout": {
+          "ignored": "$settings_layout",
           "type": "panel",
           "size": ["100%", "100%c"],
           "controls": [
             {
-              "layout@dungeons_common.server_form_layout": {}
+              "layout@dungeons_common.general_layout": {}
             }
           ]
         }
@@ -328,7 +328,7 @@
     ]
   },
 
-  "common_layout": {
+  "settings_layout": {
     "type": "stack_panel",
     "orientation": "horizontal",
     "size": [ "100% - 15px", "100%cm" ],
@@ -364,7 +364,7 @@
     ]
   },
 
-  "server_form_layout": {
+  "general_layout": {
     "$slider_size_section": ["100% - 10px", 16],
     "$option_text_edit_control_size": [ "100% - 17px", 16 ],
     "type": "stack_panel",
@@ -403,43 +403,15 @@
             },
             {
               "option_tooltip_panel": {
+                "ignored": "($option_tooltip_text_binding_name = '')",
                 "type": "panel",
                 "size": [20, "100%sm"],
-                "bindings": [
-                  {
-                    "binding_name": "$option_tooltip_text_binding_name",
-                    "binding_collection_name": "$option_tooltip_collection_name",
-                    "binding_type": "$option_tooltip_binding_type",
-                    "binding_condition": "once"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "(not ($option_tooltip_text_binding_name = ''))",
-                    "target_property_name": "#visible"
-                  }
-                ],
                 "controls": [
                   {
                     "tooltip": {
-                      "type": "button",
-                      "$pressed_button_name": "button.hover_custom",
-                      "size": [13, 14],
-                      "focus_enabled": false,
-                      "$default_button_texture": "textures/dui/info",
-                      "$hover_button_texture": "textures/dui/info",
-                      "hover_control": "hover",
-                      "pressed_control": "hover",
-                      "button_mappings": [
-                        {
-                          "to_button_id": "$pressed_button_name",
-                          "mapping_type": "pressed"
-                        }
-                      ],
                       "controls": [
                         {
                           "hover": {
-                            "type": "image",
-                            "texture": "$hover_button_texture",
                             "controls": [
                               {  
                                 "tooltip_text_bg": {
@@ -476,7 +448,9 @@
                                   ]
                                 }
                               }
-                            ]
+                            ],
+                            "type": "image",
+                            "texture": "$hover_button_texture"
                           }
                         },
                         {
@@ -485,6 +459,20 @@
                             "texture": "$default_button_texture"
                           }
                         }
+                      ],
+                      "type": "button",
+                      "$pressed_button_name": "button.hover_custom",
+                      "size": [13, 14],
+                      "focus_enabled": false,
+                      "$default_button_texture": "textures/dui/info",
+                      "$hover_button_texture": "textures/dui/info",
+                      "hover_control": "hover",
+                      "pressed_control": "hover",
+                      "button_mappings": [
+                        {
+                          "to_button_id": "$pressed_button_name",
+                          "mapping_type": "pressed"
+                        }
                       ]
                     }
                   }
@@ -492,6 +480,17 @@
               }
             }
           ]
+        }
+      },
+      {
+        "option_description": {
+          "ignored": "(not $has_option_description)",
+          "type": "label",
+          "text": "$option_description",
+          "font_type": "smooth",
+          "layer": 5,
+          "size": ["100%", "default"],
+          "color": "$settings_primary_color"
         }
       },
       {

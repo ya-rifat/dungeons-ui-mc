@@ -1,0 +1,156 @@
+{
+  "namespace": "safe_zone",
+
+  "corner_image_common": {
+    "size": [ 38, 38 ]
+  },
+
+  "confirm_button@dungeons_common.primary_button": {
+    "layer": 1,
+    "size": [ "100% - 14px", 30 ],
+    "$pressed_button_name": "button.confirm_button",
+    "$button_text": "gui.confirm"
+  },
+
+  "title_text": {
+    "font_scale_factor": 1.5
+  },
+
+  "instructions_text": {
+    "type": "panel",
+    "size": [ "100%", "100%c + 6px" ],
+    "controls": [
+      {
+        "inner_label": {
+          "type": "label",
+          "layer": 1,
+          "size": [ "100% - 6px", "default" ],
+          "text": "options.safeZone.description",
+          "color": "$body_text_color",
+          "anchor_to": "center",
+          "anchor_from": "center"
+        }
+      }
+    ]
+  },
+
+  "label_button@common.button": {
+    "sound_volume": 1.0,
+    "size": [ "100%", "100%c" ],
+    "$pressed_button_name": "button.focus_filler",
+    "$button_tts_name": "",
+    "focus_enabled": true
+  },
+
+  "label_button_hover": {
+    "type": "panel",
+    "size": [ "100%", "100%c + 2px" ],
+    "controls": [
+      {
+        "hover@common.focus_border_white": {
+          "size": [ "100%", "100%c + 2px" ],
+          "controls": [
+            {
+              "button_hover_text@safe_zone.instructions_text": {
+                "size": [ "100%", "100%c + 2px" ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "content_panel": {
+    "$settings_layout": true,
+    "controls": [
+      {
+        "safe_zone_slider_all@settings_common.option_slider": {
+          "$option_label": "#safe_zone_all_slider_label",
+          "$slider_name": "safe_zone_all",
+          "$slider_value_binding_name": "#safe_zone_all",
+          "$option_enabled_binding_name": "#safe_zone_all_enabled",
+          "$default_focus_precedence": 1,
+          "$slider_select_on_hover": false,
+          "$slider_tts_text_value": "#safe_zone_all_text_value"
+        }
+      },
+      {
+        "safe_zone_slider_x@settings_common.option_slider": {
+          // "ignored": "$is_publish",
+          "$option_label": "#safe_zone_x_slider_label",
+          "$slider_name": "safe_zone_x",
+          "$slider_value_binding_name": "#safe_zone_x",
+          "$option_enabled_binding_name": "#safe_zone_x_enabled",
+          "$slider_select_on_hover": false,
+          "$slider_tts_text_value": "#safe_zone_x_text_value"
+        }
+      },
+      {
+        "safe_zone_slider_y@settings_common.option_slider": {
+          // "ignored": "$is_publish",
+          "$option_label": "#safe_zone_y_slider_label",
+          "$slider_name": "safe_zone_y",
+          "$slider_value_binding_name": "#safe_zone_y",
+          "$option_enabled_binding_name": "#safe_zone_y_enabled",
+          "$slider_select_on_hover": false,
+          "$slider_tts_text_value": "#safe_zone_y_text_value"
+        }
+      },
+      {
+        "instruction_text_button@safe_zone.label_button": {
+          "offset": [ 0, 3 ],
+          "controls": [
+            {
+              "default@safe_zone.instructions_text": {}
+            },
+            {
+              "pressed@safe_zone.label_button_hover": {}
+            },
+            {
+              "hover@safe_zone.label_button_hover": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "safe_zone_screen/main_content_panel": {
+    "type": "stack_panel",
+    "size": [450, "60%"],
+    "ttsSectionContainer": true,
+    "controls": [
+      {
+        "title_text@dungeons_common.colored_mcTen_label": {
+          "$text": "options.safeZone.title",
+          "$font_scale_factor": 2
+        }
+      },
+      {
+        "title_text_spacer": {
+          "type": "panel",
+          "size": [0, 5]
+        }
+      },
+      {
+        "scrolling_panel@common.scrolling_panel": {
+          "size": [ "100%-21px", "100%-67px" ],
+          "$scrolling_pane_size": [ "100%", "100%" ],
+          "$scrolling_pane_offset": [ 1, 0 ],
+          "$scroll_size": [ 5, "100% - 4px" ],
+          "$scrolling_content": "safe_zone.content_panel",
+          "$scroll_bar_left_padding_size": [ 2, 0 ],
+          "$scroll_bar_right_padding_size": [ 2, 0 ],
+          "$show_background": false,
+          "$bar_visible": true
+        }
+      },
+      {
+        "confirm_button@safe_zone.confirm_button": {
+          "focus_change_down": "FOCUS_OVERRIDE_STOP"
+        }
+      }
+    ]
+  }
+}

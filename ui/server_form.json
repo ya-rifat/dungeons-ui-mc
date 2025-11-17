@@ -135,26 +135,12 @@
     "offset": ["2.5%", "5%"]
   },
 
-  "custom_toggle": {
-    "$server_form_layout": true
-  },
-
-  "custom_slider": {
-    "$server_form_layout": true
-  },
-
-  "custom_step_slider": {
-    "$server_form_layout": true
-  },
-
   "custom_dropdown": {
     "$control_offset_form": [0, 0],
-    "$dropdown_size_section": ["100% - 15px", 18],
-    "$server_form_layout": true
+    "$dropdown_size_section": ["100% - 15px", 18]
   },
 
   "custom_input": {
-    "$control_offset_form": [0, 0],
-    "$server_form_layout": true
+    "$control_offset_form": [0, 0]
   }
 }

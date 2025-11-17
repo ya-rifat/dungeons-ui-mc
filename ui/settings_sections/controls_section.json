@@ -12,7 +12,7 @@
   "touch_section": {
     "$slider_size_section": [300, 16],
     "$dropdown_size_section": [300, 16],
-    "size": [ "95%", "100%c" ]
+    "size": [ "65%", "100%c" ]
   },
 
   "touch_section/common_touch_settings/control_scheme_section/image_and_button/scheme_button_section/caption/selected_label": {
