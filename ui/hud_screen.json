@@ -1,0 +1,157 @@
+{
+  "namespace": "hud",
+
+  /*
+   boss bar 
+  */
+
+  "boss_name_panel": {
+    "size": [ "100%", "100%c" ],
+    "controls": [
+      {
+        "name_stack": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": ["100%c", "100%cm"],
+          "offset": [1, 0],
+          "controls": [
+            {"icon_panel": {
+              "type": "panel",
+              "size": [10, 10],
+              "controls": [
+                {"icon": {
+                  "type": "image",
+                  "offset": [0, 2.5],
+                  "texture": "textures/dui/boss_skull",
+                  "bindings": [
+                    {
+                      "binding_name": "#bossName",
+                      "binding_type": "collection",
+                      "binding_collection_name": "boss_bars"
+                    },
+                    {
+                      "binding_type": "view",
+                      "source_property_name": "(#bossName - 'Raid' = #bossName)",
+                      "target_property_name": "#visible"
+                    }
+                  ]
+                }}
+              ]
+            }},
+            {"spacer": {
+              "type": "panel",
+              "size": [5, 0],
+              "bindings": [
+                {
+                  "binding_name": "#bossName",
+                  "binding_type": "collection",
+                  "binding_collection_name": "boss_bars"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#bossName - 'Raid' = #bossName)",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }},
+            {
+              "boss_name": {
+                "type": "label",
+                "color": "$boss_name_text_color",
+                "enable_profanity_filter": true,
+                "text": "#bossName",
+                "size": ["default", 15],
+                "font_type": "MinecraftTen",
+                "shadow": true,
+                "bindings": [
+                  {
+                    "binding_name": "#bossName",
+                    "binding_type": "collection",
+                    "binding_collection_name": "boss_bars"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "boss_health_panel": {
+    "size": [ 250, 25 ],
+    "controls": [
+      {
+        "boss_name@boss_name_panel": {}
+      },
+      {
+        "progress_bars": {
+          "type": "panel",
+          "size": ["100%cm", "100%cm"],
+          "offset": [ 0, 7.5 ],
+          "$empty_progress_bar_texture": "textures/dui/bar_empty",
+          "controls": [
+            {
+              "wither_bar@common.boss_bars": {
+                "$filled_progress_bar_texture": "textures/dui/wither_bar",
+                "bindings": [
+                  {
+                    "binding_name": "#bossName",
+                    "binding_type": "collection",
+                    "binding_collection_name": "boss_bars"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#bossName - 'Ender Dragon' - 'Raid' = #bossName)",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "ender_dragon@common.boss_bars": {
+                "$filled_progress_bar_texture": "textures/dui/ender_dragon_bar",
+                "bindings": [
+                  {
+                    "binding_name": "(#bossName = 'Ender Dragon')",
+                    "binding_name_override": "#visible",
+                    "binding_type": "collection",
+                    "binding_collection_name": "boss_bars"
+                  }
+                ]
+              }
+            },
+            {
+              "raid@common.boss_bars": {
+                "$empty_progress_bar_texture": "textures/dui/raid_empty",
+                "$filled_progress_bar_texture": "textures/dui/raid_bar",
+                "size": [200, 10],
+                "offset": [5, 0],
+                "bindings": [
+                  {
+                    "binding_name": "#bossName",
+                    "binding_type": "collection",
+                    "binding_collection_name": "boss_bars"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#bossName - 'Raid' = #bossName))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "boss_health_grid": {
+    "size": [250, "30%"]
+  },
+
+  "root_panel/boss_health_panel/boss_hud_panel/boss_health_grid": {
+    "offset": [ 0, 5 ]
+  }
+}

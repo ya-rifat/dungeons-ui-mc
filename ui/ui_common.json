@@ -1,4 +1,40 @@
 {
+  "empty_progress_bar": {
+    "$empty_progress_bar_texture|default": "textures/ui/empty_progress_bar",
+    "texture": "$empty_progress_bar_texture"
+  },
+
+  "filled_progress_bar": {
+    "$filled_progress_bar_texture|default": "textures/ui/filled_progress_bar",
+    "texture": "$filled_progress_bar_texture"
+  },
+
+  "boss_bars@progress_bar": {
+    "offset": [0, 0],
+    "size": [250, 6],
+    "controls": [
+      {
+        "empty_progress_bar@common.empty_progress_bar": {
+          "layer": 1
+        }
+      },
+      {
+        "filled_progress_bar_for_collections@filled_progress_bar": {
+          "clip_pixelperfect": false,
+          "bindings": [
+            {
+              "binding_name": "#progress_percentage",
+              "binding_name_override": "#clip_ratio",
+              "binding_type": "collection",
+              "binding_collection_name": "$progress_bar_collection"
+            }
+          ],
+          "layer": 2
+        }
+      }
+    ]
+  },
+
   "slider": {
     "$slider_box_size|default": [ 18, 18 ] //--
   },
