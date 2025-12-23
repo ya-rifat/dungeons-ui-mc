@@ -274,7 +274,7 @@
                 "$button_type": "image_text",
                 "$button_image_texture": "textures/dui/icons/signin",
                 "$button_image_size": [12, 11],
-                "$button_text": "Sign In",
+                "$button_text": "xbox.signin",
                 "$button_font_type": "smooth",
                 "$button_font_scale_factor": 1.2,
                 "bindings": [
@@ -349,6 +349,9 @@
               "badge_and_caption@start.badge_and_caption": {}
             },
             {
+              "badge_and_caption_animated@start.badge_and_caption_animated": {}
+            },
+            {
               "gathering_button@dungeons_common.primary_button": {
                 "size": [ 20, 20 ],
                 "anchor_from": "right_middle",
@@ -380,6 +383,19 @@
 
   "badge_and_caption": {
     "size": ["80%", 30],
+    "offset": [0, -3],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "caption_and_padding"
+      }
+    ]
+  },
+
+  "badge_and_caption_animated": {
+    "size": [ "80%", 30 ],
+    "offset": [0, -3],
     "modifications": [
       {
         "array_name": "controls",
@@ -489,7 +505,7 @@
             {
               "profile_button_label": {
                 "type": "label",
-                "text": "Profile",
+                "text": "menu.profile",
                 "font_type": "smooth",
                 "font_scale_factor": 1.2
               }
@@ -563,7 +579,7 @@
                       "$pressed_button_name": "button.to_profile_screen",
                       "size": [110, 25],
                       "$button_font_scale_factor": 1.5,
-                      "$button_text": "Switch Skin"
+                      "$button_text": "dui.start.switch.skin"
                     }
                   }
                 ]
@@ -697,7 +713,7 @@
                 "type": "label",
                 "font_type": "smooth",
                 "font_scale_factor": 1.3,
-                "text": "Online Game",
+                "text": "dui.start.play.online",
                 "bindings": [
                   {
                     "binding_type": "view",
@@ -713,7 +729,7 @@
                 "type": "label",
                 "font_type": "smooth",
                 "font_scale_factor": 1.3,
-                "text": "Offline Game",
+                "text": "dui.start.play.offline",
                 "bindings": [
                   {
                     "binding_type": "view",
@@ -745,7 +761,7 @@
                 "type": "label",
                 "font_type": "smooth",
                 "font_scale_factor": 1.3,
-                "text": "Change"
+                "text": "dui.start.play.change"
               }
             },
             {
@@ -897,7 +913,7 @@
                       "$toggle_group_forced_index": 1,
                       "anchor_from": "top_middle",
                       "anchor_to": "top_middle",
-                      "$button_text": "ONLINE GAME",
+                      "$button_text": "dui.start.play.online.button",
                       "$toggle_name": "online_offline_toggle",
                       "$toggle_view_binding_name": "online_toggle_state",
                       "$pressed_no_hover_texture": "textures/dui/buttons/sp_button_hover",
@@ -918,7 +934,7 @@
                       "anchor_from": "top_middle",
                       "anchor_to": "top_middle",
                       "offset": [0, 25],
-                      "$button_text": "OFFLINE GAME",
+                      "$button_text": "dui.start.play.offline.button",
                       "$toggle_name": "online_offline_toggle",
                       "$toggle_view_binding_name": "offline_toggle_state",
                       "$pressed_no_hover_texture": "textures/dui/buttons/sp_button_hover",
@@ -944,7 +960,7 @@
           "anchor_to": "bottom_middle",
           "$button_font_scale_factor": 1.5,
           "$pressed_button_name": "$play_button_target",
-          "$button_text": "start game",
+          "$button_text": "dui.start.play.start.game",
           "bindings": [
             {
               "binding_type": "view",
@@ -963,7 +979,7 @@
           "anchor_to": "bottom_middle",
           "$button_font_scale_factor": 1.5,
           "$pressed_button_name": "button.menu_servers",
-          "$button_text": "online game",
+          "$button_text": "dui.start.play.online",
           "bindings": [
             {
               "binding_type": "view",
@@ -992,7 +1008,7 @@
           "$button_type": "image_text",
           "$button_image_texture": "textures/dui/icons/settings",
           "$button_image_size": [11, 11],
-          "$button_text": "Settings",
+          "$button_text": "menu.settings",
           "$button_font_type": "smooth",
           "$button_font_scale_factor": 1.2
         }
@@ -1010,7 +1026,7 @@
           "$button_image_texture": "textures/dui/icons/realms",
           "$button_image_size": [8, 10],
           "$button_image_offset": [0, 1],
-          "$button_text": "Realms",
+          "$button_text": "menu.realms",
           "$button_font_type": "smooth",
           "$button_font_scale_factor": 1.2
         }
@@ -1027,7 +1043,7 @@
           "$button_type": "image_text",
           "$button_image_texture": "textures/dui/icons/marketplace",
           "$button_image_size": [12, 12],
-          "$button_text": "Marketplace",
+          "$button_text": "menu.store",
           "$button_font_type": "smooth",
           "$button_font_scale_factor": 1.2
         }
@@ -1044,7 +1060,7 @@
           "$button_type": "image_text",
           "$button_image_texture": "textures/dui/icons/exit",
           "$button_image_size": [12, 11],
-          "$button_text": "Exit",
+          "$button_text": "dui.start.exit.button",
           "$button_font_type": "smooth",
           "$button_font_scale_factor": 1.2
         }

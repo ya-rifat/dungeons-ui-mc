@@ -38,7 +38,7 @@
       },
       {
         "version@dungeons_common.smooth_grey_text": {
-          "$text": "Dungeons UI v - 0.1",
+          "$text": "dui.version",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [45, 30]
@@ -46,7 +46,7 @@
       },
       {
         "settings_title@dungeons_common.colored_mcTen_label": {
-          "$text": "Game Menu",
+          "$text": "dui.pause.screen.title",
           "$font_scale_factor": 2.5,
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -196,7 +196,7 @@
   },
 
   "feedback_button@pause.pause_button_template": {
-    "$button_text": "Feedback",
+    "$button_text": "dui.pause.feedback.text",
     "$button_tts_header": "accessibility.start.feedback",
     "$pressed_button_name": "button.feedback_button_pressed"
   },
@@ -209,7 +209,7 @@
   },
 
   "profile_button@pause.pause_button_template": {
-    "$button_text": "Profile",
+    "$button_text": "dui.pause.profile.text",
     "$pressed_button_name": "button.menu_profile"
   },
 

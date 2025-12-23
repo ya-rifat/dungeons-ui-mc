@@ -136,6 +136,9 @@
     "$button_binding_condition|default": "none",
     "$button_text_grid_collection_name|default": "",
 
+    "sound_volume": "$sound_volume",
+    "$sound_volume|default": 1.0,
+
     "$is_checked|default": false,
     "$is_hovered|default": false,
     "$is_locked|default": false,
@@ -152,6 +155,39 @@
       {
         "requires": "($toggle_type = 'image_text')",
         "$toggle_content_panel": "dungeons_common.image_text_button_content"
+      }
+    ],
+    "button_mappings": "$button_mappings",
+    "$button_mappings|default": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "button.menu_select",
+        "mapping_type": "pressed"
+      },
+      {
+        "from_button_id": "button.menu_ok",
+        "to_button_id": "button.menu_ok",
+        "mapping_type": "focused"
+      },
+      {
+        "from_button_id": "button.controller_back",
+        "to_button_id": "button.controller_back",
+        "mapping_type": "focused",
+        "ignored": "(not $allow_controller_back_button_mapping)"
+      },
+      {
+        "ignored": "(not $enable_directional_toggling)",
+        "from_button_id": "button.menu_left",
+        "to_button_id": "$toggle_off_button",
+        "mapping_type": "pressed",
+        "input_mode_condition": "gamepad"
+      },
+      {
+        "ignored": "(not $enable_directional_toggling)",
+        "from_button_id": "button.menu_right",
+        "to_button_id": "$toggle_on_button",
+        "mapping_type": "pressed",
+        "input_mode_condition": "gamepad"
       }
     ],
     "controls": [

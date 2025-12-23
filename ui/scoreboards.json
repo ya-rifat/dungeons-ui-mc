@@ -1,0 +1,23 @@
+{
+  "namespace": "scoreboard",
+
+  "scoreboard_sidebar/main": {
+    "texture": "textures/dui/skin_panel_bg",
+    "size": [ "100%cm + 10px", "100%c + 3px" ]
+  },
+
+  "scoreboard_sidebar/main/displayed_objective": {
+    "size": [ "default", 15 ],
+    "max_size": [ 170, 15 ],
+    "font_type": "MinecraftTen"
+  },
+
+  "scoreboard_sidebar/main/lists": {
+    "offset": [0, 15]
+  },
+
+  "scoreboard_sidebar/displayed_objective_background": {
+    "texture": "textures/dui/skin_panel_bg",
+    "size": [ "100%sm", 15 ]
+  }
+}

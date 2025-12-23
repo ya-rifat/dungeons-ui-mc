@@ -242,7 +242,7 @@
 
   "click_autocomplete_is_focused": {
     "texture": "textures/ui/White",
-    "layer": -5,
+    "layer": 5,
     "size": ["100%", "100%"],
     "offset": [0, 0.5],
     "alpha": 0.35
@@ -317,7 +317,7 @@
         "value": [
           {
             "version@dungeons_common.smooth_grey_text": {
-              "$text": "Dungeons UI v - 0.1",
+              "$text": "dui.version",
               "anchor_from": "top_left",
               "anchor_to": "top_left",
               "offset": [15, 15]
@@ -363,7 +363,7 @@
           },
           {
             "my_position@dungeons_common.primary_toggle": {
-              "$button_text": "Coordinates",
+              "$button_text": "dui.chat.coordinates.toggle",
               "$button_text_offset": [0, -1.5],
               "anchor_from": "top_right",
               "anchor_to": "top_right",

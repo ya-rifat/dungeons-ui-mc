@@ -39,7 +39,7 @@
       {
         "whatever": {
           "type": "label",
-          "text": "Choose subpack:",
+          "text": "dui.pack.settings.subpack",
           "font_scale_factor": 1.5,
           "font_type": "MinecraftTen",
           "size": ["default", 20]
@@ -87,7 +87,7 @@
       {
         "whatever1": {
           "type": "label",
-          "text": "Pack information:",
+          "text": "dui.pack.settings.information",
           "font_scale_factor": 1.5,
           "font_type": "MinecraftTen",
           "size": ["default", 20]

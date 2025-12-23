@@ -1,6 +1,17 @@
 {
   "namespace": "storage_management",
 
+  // "main_content_panel/panel/image_panel/image_border/image": {
+  //   "type": "label",
+  //   "text": "#texture",
+  //   "offset": [200, 15],
+  //   "anchor_to": "center",
+  //   "size": ["default", "default"],
+  //   "allow_clipping": false
+  // },
+
+  // server pack stealer :))
+
   "lock_icon": {
     "type": "image",
     "texture": "textures/ui/lock"
@@ -35,7 +46,7 @@
             "header": {
               "type": "label",
               "font_type": "MinecraftTen",
-              "text": "Storage Actions:",
+              "text": "dui.storage.actions.header",
               "font_scale_factor": 1.5,
               "size": ["fill", "default"]
             }

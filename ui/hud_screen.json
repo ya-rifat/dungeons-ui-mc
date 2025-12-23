@@ -1,6 +1,253 @@
 {
   "namespace": "hud",
 
+  "root_panel": {
+    "modifications": [
+      // {
+      //   "array_name": "controls",
+      //   "operation": "replace",
+      //   "control_name": "hud_actionbar_text_area",
+      //   "value": []
+      // },
+      {
+        "array_name": "controls",
+        "operation": "replace",
+        "control_name": "sidebar",
+        "value": [{"sidebar@hud._sidebar": {}}]
+      }
+    ]
+  },
+
+  /*
+   Chat Stack
+  */
+
+  "player_position": {
+    "size": [ "100%c + 37.5px", "100%c + 2px" ],
+    "texture": "textures/dui/gradient_bg_left"
+  },
+
+  "player_position/player_position_text": {
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "offset": [3, -1]
+  },
+
+  "number_of_days_played": {
+    "size": [ "100%c + 37.5px", "100%c + 2px" ],
+    "texture": "textures/dui/gradient_bg_left"
+  },
+
+  "number_of_days_played/number_of_days_played_text": {
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "offset": [3, -1]
+  },
+
+  "root_panel/chat_stack": {},
+
+  /*
+   Title & Subtitle
+  */
+
+  "hud_title_text/title_frame/title_background": {
+    "ignored": true
+  },
+
+  "hud_title_text/title_frame": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "replace",
+        "control_name": "title",
+        "value": [
+          {"title@hud._title_text": {}}
+        ]
+      }
+    ]
+  },
+
+  "hud_title_text/subtitle_frame/subtitle_background": {
+    "ignored": true
+  },
+
+  "hud_title_text/subtitle_frame/subtitle": {
+    "font_type": "smooth",
+    "shadow": true,
+    "font_size": "normal",
+    "font_scale_factor": 1.3
+  },
+
+  "_title_text@dungeons_common.colored_mcTen_label": {
+    "$text": "#text",
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [ 0, 6 ],
+    "$font_scale_factor": 2.5,
+    "$shadow_offset": [0, 2],
+    "$foreground_color": [1, 0.8, 0.3],
+    "$shadow_color": [0.93, 0.415, 0.1],
+    "$label_bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_name_override": "#text",
+        "binding_type": "global"
+      }
+    ],
+    "$localize_label": false
+  },
+
+  /*
+   Scoreboard
+  */
+
+  "offset_scoreboard_anim": {
+    "anim_type": "size",
+    "from": [0, 0],
+    "to": [250, 0],
+    "duration": 0.5,
+    "easing": "in_out_sine"
+  },
+
+  "offset_scoreboard": {
+    "type": "panel",
+    "size": "@hud.offset_scoreboard_anim"
+  },
+
+  "_sidebar": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "anchor_from": "right_middle",
+    "anchor_to": "right_middle",
+    "offset": ["100%cm", 0],
+    "size": ["100%c", "100%cm"],
+    "controls": [
+      {
+        "toggle_wrapper": {
+          "type": "panel",
+          "size": [0, "100%sm - 9px"],
+          "controls": [
+            {
+              "_scoreboard_toggle@dungeons_common.primary_toggle": {
+                "alpha": "($touch * 1)",
+                "propagate_alpha": true,
+                "size": [20, 40],
+                "$button_text": "<",
+                "anchor_from": "right_middle",
+                "anchor_to": "right_middle",
+                "offset": [-5, 0],
+                "$button_text_offset": [0, -2],
+                "$toggle_view_binding_name": "scoreboard_toggle",
+                "$default_focus_precedence": -1,
+                "$sound_volume": 0,
+                "bindings": [
+                  {
+                    "binding_name": "#scoreboard_sidebar_visible",
+                    "binding_name_override": "#visible"
+                  }
+                ],
+                "$button_mappings": [
+                  {
+                    "from_button_id": "button.scoreboard",
+                    "to_button_id": "button.menu_select",
+                    "mapping_type": "global"
+                  },
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.menu_select",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.menu_ok",
+                    "mapping_type": "focused"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "scoreboard@scoreboard.scoreboard_sidebar": {
+          "bindings": [
+            {
+              "binding_name": "#scoreboard_sidebar_visible",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "offset_anim": {
+          "type": "collection_panel",
+          "size": ["100%c", 0],
+          "factory": {
+            "control_name": "hud.offset_scoreboard",
+            "name": "offset"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "scoreboard_toggle",
+              "source_property_name": "(#toggle_state * 1)",
+              "target_property_name": "#collection_length"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  /*
+   actionbar and item_text
+  */
+
+  "anim_actionbar_text_alpha_wait": {
+    "anim_type": "alpha",
+    "duration": 0.3,
+    "from": 0,
+    "to": 0,
+    "next": "@hud.anim_actionbar_text_alpha_in"
+  },
+
+  "anim_actionbar_text_alpha_in": {
+    "anim_type": "alpha",
+    "easing": "in_expo",
+    "duration": 0.5,
+    "from": 0,
+    "to": 1,
+    "next": "@hud.anim_actionbar_text_alpha_out"
+  },
+
+  "anim_actionbar_text_alpha_out": {
+    "duration": 3.2
+  },
+
+  "anim_actionbar_text_background_alpha_out": {
+    "duration": 3.5
+  },
+
+  "anim_actionbar_text_background_size": {
+    "anim_type": "size",
+    "easing": "in_expo",
+    "duration": 0.5,
+    "from": [ "100%c + 75px", 0 ],
+    "to": [ "100%c + 75px", "100%c + 6px" ]
+  },
+
+  "hud_actionbar_text": {
+    "size": "@hud.anim_actionbar_text_background_size",
+    "texture": "textures/dui/gradient_bg_center",
+    "min_size": [175, 0]
+  },
+
+  "hud_actionbar_text/actionbar_message": {
+    "font_type": "smooth",
+    "font_scale_factor": 1.2,
+    "alpha": "@hud.anim_actionbar_text_alpha_wait"
+  },
+
   /*
    boss bar 
   */

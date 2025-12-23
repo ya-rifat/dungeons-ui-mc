@@ -12,7 +12,7 @@
           "controls": [
             {
               "version@dungeons_common.smooth_grey_text": {
-                "$text": "Dungeons UI v - 0.1",
+                "$text": "dui.version",
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [45, 30]
@@ -202,7 +202,7 @@
             },
             {
               "warning@dungeons_common.tag": {
-                "$tag_text": "Warning",
+                "$tag_text": "dui.content.log.warning",
                 "anchor_from": "left_middle",
                 "anchor_to": "left_middle",
                 "offset": [10, -5],
@@ -219,7 +219,7 @@
             },
             {
               "error@dungeons_common.tag": {
-                "$tag_text": "Error",
+                "$tag_text": "dui.content.log.error",
                 "anchor_from": "left_middle",
                 "anchor_to": "left_middle",
                 "$tag_text_color": [1, 1, 1],
@@ -238,7 +238,7 @@
             },
             {
               "info@dungeons_common.tag": {
-                "$tag_text": "Information",
+                "$tag_text": "dui.content.log.information",
                 "anchor_from": "left_middle",
                 "anchor_to": "left_middle",
                 "offset": [10, -5],
@@ -257,7 +257,7 @@
             },
             {
               "verbose@dungeons_common.tag": {
-                "$tag_text": "Verbose",
+                "$tag_text": "dui.content.log.verbose",
                 "anchor_from": "left_middle",
                 "anchor_to": "left_middle",
                 "offset": [10, -5],
