@@ -170,6 +170,28 @@
     "offset": ["5%", 0]
   },
 
+  "store_error_button@common_buttons.dynamic_tooltip_notification_panel": {
+    "size": [ "100% - 2px", "100%" ],
+    "offset": [0 ,-1],
+    "$tooltip_button_default_texture": "",
+    "$tooltip_button_pressed_texture": "",
+    "$tooltip_button_hover_texture": "",
+    "$tooltip_button_locked_texture": ""
+  },
+
+  "store_error_button_content": {
+    "texture": "textures/dui/toggles/settings_toggle_locked"
+  },
+
+  "store_error_button_content/marketplace_button_label": {
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "color": [0.6, 0.6, 0.6],
+    "offset": [11, 0],
+    "font_scale_factor": 1.2,
+    "font_type": "smooth"
+  },
+
   "pause_button_template@common_buttons.light_text_button": {
     "$default_button_texture": "textures/dui/toggles/settings_toggle",
     "$hover_button_texture": "textures/dui/toggles/settings_toggle_hover",

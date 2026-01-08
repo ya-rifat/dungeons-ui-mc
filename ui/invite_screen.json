@@ -166,6 +166,10 @@
     "size": ["100%", "100%"]
   },
 
+  "gamerpic_panel/online_indication_positioner": {
+    "ignored": true
+  },
+
   "third_party_profile_pic_panel": {
     "size": ["100%", "100%"]
   },
@@ -508,17 +512,15 @@
     "size": [ "100% - 7px", 48 ]
   },
 
+  "msa_friend_grid_item_template/friend_button_Panel/gamerpic_panel_positioner": {
+    "ignored": true
+  },
+
   "platform_friend_grid_item_template": {
     "size": [ "100% - 7px", 48 ]
   },
 
   "friend_linked_account_grid_item_template": {
-    "type": "panel",
-    "size": [ "100% - 7px", 56 ],
-    "controls": [
-      {
-        "friend_button@invite.linked_friend_button": {}
-      }
-    ]
+    "size": [ "100% - 7px", 56 ]
   }
 }

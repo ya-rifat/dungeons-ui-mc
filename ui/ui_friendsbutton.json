@@ -3,7 +3,7 @@
 
   "friendsdrawer_button_content_": {
     "type": "panel",
-    "size": ["100%c", 28],
+    "size": ["100%c", 24],
     "controls": [
       {
         "friendsdrawer_button_content@friendsbutton.friendsdrawer_button_content": {}
@@ -12,13 +12,23 @@
   },
 
   "button": {
+    "$button_content_size_override": [ "100%c", "100%c" ],
     "$button_content": "friendsbutton.friendsdrawer_button_content_"
+  },
+
+  "button/default": {
+    "$text_color": [1, 1, 1],
+    "$glyph_color": [1, 1, 1]
   },
 
   "friendsdrawer_button_content": {
     "size": ["100%c + 6px", 24],
     "offset": [3, 1],
     "$button_shadow_custom": true
+  },
+
+  "social_button_stackpanel@friendsbutton.friendsdrawer_persona_icons":{
+    "$social_icon_image|default": "#social_icon_hovered"
   },
 
   "friendsdrawer_button_content/vertically_centered_text/top_padding": {

@@ -1,295 +1,49 @@
 {
   "sound_section": {
-    "type": "stack_panel",
-    "size": [ "60% + 2px", "100%c" ],
-    "$audioSlidersSize": [ "100%", "100%c" ],
-    "anchor_from": "top_left",
-    "anchor_to": "top_left",
-    "bindings": [
-      {
-        "binding_type": "view",
-        "source_control_name": "sound_button_toggle",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#visible"
-      }
-    ],
-    "controls": [
-      {
-        "option_slider_0@settings_common.option_slider": {
-          "size": "$audioSlidersSize",
-          "$option_label": "#main_volume_slider_label",
-          "$slider_name": "main_volume",
-          "$slider_value_binding_name": "#main_volume",
-          "$slider_tts_text_value": "#main_volume_text_value",
-          "$option_enabled_binding_name": "#main_volume_enabled",
-          "$focus_override_up": "FOCUS_OVERRIDE_STOP",
-          "$label_bindings": [
-            {
-              "binding_name": "$option_label"
-            }
-          ]
-        }
-      },
-      {
-        "dividerAudioSettings": {
-          "type": "panel",
-          "size": [ "100%", "100%c + 14px" ],
-          "controls": [
-            {
-              "section_divider": {
-                "type": "image",
-                "size": [ "100% - 30px", 1 ],
-                "anchor_from": "center",
-                "anchor_to": "center",
-                "layer": 3,
-                "texture": "textures/ui/White",
-                "color": "$settings_primary_color"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "paddingMusic": {
-          "type": "panel",
-          "size": [0, 5]
-        }
-      },
-      {
-        "option_slider_1@settings_common.option_slider": {
-          "size": "$audioSlidersSize",
-          "$option_label": "#music_volume_slider_label",
-          "$slider_name": "music_volume",
-          "$slider_value_binding_name": "#music_volume",
-          "$slider_tts_text_value": "#music_volume_text_value",
-          "$option_enabled_binding_name": "#music_volume_enabled",
-          "$label_bindings": [
-            {
-              "binding_name": "$option_label"
-            }
-          ]
-        }
-      },
-      {
-        "option_slider_2@settings_common.option_slider": {
-          "size": "$audioSlidersSize",
-          "$option_label": "#sound_volume_slider_label",
-          "$slider_name": "sound_volume",
-          "$slider_value_binding_name": "#sound_volume",
-          "$slider_tts_text_value": "#sound_volume_text_value",
-          "$option_enabled_binding_name": "#sound_volume_enabled",
-          "$label_bindings": [
-            {
-              "binding_name": "$option_label"
-            }
-          ]
-        }
-      },
-      {
-        "option_slider_3@settings_common.option_slider": {
-          "size": "$audioSlidersSize",
-          "$option_label": "#ambient_volume_slider_label",
-          "$slider_name": "ambient_volume",
-          "$slider_value_binding_name": "#ambient_volume",
-          "$slider_tts_text_value": "#ambient_volume_text_value",
-          "$option_enabled_binding_name": "#ambient_volume_enabled",
-          "$label_bindings": [
-            {
-              "binding_name": "$option_label"
-            }
-          ]
-        }
-      },
-      {
-        "option_slider_4@settings_common.option_slider": {
-          "size": "$audioSlidersSize",
-          "$option_label": "#block_volume_slider_label",
-          "$slider_name": "block_volume",
-          "$slider_value_binding_name": "#block_volume",
-          "$slider_tts_text_value": "#block_volume_text_value",
-          "$option_enabled_binding_name": "#block_volume_enabled",
-          "$label_bindings": [
-            {
-              "binding_name": "$option_label"
-            }
-          ]
-        }
-      },
-      {
-        "option_slider_5@settings_common.option_slider": {
-          "size": "$audioSlidersSize",
-          "$option_label": "#hostile_volume_slider_label",
-          "$slider_name": "hostile_volume",
-          "$slider_value_binding_name": "#hostile_volume",
-          "$slider_tts_text_value": "#hostile_volume_text_value",
-          "$option_enabled_binding_name": "#hostile_volume_enabled",
-          "$label_bindings": [
-            {
-              "binding_name": "$option_label"
-            }
-          ]
-        }
-      },
-      {
-        "option_slider_6@settings_common.option_slider": {
-          "size": "$audioSlidersSize",
-          "$option_label": "#neutral_volume_slider_label",
-          "$slider_name": "neutral_volume",
-          "$slider_value_binding_name": "#neutral_volume",
-          "$slider_tts_text_value": "#neutral_volume_text_value",
-          "$option_enabled_binding_name": "#neutral_volume_enabled",
-          "$label_bindings": [
-            {
-              "binding_name": "$option_label"
-            }
-          ]
-        }
-      },
-      {
-        "option_slider_7@settings_common.option_slider": {
-          "size": "$audioSlidersSize",
-          "$option_label": "#player_volume_slider_label",
-          "$slider_name": "player_volume",
-          "$slider_value_binding_name": "#player_volume",
-          "$slider_tts_text_value": "#player_volume_text_value",
-          "$option_enabled_binding_name": "#player_volume_enabled",
-          "$label_bindings": [
-            {
-              "binding_name": "$option_label"
-            }
-          ]
-
-        }
-      },
-      {
-        "option_slider_8@settings_common.option_slider": {
-          "size": "$audioSlidersSize",
-          "$option_label": "#record_volume_slider_label",
-          "$slider_name": "record_volume",
-          "$slider_value_binding_name": "#record_volume",
-          "$slider_tts_text_value": "#record_volume_text_value",
-          "$option_enabled_binding_name": "#record_volume_enabled",
-          "$label_bindings": [
-            {
-              "binding_name": "$option_label"
-            }
-          ]
-        }
-      },
-      {
-        "option_slider_9@settings_common.option_slider": {
-          "size": "$audioSlidersSize",
-          "$option_label": "#weather_volume_slider_label",
-          "$slider_name": "weather_volume",
-          "$slider_value_binding_name": "#weather_volume",
-          "$slider_tts_text_value": "#weather_volume_text_value",
-          "$option_enabled_binding_name": "#weather_volume_enabled",
-          "$label_bindings": [
-            {
-              "binding_name": "$option_label"
-            }
-          ]
-        }
-      },
-      {
-        "option_slider_10@settings_common.option_slider": {
-          "size": "$audioSlidersSize",
-          "$option_label": "#texttospeech_volume_slider_label",
-          "$slider_name": "texttospeech_volume",
-          "$slider_value_binding_name": "#texttospeech_volume",
-          "$slider_tts_text_value": "#texttospeech_volume_text_value",
-          "$option_enabled_binding_name": "#texttospeech_volume_enabled",
-          "$label_bindings": [
-            {
-              "binding_name": "$option_label"
-            }
-          ]
-        }
-      },
-      {
-        "reset_button@settings_common.action_button": {
-          "ignored": "(not $is_pregame)",
-          "$pressed_button_name": "button.reset_settings",
-          "$button_text": "options.resetSettings",
-          "$focus_override_down": "FOCUS_OVERRIDE_STOP",
-          "property_bag": {
-            "reset_group": "audio"
-          }
-        }
-      }
-    ]
+    "size": [ "65%", "100%c" ],
+    "$spatialPatternsPadding": [0, 0],
+    "$audioSlidersSize": [ "100%", "100%c" ]
   },
 
   "general_tab_section": {
-    "size": [ "60% + 2px", "100%c" ],
-    "$spatialPatternsPadding": [ "100%", 4 ],
-    "$paddingLineDivider": [ "100%", 0 ],
-    "modifications": [
-      {
-        "array_name": "controls",
-        "operation": "replace",
-        "control_name": "filter_profanity_toggle",
-        "value": [
-          {
-            "filter_profanity_toggle@settings_common.option_toggle": {
-              "ignored": "(not $supports_profanity_filtering)",
-              "$option_label": "options.filterProfanity",
-              "$option_binding_name": "#filter_profanity",
-              "$option_enabled_binding_name": "#filter_profanity_enabled",
-              "$option_tooltip_binding_type": "global",
-              "$option_tooltip_area": "general_and_controls_sections",
-              "$option_tooltip_text_binding_name": "#filter_profanity_option_tooltip_text",
-              "$toggle_name": "filter_profanity",
-              "layer": 1
-            }
-          }
-        ]
-      }
-    ]
-  },
-
-  "max_framerate_slider_new@settings_common.option_slider": {
-    "ignored": "$education_edition",
-    "$option_label": "#max_framerate_slider_label",
-    "$slider_name": "max_framerate",
-    "$slider_value_binding_name": "#max_framerate",
-    "$slider_tts_text_value": "#max_framerate_text_value",
-    "$option_enabled_binding_name": "#max_framerate_enabled",
-    "$option_tooltip_binding_type": "global",
-    "$option_tooltip_area": "general_and_controls_sections",
-    "$option_tooltip_text_binding_name": "#max_framerate_option_tooltip_text",
-    "$slider_steps_binding_name": "#max_framerate_steps",
-    "$label_bindings": [
-      {
-        "binding_name": "$option_label"
-      }
-    ],
-    "bindings":[
-      {
-        "binding_name": "#max_framerate_slider_visible",
-        "binding_name_override": "#visible"
-      }
-    ]
+    "size": [ "65%", "100%c" ],
+    "$spatialPatternsPadding": [0, 2],
+    "$paddingLineDivider": [ 0, 0 ]
   },
 
   "advanced_graphics_options_section": {
+    "$spatialPatternsPadding": [ 0, 0 ],
     "modifications": [
       {
         "array_name": "controls",
-        "operation": "replace",
-        "control_name": "max_framerate_slider",
+        "operation": "insert_after",
+        "control_name": "gamma_calibration",
         "value": [
-          {
-            "max_framerate_slider@general_section.max_framerate_slider_new": {}
-          }
+          {"_gamma_spacer": {
+            "type": "panel",
+            "size": [0, 4],
+            "bindings": [
+              {
+                "binding_name": "#graphics_mode_is_deferred",
+                "binding_name_override": "#visible"
+              }
+            ]
+          }}
         ]
       }
     ]
   },
 
+  "video_section/advanced_graphics_options_panel/graphics_quality_preset_mode_dropdown_content": {
+    "size": [ "100%", "100%c + 4px" ],
+    "$_toggle_group_anchor_from": "top_middle",
+    "$_toggle_group_anchor_to": "top_middle",
+    "$_toggle_group_size": [ "100% - 25px", "100%c" ]
+  },
+
   "video_section/advanced_graphics_options_panel/advanced_graphics_options_button": {
-    "size": [ "100% + 2px", 30 ],
-    "offset": [-2, 0],
+    "$button_size_override": [ "100% + 2px", 30 ],
+    "size": [ "100%", 30 ],
     "$default_button_texture": "textures/dui/toggles/settings_toggle",
     "$hover_button_texture": "textures/dui/toggles/settings_toggle_hover",
     "$pressed_button_texture": "textures/dui/toggles/settings_toggle_hover",
@@ -299,20 +53,42 @@
     "$button_pressed_offset": [ 0, 0 ]
   },
 
-  "advanced_graphics_options_button_content/advanced_graphics_options_label": {
-    "type": "label",
-    "font_type": "smooth",
-    "font_scale_factor": 1.2,
-    "offset": [0 ,1],
-    "size": [ "default", 15 ],
-    "max_size": [ "75%", 15 ],
-    "text": "#graphics_mode_toggle_label",
-    "color": "$settings_primary_color",
-    "bindings": [
+  "video_section/advanced_graphics_options_panel": {
+    "modifications": [
       {
-        "binding_name": "#graphics_mode_toggle_label"
+        "array_name": "controls",
+        "operation": "insert_after",
+        "control_name": "advanced_graphics_options_section",
+        "value": [
+          {"_extra_spacer": {
+            "type": "panel",
+            "size": [0, 4],
+            "bindings": [
+              {
+                "binding_name": "#advanced_graphics_options_grid_visible",
+                "binding_name_override": "#visible"
+              }
+            ]
+          }}
+        ]
       }
     ]
+  },
+
+  "advanced_graphics_options_button_content": {
+    "size": [ "100% - 12px", 13 ]
+  },
+
+  "advanced_graphics_options_button_content/advanced_graphics_options_label": {
+    "font_type": "smooth",
+    "font_scale_factor": 1.2,
+    "size": [ "default", 12 ],
+    "max_size": [ "75%", 12 ],
+    "color": "$settings_primary_color"
+  },
+
+  "advanced_graphics_options_section/gamma_calibration": {
+    "$button_size_override": [ "100% + 2px", 30 ]
   },
 
   "advanced_graphics_options_button_content/plus_panel/plus": {
@@ -327,14 +103,18 @@
 
   "video_section/render_distance_warning_text": {
     "type": "panel",
-    "size": [ "100%c", "100%c + 10px" ],
+    "size": [ "100%", "100%c + 10px" ],
     "controls": [
       {
         "render_distance_popup": {
           "type": "label",
           "text": "#text",
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "offset": [5, -1],
+          "font_scale_factor": 1.2,
+          "color": "$c_color_format",
           "font_type": "smooth",
-          "color": [0.5, 0.05, 0.05],
           "bindings": [
             {
               "binding_name": "#render_distance_performance_tooltip_text",
@@ -344,272 +124,53 @@
           ]
         }
       }
-    ],
-    "bindings": [
-      {
-        "binding_name": "#render_distance_warning_visible",
-        "binding_name_override": "#visible"
-      }
     ]
   },
-  
-  "video_section": {
-    "size": [ "60% + 2px", "100%c" ],
-    "modifications": [
+
+  "video_section/render_distance_slider/render_distance_warning": {
+    "ignored": true
+  },
+
+  "video_menu_customization_option_slider": {
+    "$label_offset": [0, 1.5]
+  },
+
+  "video_menu_customization_slider_control/slider": {
+    "size": [ "100% - 16px", 8 ],
+    "$slider_box_size": [ 18, 18 ],
+    "layer": 5
+  },
+
+  "video_menu_customization_slider_control": {
+    "type": "panel",
+    "variables": [
       {
-        "array_name": "controls",
-        "operation": "remove",
-        "control_name": "gui_scale_slider"
-      },
-      {
-        "array_name": "controls",
-        "operation": "remove",
-        "control_name": "gui_accessibility_scaling_toggle"
-      },
-      {
-        "array_name": "controls",
-        "operation": "remove",
-        "control_name": "option_toggle_improved_input_response"
-      },
-      {
-        "array_name": "controls",
-        "operation": "remove",
-        "control_name": "frame_pacing_toggle"
-      },
-      {
-        "array_name": "controls",
-        "operation": "remove",
-        "control_name": "raytracing_render_distance_slider"
-      },
-      {
-        "array_name": "controls",
-        "operation": "remove",
-        "control_name": "deferred_render_distance_slider"
-      },
-      {
-        "array_name": "controls",
-        "operation": "remove",
-        "control_name": "render_distance_slider"
-      },
-      {
-        "array_name": "controls",
-        "operation": "replace",
-        "control_name": "max_framerate_slider",
-        "value": [
-          {
-            "max_framerate_slider@general_section.max_framerate_slider_new": {
-              "ignored": "($new_video_settings or $education_edition)"
-            }
-          }
-        ]
-      },
-      {
-        "array_name": "controls",
-        "operation": "insert_after",
-        "control_name": "advanced_graphics_options_panel",
-        "value": [
-          {
-            "raytracing_render_distance_slider@settings_common.option_slider": {
-              "$option_label": "#raytracing_render_distance_slider_label",
-              "$slider_name": "raytracing_render_distance",
-              "$slider_value_binding_name": "#raytracing_render_distance",
-              "$slider_tts_text_value": "#raytracing_render_distance_text_value",
-              "$option_enabled_binding_name": "#raytracing_render_distance_enabled",
-              "$option_tooltip_binding_type": "global",
-              "$option_tooltip_area": "general_and_controls_sections",
-              "$option_tooltip_text_binding_name": "#rtx_renderdist_performance_tooltip_text",
-              "$option_tooltip_visible_binding_name": "#rtx_render_distance_warning_visible",
-              "$option_tooltip_icon": "textures/ui/WarningGlyph",
-              "$slider_steps_binding_name": "#raytracing_render_distance_steps",
-              "$label_bindings": [
-                {
-                  "binding_name": "$option_label"
-                }
-              ],
-              "bindings": [
-                {
-                  "binding_name": "#show_raytracing_render_distance",
-                  "binding_name_override": "#visible"
-                }
-              ]
-            }
-          },
-          {
-            "deferred_render_distance_slider@settings_common.option_slider": {
-              "ignored": "(not $new_video_settings)",
-              "$option_label": "#deferred_render_distance_slider_label",
-              "$slider_name": "deferred_render_distance",
-              "$slider_value_binding_name": "#deferred_render_distance",
-              "$slider_tts_text_value": "#deferred_render_distance_text_value",
-              "$option_enabled_binding_name": "#deferred_render_distance_enabled",
-              "$slider_steps_binding_name": "#deferred_render_distance_steps",
-              "$label_bindings": [
-                {
-                  "binding_name": "$option_label"
-                }
-              ],
-              "bindings": [
-                {
-                  "binding_name": "#show_deferred_render_distance",
-                  "binding_name_override": "#visible"
-                }
-              ]
-            }
-          },
-          {
-            "render_distance_slider@settings_common.option_slider": {
-              "$option_label": "#render_distance_slider_label",
-              "$slider_name": "render_distance",
-              "$slider_value_binding_name": "#render_distance",
-              "$slider_tts_text_value": "#render_distance_text_value",
-              "$option_enabled_binding_name": "#render_distance_enabled",
-              "$slider_steps_binding_name": "#render_distance_steps",
-              "$label_max_size": [150, 15],
-              "$label_bindings": [
-                {
-                  "binding_name": "$option_label"
-                }
-              ],
-              "bindings": [
-                {
-                  "binding_name": "#show_render_distance",
-                  "binding_name_override": "#visible"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "array_name": "controls",
-        "operation": "insert_after",
-        "control_name": "ui_profile_dropdown",
-        "value": [
-          {
-            "gui_scale_slider@settings_common.option_slider": {
-              "$option_label": "#gui_scale_slider_label",
-              "$slider_name": "gui_scale",
-              "$slider_value_binding_name": "#gui_scale",
-              "$slider_tts_text_value": "#gui_scale_text_value",
-              "$option_enabled_binding_name": "#gui_scale_enabled",
-              "$slider_steps_binding_name": "#gui_scale_steps",
-              "$label_bindings": [
-                {
-                  "binding_name": "$option_label"
-                }
-              ],
-              "bindings": [
-                {
-                  "binding_name": "#gui_scale_visible",
-                  "binding_name_override": "#visible"
-                }
-              ]
-            }
-          },
-          {
-            "gui_accessibility_scaling_toggle@settings_common.option_toggle": {
-              "$option_label": "options.gui.accessibility.scaling",
-              "$option_binding_name": "#gui_accessibility_scaling",
-              "$option_enabled_binding_name": "#gui_accessibility_scaling_enabled",
-              "$option_tooltip_binding_type": "global",
-              "$option_tooltip_area": "general_and_controls_sections",
-              "$option_tooltip_text_binding_name": "#accessibility_scaling_option_tooltip_text",
-              "$toggle_name": "gui_accessibility_scaling",
-              "layer": 1
-            }
-          },
-          {
-            "option_toggle_improved_input_response@settings_common.option_toggle": {
-              "ignored": "(not $is_improve_input_response_platform_supported)",
-              "$option_label": "options.improvedInputResponsePlaceholder",
-              "$option_binding_name": "#improved_input_response_options",
-              "$option_enabled_binding_name": "#improved_input_response_options_enabled",
-              "$option_tooltip_binding_type": "global",
-              "$option_tooltip_area": "general_and_controls_sections",
-              "$option_tooltip_text_binding_name": "#improved_input_response_option_tooltip_text",
-              "$toggle_name": "improved_input_response_options",
-              "layer": 1
-            }
-          },
-          {
-            "frame_pacing_toggle@settings_common.option_toggle": {
-              "$option_label": "options.framePacing",
-              "$option_binding_name": "#frame_pacing",
-              "$option_enabled_binding_name": "#frame_pacing_enabled",
-              "$option_tooltip_binding_type": "global",
-              "$option_tooltip_area": "general_and_controls_sections",
-              "$option_tooltip_text_binding_name": "#frame_pacing_option_tooltip_text",
-              "$toggle_name": "frame_pacing",
-              "layer": 1,
-              "bindings": [
-                {
-                  "binding_name": "#frame_pacing_visible",
-                  "binding_name_override": "#visible"
-                }
-              ]
-            }
-          }
-        ]
+        "requires": "$settings_layout",
+        "$slider_size_section": [ "fill", 16 ]
       }
-    ]
+    ],
+    "size": "$slider_size_section",
+    "$slider_size_section|default": [ "100% - 2px", 16 ]
+  },
+
+  "video_menu_slider_step_progress": {
+    "texture": "textures/ui/slider_step_background"
+  },
+
+  "video_menu_slider_progress": {
+    "texture": "textures/ui/slider_progress"
+  },
+
+  "video_section": {
+    "size": [ "65%", "100%c" ],
+    "$spatialPatternsPadding": [ 0, 0 ]
   },
 
   "accessibility_section": {
-    "type": "stack_panel",
-    "size": [ "60% + 2px", "100%c" ],
-    "anchor_from": "top_left",
-    "anchor_to": "top_left",
-    "modifications": [
-      {
-        "array_name": "controls",
-        "operation": "replace",
-        "control_name": "gui_scale_slider",
-        "value": [
-          {
-            "gui_scale_slider@settings_common.option_slider": {
-              "$option_label": "#gui_scale_slider_label",
-              "$slider_name": "gui_scale",
-              "$slider_value_binding_name": "#gui_scale",
-              "$slider_tts_text_value": "#gui_scale_text_value",
-              "$option_enabled_binding_name": "#gui_scale_enabled",
-              "$slider_steps_binding_name": "#gui_scale_steps",
-              "$label_bindings": [
-                {
-                  "binding_name": "$option_label"
-                }
-              ],
-              "bindings": [
-                {
-                  "binding_name": "#gui_scale_visible",
-                  "binding_name_override": "#visible"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "array_name": "controls",
-        "operation": "replace",
-        "control_name": "gui_accessibility_scaling_toggle",
-        "value": [
-          {
-            "gui_accessibility_scaling_toggle@settings_common.option_toggle": {
-              "$option_label": "options.gui.accessibility.scaling",
-              "$option_binding_name": "#gui_accessibility_scaling",
-              "$option_enabled_binding_name": "#gui_accessibility_scaling_enabled",
-              "$option_tooltip_binding_type": "global",
-              "$option_tooltip_area": "general_and_controls_sections",
-              "$option_tooltip_text_binding_name": "#accessibility_scaling_option_tooltip_text",
-              "$toggle_name": "gui_accessibility_scaling",
-              "layer": 1
-            }
-          }
-        ]
-      }
-    ]
+    "size": [ "65%", "100%c" ]
   },
 
+  // * fix for 'why mojang?'
   "accessibility_section/toast_notification_duration_options_panel": {
     "type": "stack_panel",
     "size": [ "100%", "100%c" ],
@@ -631,6 +192,7 @@
     ]
   },
 
+  // * fix for 'why mojang?'
   "accessibility_section/chat_message_duration_options_panel": {
     "type": "stack_panel",
     "size": [ "100%", "100%c" ],
@@ -652,23 +214,11 @@
     ]
   },
 
+  // * whyyy are some things so inconsistent
   "account_section": {
-    "type": "stack_panel",
-    "size": [ "95%", "100%c" ],
-    "$option_text_edit_control_size": [ 300, 18 ],
-    "anchor_from": "top_left",
-    "anchor_to": "top_left",
-    "$spatialPatternsPadding": [ 0, 4 ],
-    "$paddingLineDivider": [ "100%", 16 ],
-    "$hide_login_button": "($win10_edition or not $is_xboxlive_enabled)",
-    "bindings": [
-      {
-        "binding_type": "view",
-        "source_control_name": "account_button_toggle",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#visible"
-      }
-    ],
+    "size": ["100% - 25px", "100%c"],
+    "$spatialPatternsPadding": [ 0, 0 ],
+    "$paddingLineDivider": [ 0, 0 ],
     "modifications": [
       {
         "array_name": "controls",
@@ -738,18 +288,15 @@
   },
 
   "language_section": {
-    "size": ["95%", "100%c"]
+    "size": ["100% - 10px", "100%c"]
   },
 
   "creator_section": {
-    "$slider_size_section": [300, 16],
-    "$dropdown_size_section": [300, 16],
-    "$option_text_edit_control_size": [ 300, 18 ],
-    "size": [ "95%", "100%c" ]
+    "size": [ "100% - 10px", "100%c" ]
   },
 
   "view_subscriptions_prerelease_section": {
-    "size": [ "95%", "100%cm" ]
+    "size": [ "100% - 10px", "100%cm" ]
   },
 
   "left_button_label": {
@@ -763,11 +310,11 @@
   },
 
   "storage_management_section": {
-    "size": ["95%", "100%c"]
+    "size": ["100% - 25px", "100%c"]
   },
 
   "storage_management_header": {
-    "size": ["95%", "100%c"]
+    "size": ["100% - 25px", "100%c"]
   },
 
   "storage_management_footer": {
@@ -779,7 +326,7 @@
     "$hover_button_texture": "textures/dui/buttons/primary_button_hover",
     "$pressed_button_texture": "textures/dui/buttons/primary_button_hover",
     "$border_visible": false,
-    "size": [ "95%", "100%c" ],
+    "size": [ "100% - 25px", "100%c" ],
     "$text_color": [1, 1, 1],
     "$default_state_border_visible": false,
     "$hover_state_border_visible": false,

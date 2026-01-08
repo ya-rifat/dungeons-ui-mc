@@ -3,17 +3,250 @@
 
   "root_panel": {
     "modifications": [
-      // {
-      //   "array_name": "controls",
-      //   "operation": "replace",
-      //   "control_name": "hud_actionbar_text_area",
-      //   "value": []
-      // },
       {
         "array_name": "controls",
         "operation": "replace",
         "control_name": "sidebar",
         "value": [{"sidebar@hud._sidebar": {}}]
+      }
+    ]
+  },
+
+  /*
+   Hotbar
+   -> centered_gui_elements - useless
+   -> centered_gui_elements_at_bottom_middle - classic (creative + survival)
+   -> centered_gui_elements_at_bottom_middle_touch - classic for touch(?) (creative + survival)(?)
+   -> not_centered_gui_elements - top elements pocket
+   -> exp_progress_bar_and_hotbar - xp & hotbar (creative + survival) [base]
+   -> exp_progress_bar_and_hotbar_pocket - for touch(?) (creative + survival)(?)
+  */
+
+  "exp_progress_bar_and_hotbar": {
+    "type": "image",
+    "texture": "textures/dui/hotbarBackground",
+    "size": [ "100%c", 80 ],
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_middle",
+    "offset": "$xp_control_offset",
+    "controls": [
+      {
+        "resizing_xp_bar_with_hotbar": {
+          "type": "panel",
+          "size": [ "100%c", 5 ],
+          "controls": [
+            {
+              "empty_progress_bar@empty_progress_bar": {
+                "size": [ "100%c", 5 ],
+                "layer": 1,
+                "controls": [
+                  {
+                    "full_progress_bar@full_progress_bar": {
+                      "size": [ "100%c + 10px", 5 ],
+                      "layer": 2,
+                      "controls": [
+                        {
+                          "progress_bar_nub@progress_bar_nub": {
+                            "size": [ "100%c - 10px", 5 ],
+                            "max_size": [ 190, 5 ],
+                            "layer": 3,
+                            "controls": [
+                              {
+                                "horse_jump_rend@horse_jump_renderer": {
+                                  "anchor_from": "bottom_middle",
+                                  "anchor_to": "bottom_middle",
+                                  "size": [ "100%c", 5 ],
+                                  "layer": 7,
+                                  "controls": [
+                                    {
+                                      "dash_rend@dash_renderer": {
+                                        "anchor_from": "bottom_middle",
+                                        "anchor_to": "bottom_middle",
+                                        "size": [ "100%c", 5 ],
+                                        "layer": 7,
+                                        "controls": [
+                                          {
+                                            "hotbar@hotbar_chooser": {
+                                              "offset": [ 4, 16 ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "progress_text_label@progress_text_label": {
+                "offset": [ 0, 0 ],
+                "layer": 7
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hotbar_with_xp_bar",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      // For when we hide the XP bar in Creative Move we still want to display the HUD
+      {
+        "resizing_hotbar_no_xp_bar": {
+          "type": "panel",
+          "size": [ "100%c", 5 ],
+          "controls": [
+            {
+              "horse_jump_rend@horse_jump_renderer": {
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "size": [ "100%c", 5 ],
+                "layer": 7,
+                "bindings": [
+                  {
+                    "binding_name": "#hotbar_no_xp_bar",
+                    "binding_name_override": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "dash_rend@dash_renderer": {
+                      "anchor_from": "bottom_middle",
+                      "anchor_to": "bottom_middle",
+                      "size": [ "100%c", 5 ],
+                      "layer": 7,
+                      "controls": [
+                        {
+                          "hotbar@hotbar_chooser": {
+                            "offset": [ 4, 16 ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      // For when we are showing the Locator Bar instead of the XP bar
+      {
+        "resizing_hotbar_locator_bar": {
+          "type": "panel",
+          "size": [ "100%c", 5 ],
+          "controls": [
+            {
+              "size_owner": {
+                "type": "panel",
+                "size": [ "100%c", "100%c" ],
+                "controls": [
+                  {
+                    "hotbar@hotbar_chooser": {
+                      "offset": [ 4, 16 ],
+                      "bindings": [
+                        {
+                          "binding_name": "(not #is_spectator_mode)",
+                          "binding_name_override": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "size_without_hotbar": {
+                      "type": "panel",
+                      "size": [ 180, 5 ],
+                      "bindings": [
+                        {
+                          "binding_name": "#is_spectator_mode",
+                          "binding_name_override": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "horse_jump_rend@horse_jump_renderer": {
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "size": [ "100%sm", 5 ],
+                "replaced_while_inactive": true
+              }
+            },
+            {
+              "dash_rend@dash_renderer": {
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "size": [ "100%sm", 5 ],
+                "replaced_while_inactive": true
+              }
+            },
+            {
+              "locator_bar@locator_bar": {
+                "size": [ "100%sm", 5 ],
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "layer": 10
+              }
+            },
+            {
+              "progress_text_label@progress_text_label": {}
+            }
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hotbar_with_locator_bar",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "item_text_factory": {
+          "size": [ 100, 10 ],
+          "type": "factory",
+          "control_ids": {
+            "item_text": "@hud.item_name_text",
+            "jukebox_text": "@hud.jukebox_popup_text"
+          }
+        }
+      }
+    ]
+  },
+
+  /*
+   Auto Save
+  */
+
+  "auto_save_animation": {
+    "frame_count": 10,
+    "frame_step": 7,
+    "reversible": false
+  },
+
+  "auto_save": {
+    "size": [ 14, 14 ],
+    "uv_size": [ 7, 7 ],
+    "controls": [
+      {
+        "save_text": {
+          "type": "label",
+          "text": "Saving...",
+          "offset": [-30, -0.5],
+          "shadow": true
+        }
       }
     ]
   },
@@ -51,7 +284,7 @@
   */
 
   "hud_title_text/title_frame/title_background": {
-    "ignored": true
+    "visible": false
   },
 
   "hud_title_text/title_frame": {
@@ -68,7 +301,7 @@
   },
 
   "hud_title_text/subtitle_frame/subtitle_background": {
-    "ignored": true
+    "visible": false
   },
 
   "hud_title_text/subtitle_frame/subtitle": {
@@ -105,8 +338,8 @@
     "anim_type": "size",
     "from": [0, 0],
     "to": [250, 0],
-    "duration": 0.5,
-    "easing": "in_out_sine"
+    "duration": 1,
+    "easing": "out_circ"
   },
 
   "offset_scoreboard": {
@@ -136,6 +369,7 @@
                 "anchor_from": "right_middle",
                 "anchor_to": "right_middle",
                 "offset": [-5, 0],
+                "$toggle_name": "unset",
                 "$button_text_offset": [0, -2],
                 "$toggle_view_binding_name": "scoreboard_toggle",
                 "$default_focus_precedence": -1,
@@ -200,7 +434,42 @@
   },
 
   /*
-   actionbar and item_text
+   item_text
+  */
+
+  "_anim_item_name_offset_in": {
+    "anim_type": "offset",
+    "from": [0, 10],
+    "to": [0, 0],
+    "duration": 0.2,
+    "easing": "in_expo"
+  },
+
+  "anim_item_name_text_alpha_in": {
+    "duration": 0.2,
+    "easing": "in_expo"
+  },
+
+  "anim_item_name_background_alpha_in": {
+    "duration": 0.2,
+    "easing": "in_expo"
+  },
+
+  "item_name_text_root/item_text_aligner/item_text_control/item_text_background": {
+    "texture": "textures/ui/Black",
+    "size": [ "100%sm + 12px", "100%sm + 6px" ]
+  },
+
+  "item_name_text_root/item_text_aligner/item_text_control/item_text_label": {
+    "offset": [0, -0.5]
+  },
+
+  "item_name_text_root/item_text_aligner": {
+    "offset": "@hud._anim_item_name_offset_in"
+  },
+
+  /*
+   actionbar
   */
 
   "anim_actionbar_text_alpha_wait": {

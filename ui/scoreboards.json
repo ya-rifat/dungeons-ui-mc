@@ -2,22 +2,48 @@
   "namespace": "scoreboard",
 
   "scoreboard_sidebar/main": {
-    "texture": "textures/dui/skin_panel_bg",
-    "size": [ "100%cm + 10px", "100%c + 3px" ]
+    "texture": "textures/ui/hud_tip_text_background",
+    "size": [ "100%cm + 13px", "100%c + 15px" ],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "replace",
+        "control_name": "displayed_objective",
+        "value": [{
+          "displayed_objective@scoreboard.displayed_objective": {}
+        }]
+      }
+    ]
   },
 
-  "scoreboard_sidebar/main/displayed_objective": {
-    "size": [ "default", 15 ],
-    "max_size": [ 170, 15 ],
-    "font_type": "MinecraftTen"
+  // "scoreboard_sidebar/main/displayed_objective": {
+  //   "size": [ "default", 15 ],
+  //   "max_size": [ 170, 15 ],
+  //   "font_type": "MinecraftTen"
+  // },
+
+  "displayed_objective@dungeons_common.colored_label": {
+    "offset": [0, 3],
+    "$text": "#objective_sidebar_name",
+    "$shadow_offset": [0, 0.5],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "layer": 2,
+    "$localize_label": false,
+    "$label_bindings": [
+      {
+        "binding_name": "#objective_sidebar_name",
+        "binding_type": "global"
+      }
+    ]
   },
 
   "scoreboard_sidebar/main/lists": {
-    "offset": [0, 15]
+    "offset": [1, 20]
   },
 
   "scoreboard_sidebar/displayed_objective_background": {
-    "texture": "textures/dui/skin_panel_bg",
-    "size": [ "100%sm", 15 ]
+    "texture": "textures/ui/hud_tip_text_background",
+    "size": [ "100%sm", 18 ]
   }
 }

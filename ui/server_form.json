@@ -24,16 +24,16 @@
     "anim_type": "offset",
     "from": [0, -30],
     "to": [0, 0],
-    "duration": 0.2,
-    "easing": "out_circ"
+    "duration": 0.3,
+    "easing": "out_cubic"
   },
 
   "offset_anim_out": {
     "anim_type": "offset",
     "from": [0, 0],
     "to": [0, 30],
-    "duration": 0.2,
-    "easing": "out_circ",
+    "duration": 0.3,
+    "easing": "out_cubic",
     "play_event": "screen.exit_pop",
     "end_event": "screen.exit_end"
   },
@@ -43,15 +43,15 @@
     "from": 0, 
     "to": 1,
     "duration": 0.2,
-    "easing": "out_circ"
+    "easing": "linear"
   },
 
   "alpha_anim_out": {
     "anim_type": "alpha",
     "from": 1, 
     "to": 0,
-    "duration": 0.2,
-    "easing": "out_circ",
+    "duration": 0.3,
+    "easing": "out_cubic",
     "play_event": "screen.exit_pop",
     "end_event": "screen.exit_end"
   },
@@ -127,7 +127,26 @@
     "$show_close_button": false,
     "$show_custom_close_button": true,
     "max_size": [240, 260],
+    "$custom_tooltip": true,
     "size": [240, "100% - 40px"]
+  },
+
+  "generated_contents": {
+    "$custom_tooltip|default": false,
+    "factory":{
+      "name": "buttons",
+      "control_ids": {
+        "label": "@server_form.custom_label",
+        "toggle": "@server_form.custom_toggle",
+        "slider": "@server_form.custom_slider",
+        "step_slider": "@server_form.custom_step_slider",
+        "dropdown": "@server_form.custom_dropdown",
+        "input": "@server_form.custom_input",
+        "header": "@server_form.custom_header",
+        "divider": "@settings_common.option_group_section_divider"
+      },
+      "factory_variables": [ "$custom_tooltip" ]
+    }
   },
 
   "custom_form_panel": {

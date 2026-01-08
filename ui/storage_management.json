@@ -10,11 +10,15 @@
   //   "allow_clipping": false
   // },
 
-  // server pack stealer :))
+  // server pack stealer :)
 
   "lock_icon": {
     "type": "image",
     "texture": "textures/ui/lock"
+  },
+
+  "storage_footer_panel/visibleContent/delete_button": {
+    "ignored": true
   },
 
   "storage_header_panel": {

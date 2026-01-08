@@ -52,7 +52,7 @@
   },
 
   "resource_packs_section_toggle_base": {
-    "size": [ "60% + 2px", 30 ],
+    "size": [ "65%", 30 ],
     "$button_size_override": [ "100%", "100%" ],
     "$default_border_visible": false,
     "$hover_border_visible": false,
@@ -63,7 +63,7 @@
   },
 
   "selected_stack_panel": {
-    "size": ["95%", "100%c"],
+    "size": ["100% - 25px", "100%c"],
     "modifications": [
       {
         "array_name": "controls",

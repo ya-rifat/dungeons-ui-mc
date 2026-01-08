@@ -1,24 +1,24 @@
 dui.version=Dungeons UI v - 0.1
 
-# Chat Screen
+## Chat Screen
 dui.chat.coordinates.toggle=Coordinates
 
-# Content Log Screen
+## Content Log Screen
 dui.content.log.warning=Warning
 dui.content.log.error=Error
 dui.content.log.information=Information
 dui.content.log.verbose=Verbose
 
-# Pack Settings Screen
+## Pack Settings Screen
 dui.pack.settings.subpack=Choose subpack:
 dui.pack.settings.information=Pack information:
 
-# Pause Screen
+## Pause Screen
 dui.pause.screen.title=Game Menu
 dui.pause.feedback.text=Feedback
 dui.pause.profile.text=Profile
 
-# Start Screen
+## Start Screen
 dui.start.play.start.game=Start Game
 dui.start.play.online=Online Game
 dui.start.play.offline=Offline Game
@@ -28,5 +28,5 @@ dui.start.play.offline.button=OFFLINE GAME
 dui.start.switch.skin=Switch Skin
 dui.start.exit.button=Exit
 
-# Storage Management Screen
+## Storage Management Screen
 dui.storage.actions.header=Storage Actions:

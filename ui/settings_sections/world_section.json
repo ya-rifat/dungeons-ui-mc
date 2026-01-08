@@ -9,7 +9,7 @@
     "$option_info_label_with_image_texture": "",
     "$option_text_edit_control_with_button_size": [ 280, 18 ],
     "$option_text_edit_control_size": [ 280, 18 ],
-    "size": ["95%", "100%c"]
+    "size": ["100% - 10px", "100%c"]
   },
 
   "game_section/option_dropdown_3": {
@@ -29,16 +29,16 @@
   },
 
   "multiplayer_section": {
-    "size": ["95%", "100%c"]
+    "size": ["100% - 25px", "100%c"]
   },
 
   "level_texture_pack_section": {
-    "size": ["95%", "100%c"],
+    "size": ["100% - 25px", "100%c"],
     "$section_id": "world_rp"
   },
 
   "addon_section": {
-    "size": ["95%", "100%c"],
+    "size": ["100% - 25px", "100%c"],
     "$section_id": "world_bp"
   }
 }

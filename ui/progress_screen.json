@@ -53,6 +53,7 @@
           "offset": [ 0, -100 ],
           "layer": 10,
           "$text": "#title_text",
+          "$shadow_offset": [0, 2],
           "$font_scale_factor": 3,
           "$label_bindings": [
             {
@@ -256,6 +257,7 @@
         "progress_title_text@dungeons_common.colored_mcTen_label": {
           "offset": [ 0, -100 ],
           "$text": "#title_text",
+          "$shadow_offset": [0, 2],
           "$font_scale_factor": 3,
           "$label_bindings": [
             {
@@ -450,6 +452,7 @@
             "#total": 100,
             "#one": 1.0
           },
+          "$shadow_offset": [0, 2],
           "$foreground_color": [1, 0.8, 0.3],
           "$shadow_color": [0.93, 0.415, 0.1],
           "$localize_label": false,
