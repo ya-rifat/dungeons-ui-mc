@@ -25,6 +25,7 @@
     "$screen_bg_content": "dungeons_common.default_dungeons_background"
   },
 
+  // * while joining server
   "modal_progress_panel_with_cancel": {
     "type": "panel",
     "size": ["100%", "100%"],
@@ -235,6 +236,7 @@
     ]
   },
 
+  // * while saving world
   "world_saving_progress_screen": {
     "$screen_bg_content": "dungeons_common.default_dungeons_background"
   },
@@ -376,13 +378,96 @@
 
   "world_loading_background": {
     "type": "image",
-    "keep_ratio": false,
+    "fill": true,
     "layer": -50,
     "size": ["100%", "100%"],
     "$texture_path": "('textures/dui_backgrounds/default/' + $world_loading_background)",
-    "texture": "$texture_path"
+    "texture": "$texture_path",
+    "controls": [
+      {
+        "background_gradient": {
+          "type": "custom",
+          "renderer": "gradient_renderer",
+          "color1": [ 0, 0, 0, 0 ],
+          "color2": [ 0, 0, 0, 0.2 ]
+        }
+      }
+    ]
   },
 
+  // * back to overworld
+  "overworld_loading_progress_screen": {
+    "$screen_bg_content": "progress.overworld_loading_background_n"
+  },
+
+  "overworld_loading_background_n": {
+    "type": "image",
+    "keep_ratio": false,
+    "layer": -50,
+    "size": ["100%", "100%"],
+    "$texture_path": "('textures/dui_backgrounds/default/' + $overworld_loading_background)",
+    "texture": "$texture_path",
+    "controls": [
+      {
+        "background_gradient": {
+          "type": "custom",
+          "renderer": "gradient_renderer",
+          "color1": [ 0, 0, 0, 0 ],
+          "color2": [ 0, 0, 0, 0.4 ]
+        }
+      }
+    ]
+  },
+
+  // * joining nether
+  "nether_loading_progress_screen": {
+    "$screen_bg_content": "progress.nether_loading_background_n"
+  },
+  
+  "nether_loading_background_n": {
+    "type": "image",
+    "keep_ratio": false,
+    "layer": -50,
+    "size": ["100%", "100%"],
+    "$texture_path": "('textures/dui_backgrounds/default/' + $nether_loading_background)",
+    "texture": "$texture_path",
+    "controls": [
+      {
+        "background_gradient": {
+          "type": "custom",
+          "renderer": "gradient_renderer",
+          "color1": [ 0, 0, 0, 0 ],
+          "color2": [ 0, 0, 0, 0.4 ]
+        }
+      }
+    ]
+  },
+
+  // * the end
+  "theend_loading_progress_screen": {
+    "$screen_bg_content": "progress.theend_loading_background_n"
+  },
+
+  "theend_loading_background_n": {
+    "type": "image",
+    "keep_ratio": false,
+    "layer": -50,
+    "size": ["100%", "100%"],
+    "$texture_path": "('textures/dui_backgrounds/default/' + $theend_loading_background)",
+    "texture": "$texture_path",
+    "controls": [
+      {
+        "background_gradient": {
+          "type": "custom",
+          "renderer": "gradient_renderer",
+          "color1": [ 0, 0, 0, 0 ],
+          "color2": [ 0, 0, 0, 0.4 ]
+        }
+      }
+    ]
+  },
+
+  // * while joining world
   "world_loading_progress_screen": {
     "$screen_bg_content": "progress.world_loading_background"
   },
@@ -406,6 +491,7 @@
               "creeper_huh": {
                 "type": "image",
                 "size": [16, 16],
+                "offset": [0, 1],
                 "texture": "textures/dui/creeper_huh"
               }
             }

@@ -72,6 +72,7 @@
     "type": "panel",
     "size": ["100%cm", "100%cm"],
     "$text|default": "",
+    "$text_alignment|default": "left",
     "$font_scale_factor|default": 1,
     "$shadow_offset|default": [1, 1],
     "$max_size|default": ["default", "default"],
@@ -82,6 +83,7 @@
         "text_shadow": {
           "type": "label",
           "text": "$text",
+          "text_alignment": "$text_alignment",
           "max_size": "$max_size",
           "localize": "$localize_label",
           "offset": "$shadow_offset",
@@ -96,6 +98,7 @@
           "type": "label",
           "text": "$text",
           "max_size": "$max_size",
+          "text_alignment": "$text_alignment",
           "localize": "$localize_label",
           "$foreground_color|default": [0.945, 0.855, 0.47],
           "color": "$foreground_color",
@@ -297,7 +300,8 @@
       {
         "option_label_panel": {
           "type": "panel",
-          "size": [ "fill", "100%c" ],
+          "size": "$settings_layout_label_size",
+          "$settings_layout_label_size|default": [ "fill", "100%c" ],
           "controls": [
             {
               "option_label": {
@@ -921,6 +925,62 @@
                 "bindings": "$tag_text_bindings"
               }
             }
+          ]
+        }
+      }
+    ]
+  },
+
+  "tag_v2": { // two texts to use localization. just ignore...
+    "type": "panel",
+    "size": ["100%c", "100%c"],
+
+    "$tag1_text|default": "",
+    "$tag1_text_bindings|default": [],
+    "$tag1_text_color|default": [0, 0, 0],
+
+    "$tag2_text|default": "$tag1_text",
+    "$tag2_text_bindings|default": "$tag1_text_bindings",
+    "$tag2_text_color|default": "$tag1_text_color",
+
+    "$tag_bg_color|default": [0.95, 0.85, 0.4],
+    "$tag_offset|default": [0, 0],
+    "$spacing|default": [0, 0],
+    "controls": [
+      {
+        "tag_bg": {
+          "type": "image",
+          "size": ["100%c + 10px", "100%c"],
+          "texture": "textures/ui/White",
+          "offset": "$tag_offset",
+          "color": "$tag_bg_color",
+          "controls": [
+            {"text_stack": {
+              "type": "stack_panel",
+              "offset": [0, -0.5],
+              "orientation": "horizontal",
+              "size": ["100%c", "100%cm"],
+              "controls": [
+                {"text": {
+                  "type": "label",
+                  "text": "$tag1_text",
+                  "layer": 1,
+                  "color": "$tag1_text_color",
+                  "bindings": "$tag1_text_bindings"
+                }},
+                {"spacer": {
+                  "type": "panel",
+                  "size": "$spacing"
+                }},
+                {"text": {
+                  "type": "label",
+                  "text": "$tag2_text",
+                  "layer": 1,
+                  "color": "$tag2_text_color",
+                  "bindings": "$tag2_text_bindings"
+                }}
+              ]
+            }}
           ]
         }
       }

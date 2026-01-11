@@ -287,7 +287,6 @@
     "offset": [0, 80],
     "anchor_from": "top_middle",
     "anchor_to": "top_middle",
-    "debug": "yellow",
     "size": [ "100% - 90px", "100% - 150px" ]
   },
 

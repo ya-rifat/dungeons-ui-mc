@@ -1,6 +1,28 @@
 {
   "namespace": "scoreboard",
 
+  "_player_list": {
+    "type": "stack_panel",
+    "size": ["70%", "100%c"],
+    "controls": [
+      {
+        "title_wrapper": {
+          "type": "panel",
+          "size": ["100%", "100%c + 10px"],
+          "controls": [
+            {
+              "player_list_title@scoreboard._player_list_title": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "_player_list_title@dungeons_common.colored_label": {
+    
+  },
+
   "scoreboard_sidebar/main": {
     "texture": "textures/ui/hud_tip_text_background",
     "size": [ "100%cm + 13px", "100%c + 15px" ],
@@ -15,12 +37,6 @@
       }
     ]
   },
-
-  // "scoreboard_sidebar/main/displayed_objective": {
-  //   "size": [ "default", 15 ],
-  //   "max_size": [ 170, 15 ],
-  //   "font_type": "MinecraftTen"
-  // },
 
   "displayed_objective@dungeons_common.colored_label": {
     "offset": [0, 3],

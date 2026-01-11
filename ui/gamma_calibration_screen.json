@@ -1,0 +1,67 @@
+{
+  "namespace": "gamma_calibration",
+
+  "message_panel": {
+    "controls": [
+      {"message_label@dungeons_common.colored_label": {
+        "size": ["100%", "100%cm"],
+        "$text_alignment": "center",
+        "$text": "options.adjustGamma",
+        "$font_scale_factor": 1.5,
+        "$shadow_offset": [0, 1],
+        "$max_size": ["60%", "default"]
+      }}
+    ]
+  },
+
+  "calibration_slider": {
+    "$settings_layout_label_size": [ "30%", "100%c" ],
+    "$settings_layout": true
+  },
+
+  "calibration_slider/slider": {
+    "size": ["60%", 16],
+    "$option_label_alignment": "left"
+  },
+
+  "continue_button@dungeons_common.primary_button": {
+    "size": [ "100%", 30 ],
+    "$pressed_button_name": "button.continue",
+    "$button_text": "gui.continue"
+  },
+
+  "reset_button@dungeons_common.primary_button": {
+    "size": [ "100%", 30 ],
+    "$pressed_button_name": "button.reset_settings",
+    "$button_text": "options.resetSettings"
+  },
+
+  "main_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_after",
+        "control_name": "hdr_message_panel",
+        "value": [
+          {"_spacer_0": {
+            "type": "panel",
+            "size": [0, 20]
+          }}
+        ]
+      }
+    ]
+  },
+
+  "gamma_calibration_screen": {
+    "$screen_animations": [
+      "@common.screen_exit_animation_push_fade",
+      "@common.screen_exit_animation_pop_fade",
+      "@common.screen_entrance_animation_push_fade",
+      "@common.screen_entrance_animation_pop_fade"
+    ]
+  },
+
+  "main_panel/padding_0": {
+    "size": [ 0, 20 ]
+  }
+}
