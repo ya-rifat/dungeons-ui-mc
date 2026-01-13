@@ -2,65 +2,128 @@
   "namespace": "pack_settings",
 
   "screen@common.base_screen": {
-    "$screen_bg_content": "common.empty_panel",
     "$screen_animations": [
-      "@manifest_validation.offset_in",
-      "@manifest_validation.offset_out",
-      "@manifest_validation.alpha_in",
-      "@manifest_validation.alpha_out"
+      "@pack_settings.offset_in",
+      "@pack_settings.offset_out",
+      "@pack_settings.alpha_in",
+      "@pack_settings.alpha_out"
+    ]
+  },
+  
+  "offset_in": {
+    "anim_type": "offset",
+    "easing": "out_circ",
+    "from": [0, -40],
+    "to": [0, 0],
+    "duration": 0.3
+  },
+
+  "alpha_in": {
+    "anim_type": "alpha",
+    "easing": "out_circ",
+    "from": 0,
+    "to": 1,
+    "duration": 0.3
+  },
+
+  "offset_out": {
+    "anim_type": "offset",
+    "easing": "out_circ",
+    "from": [0, 0], 
+    "to": [0, -40],
+    "duration": 0.3,
+    "play_event": "screen.exit_pop",
+    "end_event": "screen.exit_end"
+  },
+
+  "alpha_out": {
+    "anim_type": "alpha",
+    "easing": "out_circ",
+    "from": 1,
+    "to": 0,
+    "duration": 0.3,
+    "play_event": "screen.exit_pop",
+    "end_event": "screen.exit_end"
+  },
+
+  "background@undefined": {
+    "type": "custom",
+    "renderer": "gradient_renderer",
+    "color1": [0, 0, 0, 0.25],
+    "color2": [0, 0, 0, 0.9]
+  },
+
+  "main_screen_content@undefined": {
+    "type": "panel",
+    "controls": [
+      {
+        "close_button@dungeons_common.close_button_common": {
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [-25, 25],
+          "layer": 5
+        }
+      },
+      { "pack_settings_content@pack_settings.pack_settings_content": {} }
     ]
   },
 
-  "main_screen_content": {
-    "$show_close_button": false,
-    "$show_custom_close_button": true,
-    "$use_custom_title_control": true,
-    "$custom_title_label": "server_form.title_label",
-    "$title_size": [ "100% - 15px", 15 ],
-    "$title_max_size": [ "100% - 15px", 15 ]
-  },
-
-  "pack_scroll_panel": {
-    "offset": [10, 15],
-    "$scroll_size": [ 5, "100% - 2px" ],
-    "$scrolling_pane_size": [ "100% - 20px", "100% - 30px" ]
-  },
-
-  "content_tiering_panel": {
-    "type": "stack_panel",
-    "size": [ "100%", "100%c" ],
-    "bindings": [
-      {
-        "binding_name": "#has_content_tiering",
-        "binding_name_override": "#visible"
-      }
-    ],
+  "pack_settings_content": {
+    "type": "image",
+    "texture": "textures/ui/dialog_background_hollow_3",
+    "size": ["50%", "60%"],
+    "max_size": [500, 350],
     "controls": [
       {
-        "whatever": {
+        "header": {
           "type": "label",
-          "text": "dui.pack.settings.subpack",
+          "size": ["100% - 40px", 30],
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [0, 10],
+          "layer": 1,
+          "text": "#pack_settings_title",
+          "max_size": ["100%", 30],
+          "text_alignment": "center",
           "font_scale_factor": 1.5,
-          "font_type": "MinecraftTen",
-          "size": ["default", 20]
+          "bindings": [
+            { "binding_name": "#pack_settings_title" }
+          ]
         }
       },
       {
+        "slider_and_main@pack_settings._slider_and_main": {}
+      }
+    ]
+  },
+
+  "_slider_and_main": {
+    "type": "stack_panel",
+    "size": ["100% - 30px", "100% - 60px"],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [0, 45],
+    "orientation": "horizontal",
+    "controls": [
+      {"spacer11": {
+        "type": "panel",
+        "size": [5, 0]
+      }},
+      {
         "slider_panel": {
-          "type": "panel",
-          "size": [ "100%", 20 ],
+          "type": "image",
+          "texture": "textures/dui/toggles/settings_toggle",
+          "size": [30, "100%"],
           "controls": [
             {
-              "content_tier_slider@common.slider": {
-                "size": [ "100%-16px", 8 ],
+              "_content_tier_slider@dungeons_common.vertical_slider": {
+                "size": [ 8, "100%-28px" ],
                 "$slider_box_size": [ 18, 18 ],
-                "anchor_from": "center",
-                "anchor_to": "center",
-                "offset": [1, 0],
+                // "offset": [-5, 0],
+
                 "$slider_select_on_hover": true,
                 "$slider_deselected_button": "button.menu_exit",
                 "layer": 1,
-
                 "$slider_name": "content_tier_slider",
 
                 "$slider_binding_type": "global",
@@ -78,113 +141,89 @@
           ]
         }
       },
+      {"spacer111": {
+        "type": "panel",
+        "size": [15, 0]
+      }},
       {
-        "spacer": {
-          "type": "panel",
-          "size": [0, 5]
-        }
-      },
-      {
-        "whatever1": {
-          "type": "label",
-          "text": "dui.pack.settings.information",
-          "font_scale_factor": 1.5,
-          "font_type": "MinecraftTen",
-          "size": ["default", 20]
-        }
-      },
-      {
-        "label_panel": {
-          "type": "panel",
-          "size": [ "100%", "100%c+2px" ],
-          "controls": [
-            {
-              "content_tier_label": {
-                "type": "label",
-                "text": "#text",
-                "color": "$body_text_color",
-                "size": [ "100%-8px", "default" ],
-                "anchor_from": "top_left",
-                "anchor_to": "top_left",
-                "offset": [ 4, 2 ],
-                "layer": 1,
-                "localize": false,
-                "bindings": [
-                  {
-                    "binding_name": "#content_tier_label",
-                    "binding_name_override": "#text"
-                  },
-                  {
-                    "binding_name": "#content_tier_supported",
-                    "binding_name_override": "#visible"
-                  }
-                ]
-              }
-            },
-            {
-              "unsupported_content_tier_label": {
-                "type": "label",
-                "text": "#text",
-                "color": "$error_text_color",
-                "size": [ "100%-8px", "default" ],
-                "anchor_from": "top_left",
-                "anchor_to": "top_left",
-                "offset": [ 4, 2 ],
-                "layer": 1,
-                "localize": false,
-                "bindings": [
-                  {
-                    "binding_name": "#content_tier_label",
-                    "binding_name_override": "#text"
-                  },
-                  {
-                    "binding_name": "#content_tier_supported"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "(not #content_tier_supported)",
-                    "target_property_name": "#visible"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      {
-        "incompatible_label_panel": {
-          "type": "panel",
-          "size": [ "100%", "100%c+2px" ],
-          "controls": [
-            {
-              "label": {
-                "type": "label",
-                "text": "#text",
-                "color": "$error_text_color",
-                "anchor_from": "bottom_left",
-                "anchor_to": "bottom_left",
-                "layer": 1,
-                "size": [ "100%-8px", "default" ],
-                "offset": [ 4, -2 ],
-                "bindings": [
-                  {
-                    "binding_name": "#content_tier_supported"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_property_name": "(not #content_tier_supported)",
-                    "target_property_name": "#visible"
-                  },
-                  {
-                    "binding_name": "#incompatible_reason",
-                    "binding_name_override": "#text"
-                  }
-                ]
-              }
-            }
-          ]
+        "content@common.scrolling_panel": {
+          "layer": 1,
+          "size": ["fill", "100% - 10px"],
+          "$scrolling_pane_size": [ "100%", "100%" ],
+          "$scrolling_pane_offset": [ 0, 5 ],
+          "$scrolling_content": "pack_settings.scrolling_content",
+          "$scroll_size": [ 5, "100%" ],
+          "$show_background": false
         }
       }
     ]
+  },
+
+  "content_tiering_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "slider_panel"
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "subpack_chosen@dungeons_common.tag_v2": {
+              "$tag_bg_color": [0.25, 0.65, 0.35],
+              "$tag1_text": "dui.pack.settings.subpack",
+              "$tag2_text": "#text",
+              "$tag1_text_color": [1, 1, 1],
+              "$tag1_text_bindings": [
+                { "binding_name": "#content_tier_value" },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "('§z' + #content_tier_value)",
+                  "target_property_name": "#text"
+                }
+              ]
+            }
+          },
+          {"spacer0": {
+            "type": "panel",
+            "size": [0, 5],
+            "bindings": [
+              {
+                "binding_type": "view",
+                "source_control_name": "default_tag",
+                "resolve_sibling_scope": true,
+                "source_property_name": "#visible",
+                "target_property_name": "#visible"
+              }
+            ]
+          }},
+          {
+            "default_tag@dungeons_common.tag": {
+              "$tag_text": "dui.pack.settings.default",
+              "bindings": [
+                { "binding_name": "#content_tier_value" },
+                { "binding_name": "#content_tier_steps" },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#content_tier_value = (#content_tier_steps - 1))",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {"spacer1": {
+            "type": "panel",
+            "size": [0, 5]
+          }}
+        ]
+      }
+    ]
+  },
+
+  "content_tiering_panel/label_panel/content_tier_label": {
+    "size": ["100%", "default"],
+    "offset": [0, 0]
   }
 }

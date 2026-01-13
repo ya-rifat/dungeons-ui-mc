@@ -1,42 +1,6 @@
 {
   "namespace": "manifest_validation",
 
-  "offset_in": {
-    "anim_type": "offset",
-    "easing": "out_circ",
-    "from": [0, -30], 
-    "to": [0, 0],
-    "duration": 0.25
-  },
-
-  "alpha_in": {
-    "anim_type": "alpha",
-    "easing": "out_circ",
-    "from": 0,
-    "to": 1,
-    "duration": 0.25
-  },
-
-  "offset_out": {
-    "anim_type": "offset",
-    "easing": "out_circ",
-    "from": [0, 0], 
-    "to": [0, -30],
-    "duration": 0.25,
-    "play_event": "screen.exit_pop",
-    "end_event": "screen.exit_end"
-  },
-
-  "alpha_out": {
-    "anim_type": "alpha",
-    "easing": "out_circ",
-    "from": 1,
-    "to": 0,
-    "duration": 0.25,
-    "play_event": "screen.exit_pop",
-    "end_event": "screen.exit_end"
-  },
-
   "common_content": {
     "anchor_from": "center",
     "anchor_to": "center"
@@ -468,16 +432,7 @@
     "offset": [0, 85],
     "controls": [
       {
-        "left_side_pack_info@manifest_validation._pack_info": {
-          // "type": "image",
-          // "texture": "textures/ui/dialog_background_hollow_3",
-          // "size": ["30%", "100%"],
-          // "controls": [
-          //   {
-          //     "_info@manifest_validation._pack_info": {}
-          //   }
-          // ]
-        }
+        "left_side_pack_info@manifest_validation._pack_info": {}
       },
       {"spacer": {
         "type": "panel",

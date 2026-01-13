@@ -10,8 +10,8 @@ dui.content.log.information=Information
 dui.content.log.verbose=Verbose
 
 ## Pack Settings Screen
-dui.pack.settings.subpack=Choose subpack:
-dui.pack.settings.information=Pack information:
+dui.pack.settings.subpack=Subpack: 
+dui.pack.settings.default=Default Subpack
 
 ## Pause Screen
 dui.pause.screen.title=Game Menu
