@@ -123,7 +123,7 @@
             {
               "feedback@dungeons_common.secondary_button": {
                 "$pressed_button_name": "button.feedback_button_pressed",
-                "size": [20, 20],
+                "size": [25, 25],
                 "$button_type": "image",
                 "$button_image_texture": "textures/dui/icons/feedback",
                 "$button_image_size": [14, 14]
@@ -138,7 +138,7 @@
             {
               "achievements@dungeons_common.secondary_button": {
                 "$pressed_button_name": "button.menu_achievements",
-                "size": [20, 20],
+                "size": [25, 25],
                 "$button_type": "image",
                 "$button_image_texture": "textures/dui/icons/achievements",
                 "$button_image_size": [11, 15]
@@ -153,13 +153,13 @@
             {
               "inbox_icon_button": {
                 "type": "panel",
-                "size": [20, 20],
+                "size": [25, 25],
                 "controls": [
                   { "unread_notification_icon@start.unread_notification_icon": { "offset": [2, -2] } },
                   {
                     "inbox_button@dungeons_common.secondary_button": {
                       "$pressed_button_name": "button.menu_inbox",
-                      "size": [20, 20],
+                      "size": [25, 25],
                       "$button_type": "image",
                       "$button_image_texture": "textures/dui/icons/inbox",
                       "$button_image_size": [12, 13]
@@ -183,11 +183,11 @@
             {
               "profile_btn": {
                 "type": "panel",
-                "size": [ "100%c", 20 ],
+                "size": [ "100%c", 25 ],
                 "controls": [
                   {
                     "profile_button@common_buttons.light_content_button": {
-                      "size": [55, 20],
+                      "size": [65, 25],
                       "$pressed_button_name": "button.menu_profile",
                       "$button_content_size_override": [ "100%c", "100%c - 4px" ],
                       "$button_content": "start.profile_button_content",
@@ -1033,7 +1033,7 @@
       {
         "settings@dungeons_common.secondary_button": {
           "$pressed_button_name": "button.menu_settings",
-          "size": [65, 20],
+          "size": [75, 25],
           "$button_type": "image_text",
           "$button_image_texture": "textures/dui/icons/settings",
           "$button_image_size": [11, 11],
@@ -1050,7 +1050,7 @@
       {
         "realms@dungeons_common.secondary_button": {
           "$pressed_button_name": "button.menu_realms",
-          "size": [60, 20],
+          "size": [70, 25],
           "$button_type": "image_text",
           "$button_image_texture": "textures/dui/icons/realms",
           "$button_image_size": [8, 10],
@@ -1068,7 +1068,7 @@
       {
         "marketplace@dungeons_common.secondary_button": {
           "$pressed_button_name": "button.menu_store",
-          "size": [85, 20],
+          "size": [95, 25],
           "$button_type": "image_text",
           "$button_image_texture": "textures/dui/icons/marketplace",
           "$button_image_size": [12, 12],
@@ -1085,7 +1085,7 @@
       {
         "exit@dungeons_common.secondary_button": {
           "$pressed_button_name": "button.menu_exit",
-          "size": [45, 20],
+          "size": [55, 25],
           "$button_type": "image_text",
           "$button_image_texture": "textures/dui/icons/exit",
           "$button_image_size": [12, 11],
