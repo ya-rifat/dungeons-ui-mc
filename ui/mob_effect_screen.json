@@ -1,0 +1,94 @@
+{
+  "namespace": "mob_effect",
+
+  "effect_background": {
+    "size": ["100%", 30],
+    "texture": "textures/dui/toggles/settings_toggle"
+  },
+
+  "_mob_effect_background": {
+    "type": "image",
+    "keep_ratio": false,
+    "texture": "textures/dui_backgrounds/vignette",
+    "alpha": 0.6
+  },
+
+  "effect_icon": {
+    "size": [ 20, 20 ],
+    "offset": [6, 0],
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle"
+  },
+
+  "effect_name": {
+    "color": "$settings_primary_color",
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "offset": [ 32, 0 ],
+    "font_type": "smooth",
+    "font_scale_factor": 1.2
+  },
+
+  "effect_timer": {
+    "anchor_from": "right_middle",
+    "anchor_to": "right_middle",
+    "offset": [ -10, 0 ],
+    "font_type": "smooth",
+    "font_scale_factor": 1.2,
+    "color": "$settings_primary_color"
+  },
+
+  "mob_effect_grid_item": {
+    "size": [ "100%", 32 ]
+  },
+
+  "mob_effect_grid": {
+    "size": [ "100%", "default" ],
+    "offset": [ 0, 0 ]
+  },
+
+  "mob_effect_list_content_panel": {
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "size": [ "50%", "70%" ]
+  },
+
+  "mob_effect_list_content_panel/scrolling_panel": {
+    "$scroll_size": [ 5, "100% - 4px" ],
+    "$scroll_box_mouse_image_control": "common.scrollbar_box_image"
+  },
+
+  "mob_effect_content": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "bg"
+      },
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "close_panel"
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "effcts@dungeons_common.colored_mcTen_label": {
+              "$text": "dui.effect.screen.title",
+              "$font_scale_factor": 2,
+              "anchor_from": "top_middle",
+              "anchor_to": "top_middle",
+              "offset": [0, 15]
+            }
+          }
+        ]
+      }
+    ]
+  },
+
+  "mob_effect_screen": {
+    "$screen_bg_content": "mob_effect._mob_effect_background"
+  }
+}
