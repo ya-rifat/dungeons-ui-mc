@@ -37,7 +37,7 @@
     "$text|default": "",
     "$max_size|default": ["default", "default"],
     "$font_scale_factor|default": 1,
-    "$shadow_offset|default": [0, 1.5],
+    "$shadow_offset|default": [0, 2],
     "$label_bindings|default": [],
     "$localize_label|default": true,
     "controls": [
@@ -856,7 +856,42 @@
     ]
   },
 
-  "close_button@common.button": {
+  
+  "close_button_dialogs@common.button": {
+    "ignored": "(not $show_custom_close_button)",
+    "$default_button_texture": "textures/dui/buttons/close_button_default",
+    "$hover_button_texture": "textures/dui/buttons/close_button_hover",
+    "$pressed_button_texture": "textures/dui/buttons/close_button_hover",
+    "locked_control": "locked",
+    "size": [20, 20],
+    "anchor_from": "top_right",
+    "anchor_to": "top_left",
+    "offset": [3, 0],
+    "sound_volume": "$sound_volume",
+    "$sound_volume|default": 1.0,
+    "default_focus_precedence": -2,
+    "$pressed_button_name": "button.menu_exit",
+    "controls": [
+      {"default": {
+        "type": "image",
+        "texture": "$default_button_texture"
+      }},
+      {"hover": {
+        "type": "image",
+        "texture": "$hover_button_texture"
+      }},
+      {"pressed": {
+        "type": "image",
+        "texture": "$pressed_button_texture"
+      }},
+      {"locked": {
+        "type": "image",
+        "texture": "$pressed_button_texture"
+      }}
+    ]
+  },
+
+  "close_button@common.button": { // discarded
     "ignored": "(not $show_custom_close_button)",
     "size": [50, 15],
     "anchor_from": "top_right",
