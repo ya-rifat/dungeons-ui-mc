@@ -21,6 +21,10 @@ dui.pause.profile.text=Profile
 ## Mob Effect Screen
 dui.effect.screen.title=Effects
 
+## HUD Screen
+dui.hud.scoreboard.popup=Press TAB to view Scoreboard
+dui.hud.autosave.text=Saving...
+
 ## Start Screen
 dui.start.play.start.game=Start Game
 dui.start.play.online=Online Game

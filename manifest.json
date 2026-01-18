@@ -7,7 +7,7 @@
 	},
 	"header": {
 		"name": "Dungeons UI",
-		"description": "It is what it is",
+		"description": "Remake of Minecraft Dungeons UI for Minecraft Bedrock\n- Made by @ya_rifat\n",
 		"min_engine_version": [
 			1,
 			21,
@@ -15,8 +15,8 @@
 		],
 		"uuid": "a7dc3cf1-4b73-4618-833d-995dd72143ae",
 		"version": [
-			1,
 			0,
+			1,
 			0
 		]
 	},
@@ -25,10 +25,22 @@
 			"type": "resources",
 			"uuid": "eb9b77f1-5247-48be-99bb-9f8e538c534e",
 			"version": [
-				1,
 				0,
+				1,
 				0
 			]
 		}
-	]
+	],
+  "subpacks": [
+    {
+      "folder_name": "anim_bg",
+      "name": "Animated Background\n\n- §cN.B-§r May affect performance on low-end devices\n- Download the Background Pack separately from CurseForge/MCPEDL\n",
+      "memory_tier": 4
+    },
+    {
+      "folder_name": "nanim_bg",
+      "name": "Without Animated Background\n",
+      "memory_tier": 1
+    }
+  ]
 }

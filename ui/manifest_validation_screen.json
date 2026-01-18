@@ -100,7 +100,7 @@
       },
       {
         "binding_type": "view",
-        "source_property_name": "(not (#error_type_label - $check = #error_type_label))",
+        "source_property_name": "('%.3s' * #error_type_label = $check)",
         "target_property_name": "#visible"
       }
     ]

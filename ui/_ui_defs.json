@@ -1,7 +1,5 @@
 {
   "ui_defs": [
-    "ui/dungeons_ui_common.json",
-    "ui/start_anim.json",
-    "ui/animation.json"
+    "ui/dungeons_ui_common.json"
   ]
 }

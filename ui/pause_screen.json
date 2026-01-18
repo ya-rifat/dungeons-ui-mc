@@ -126,7 +126,7 @@
   },
 
   "left_buttons_panel@unknown": {
-    "size": ["100%", "fill"],
+    "size": ["100%", "100%"],
     "type": "panel",
     "layer": 0,
     "controls": [
@@ -160,8 +160,12 @@
   },
 
   "menu_button_control": {
+    "size": [ "100%", "100% - 100px" ],
     "anchor_from": "top_left",
-    "anchor_to": "top_left"
+    "anchor_to": "top_left",
+    "controls": [
+      { "menu_background@pause._scrolll": {} }
+    ]
   },
 
   "skin_panel": {
@@ -260,9 +264,20 @@
   },
 
   "menu_background": {
+    "size": [ "100%", "100%c" ],
     "anchor_from": "top_left",
     "anchor_to": "top_left",
     "offset": [0, 0]
+  },
+
+  "_scrolll@common.scrolling_panel": {
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "size": [ "100% - 2px", "100%" ],
+    "$scrolling_pane_size": [ "100%", "100%" ],
+    "$scrolling_content": "pause.menu_background",
+    "$scroll_size": [ 5, "100%" ],
+    "$show_background": false
   },
 
   "menu_background/button_panel": {
