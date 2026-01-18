@@ -1215,12 +1215,12 @@
       {
         "dev_tag@dungeons_common.tag": {
           "$tag_text": "Dev",
+          "ignored": "$touch",
           "$tag_offset": [0, 3.5],
           "bindings": [
             {
               "binding_collection_name": "$button_collection_name",
               "binding_name": "#icon_path",
-              "binding_name_override": "#icon_path",
               "binding_type": "collection"
             },
             {
@@ -1235,6 +1235,7 @@
         "spacer": {
           "type": "panel",
           "size": [5, 0],
+          "ignored": "$touch",
           "bindings": [
             {
               "binding_type": "view",
@@ -1268,11 +1269,11 @@
         "dev_tag@dungeons_common.tag": {
           "$tag_text": "Dev",
           "$tag_offset": [0, 3.5],
+          "ignored": "$touch",
           "bindings": [
             {
               "binding_collection_name": "$button_collection_name",
               "binding_name": "#icon_path",
-              "binding_name_override": "#icon_path",
               "binding_type": "collection"
             },
             {
@@ -1287,6 +1288,7 @@
         "spacer": {
           "type": "panel",
           "size": [5, 0],
+          "ignored": "$touch",
           "bindings": [
             {
               "binding_type": "view",

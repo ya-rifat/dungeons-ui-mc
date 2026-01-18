@@ -240,11 +240,16 @@
                       {
                         "dev_tag@dungeons_common.tag": {
                           "$tag_text": "Dev",
+                          "ignored": "$touch",
                           "bindings": [
                             {
-                              "binding_name": "(not (#pack_path - 'com.mojang/development_' = #pack_path))",
-                              "binding_name_override": "#visible",
+                              "binding_name": "#pack_path",
                               "binding_condition": "visible"
+                            },
+                            {
+                              "binding_type": "view",
+                              "source_property_name": "(not (#pack_path - 'com.mojang/development_' = #pack_path))",
+                              "target_property_name": "#visible"
                             }
                           ]
                         }

@@ -38,6 +38,11 @@
       "memory_tier": 4
     },
     {
+      "folder_name": "nanim_bg_touch",
+      "name": "Without Hotbar Modification\n- Will be fixed soon!\n",
+      "memory_tier": 1
+    },
+    {
       "folder_name": "nanim_bg",
       "name": "Without Animated Background\n",
       "memory_tier": 1
