@@ -2,7 +2,8 @@
 	"format_version": 2,
 	"metadata": {
 		"authors": [
-			"YA_Rifat"
+			"ya_rifat",
+      "EchoRif"
 		]
 	},
 	"header": {
@@ -13,21 +14,21 @@
 			21,
 			0
 		],
-		"uuid": "a7dc3cf1-4b73-4618-833d-995dd72143ae",
+		"uuid": "b07a40b1-a3af-489e-a454-a93e0b269706",
 		"version": [
 			0,
 			1,
-			0
+			1
 		]
 	},
 	"modules": [
 		{
 			"type": "resources",
-			"uuid": "eb9b77f1-5247-48be-99bb-9f8e538c534e",
+			"uuid": "fb0eb732-3c91-4ddf-92c6-4d588a9951fb",
 			"version": [
 				0,
 				1,
-				0
+				1
 			]
 		}
 	],
@@ -36,11 +37,6 @@
       "folder_name": "anim_bg",
       "name": "Animated Background\n\n- §cN.B-§r May affect performance on low-end devices\n- Download the Background Pack separately from CurseForge/MCPEDL\n",
       "memory_tier": 4
-    },
-    {
-      "folder_name": "nanim_bg_touch",
-      "name": "Without Hotbar Modification\n- Will be fixed soon!\n",
-      "memory_tier": 1
     },
     {
       "folder_name": "nanim_bg",

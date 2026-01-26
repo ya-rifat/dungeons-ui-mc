@@ -117,7 +117,7 @@
    Hotbar [Exhausting!!!]
    -> centered_gui_elements - useless
    -> centered_gui_elements_at_bottom_middle - classic (creative + survival) [modified]
-   -> centered_gui_elements_at_bottom_middle_touch - classic for touch(?) (creative + survival)(?) [not modified]
+   -> centered_gui_elements_at_bottom_middle_touch - classic for touch (creative + survival) [modified]
    -> not_centered_gui_elements - top elements pocket [no need to modify atm]
    -> exp_progress_bar_and_hotbar - xp & hotbar (creative + survival) [base] [modified]
    -> exp_progress_bar_and_hotbar_pocket - for touch(?) (creative + survival)(?) [not modified]
@@ -273,6 +273,11 @@
     ]
   },
 
+  "hotbar_chooser": {
+    "type": "input_panel",
+    "prevent_touch_input": true
+  },
+
   "exp_progress_bar_and_hotbar/resizing_xp_bar_with_hotbar": {
     "offset": [-1, 34],
     "modifications": [
@@ -412,6 +417,16 @@
       {
         "array_name": "controls",
         "operation": "remove",
+        "control_name": "hotbar_elipses_panel_right"
+      },
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "hotbar_elipses_panel_left"
+      },
+      {
+        "array_name": "controls",
+        "operation": "remove",
         "control_name": "hotbar_start_cap"
       },
       {
@@ -423,8 +438,27 @@
         "array_name": "controls",
         "operation": "insert_front",
         "value": [
-          { "hotbar_background_dui@hud.hotbar_background_dui": {} }
+          { "hotbar_background_dui@hud.hotbar_background_dui": {} },
+          { "inventory_button@hud._inventory_button": {} }
         ]
+      }
+    ]
+  },
+
+  "_inventory_button": {
+    "type": "panel",
+    "size": [0, 0],
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "controls": [
+      {
+        "button@hud.hotbar_elipses_button": {
+          "offset": [-15, 19],
+          "alpha": 0,
+          "propagate_alpha": true,
+          "prevent_touch_input": true,
+          "$hotbar_elipses_button_size": [18, 18]
+        }
       }
     ]
   },
@@ -481,6 +515,34 @@
 
   "centered_gui_elements_at_bottom_middle/bubbles_rend_1": {
     "offset": [ 194, -62 ]
+  },
+
+  "centered_gui_elements_at_bottom_middle_touch/heart_rend": {
+    "offset": [ -7, -52 ]
+  },
+
+  "centered_gui_elements_at_bottom_middle_touch/armor_rend": {
+    "offset": [ -7, -52 ]
+  },
+
+  "centered_gui_elements_at_bottom_middle_touch/horse_heart_rend_0": {
+    "offset": [ 204, -68 ]
+  },
+
+  "centered_gui_elements_at_bottom_middle_touch/horse_heart_rend_1": {
+    "offset": [ 204, -62 ]
+  },
+
+  "centered_gui_elements_at_bottom_middle_touch/hunger_rend": {
+    "offset": [ 204, -52 ]
+  },
+
+  "centered_gui_elements_at_bottom_middle_touch/bubbles_rend_0": {
+    "offset": [ 204, -62 ]
+  },
+
+  "centered_gui_elements_at_bottom_middle_touch/bubbles_rend_1": {
+    "offset": [ 204, -62 ]
   },
 
   /*
@@ -692,13 +754,9 @@
               "_scoreboard_toggle@dungeons_common.primary_toggle": {
                 "alpha": 0,
                 "propagate_alpha": true,
-                "size": [20, 40],
-                "$button_text": "<",
-                "anchor_from": "right_middle",
-                "anchor_to": "right_middle",
-                "offset": [-5, 0],
+                "size": [0, 0],
+                "$button_text": "",
                 "$toggle_name": "unset",
-                "$button_text_offset": [0, -2],
                 "$toggle_view_binding_name": "scoreboard_toggle",
                 "$default_focus_precedence": -1,
                 "$sound_volume": 0,
