@@ -87,6 +87,7 @@
 
   "paused_text_panel": {
     "offset": [0, 3],
+    "layer": 50,
     "size": [ "120%c", 22 ]
   },
 
@@ -249,10 +250,19 @@
     "$button_shadow_custom": true
   },
 
+  "dressing_room_button_gamepad@common_buttons.light_content_form_fitting_button": {
+    "$form_fitting_min_size": [ "100%c + 10px", 24 ],
+    "$default_button_texture": "textures/dui/buttons/primary_button",
+    "$hover_button_texture": "textures/dui/buttons/primary_button_hover",
+    "$pressed_button_texture": "textures/dui/buttons/primary_button_hover",
+    "$button_border_alpha_custom": 0,
+    "$default_text_color": [1, 1, 1],
+    "$button_shadow_custom": true
+  },
+
   "achievements_button@pause.pause_button_template": {
     "$pressed_button_name": "button.menu_achievements",
     "$focus_id": "icon_panel_main_focus",
-    "focus_change_down": "return_to_game",
     "$button_text": "menu.achievements",
     "bindings": [
       {
@@ -329,5 +339,9 @@
         "control_name": "pause_panel"
       }
     ]
+  },
+
+  "menu_background/button_panel/store_button_panel_padding": {
+    "size": [0, 2]
   }
 }

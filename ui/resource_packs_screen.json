@@ -59,7 +59,9 @@
     "$default_texture": "textures/dui/toggles/settings_toggle",
     "$hover_texture": "textures/dui/toggles/settings_toggle",
     "$pressed_texture": "textures/dui/toggles/settings_toggle_hover",
-    "$pressed_no_hover_texture": "textures/dui/toggles/settings_toggle_hover"
+    "$pressed_no_hover_texture": "textures/dui/toggles/settings_toggle_hover",
+    "$toggle_on_hover_binding_type": "none",
+    "$toggle_on_hover_binding_name": ""
   },
 
   "selected_stack_panel": {

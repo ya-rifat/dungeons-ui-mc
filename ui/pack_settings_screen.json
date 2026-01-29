@@ -71,8 +71,8 @@
   "pack_settings_content": {
     "type": "image",
     "texture": "textures/ui/dialog_background_hollow_3",
-    "size": ["50%", "60%"],
-    "max_size": [500, 350],
+    "size": ["150%y", "100% - 40px"],
+    "max_size": [400, 260],
     "controls": [
       {
         "header": {

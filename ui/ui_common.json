@@ -1,4 +1,9 @@
 {
+  "gamepad_helper_icon_description": {
+    "text_alignment": "$icon_description_text_alignment",
+    "$icon_description_text_alignment|default": "left"
+  },
+
   "empty_progress_bar": {
     "$empty_progress_bar_texture|default": "textures/ui/empty_progress_bar",
     "texture": "$empty_progress_bar_texture"

@@ -16,6 +16,34 @@
     "texture": "textures/dui/skin_panel_bg"
   },
 
+  "buttons_panel_touch": {
+    "ignored": "(not $touch)",
+    "type": "stack_panel",
+    "size": ["100%c", "100%cm"],
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "orientation": "horizontal",
+    "offset": [-80, 23],
+    "controls": [
+      {"refresh_button@manifest_validation.refresh_text_button": {
+        "size": [30, 30],
+        "$button_type": "image",
+        "$button_image_size": [16, 16],
+        "$button_image_texture": "textures/dui/icons/refresh"
+      }},
+      {"spacer": {
+        "type": "panel",
+        "size": [5, 0]
+      }},
+      {"delete_button@manifest_validation.delete_text_button": {
+        "size": [30, 30],
+        "$button_type": "image",
+        "$button_image_size": [16, 16],
+        "$button_image_texture": "textures/dui/icons/delete"
+      }}
+    ]
+  },
+
   "refresh_text_button@dungeons_common.primary_button": {
     "size": [ "100%", 30 ],
     "$pressed_button_name": "button.refresh_manifest",
@@ -109,7 +137,7 @@
   "_error_content": {
     "type": "stack_panel",
     "orientation": "horizontal",
-    "size": [ "100%", "100%cm + 20px" ],
+    "size": [ "100%", "100%cm + 10px" ],
     "controls": [
       {
         "error_type_panel": {
@@ -186,7 +214,7 @@
                 "type": "panel",
                 "size": ["100%c + 10px", "100%c + 10px"],
                 "controls": [
-                  { "pack_icon@manifest_validation.icon_image": {"size": [80, 80]} }
+                  { "pack_icon@manifest_validation.icon_image": {"size": [70, 70]} }
                 ]
               }
             },
@@ -194,7 +222,7 @@
               "name_size_wrapper": {
                 "type": "panel",
                 "size": ["fill", "100%c"],
-                "min_size": ["fill", 85],
+                "min_size": ["fill", 75],
                 "controls": [
                   {"name_size": {
                     "type": "stack_panel",
@@ -215,7 +243,7 @@
                       },
                       {"spacer0": {
                         "type": "panel",
-                        "size": [0, 5]
+                        "size": [0, 3]
                       }},
                       {
                         "pack_size_panel@dungeons_common.tag": {
@@ -235,7 +263,7 @@
                       },
                       {"spacer1": {
                         "type": "panel",
-                        "size": [0, 5]
+                        "size": [0, 3]
                       }},
                       {
                         "dev_tag@dungeons_common.tag": {
@@ -263,7 +291,7 @@
         }
       },
       {"spacer0": {
-        "type": "panel","size": [0, 10]
+        "type": "panel","size": [0, 5]
       }},
       {
         "pack_size_panel@dungeons_common.tag_v2": {
@@ -282,7 +310,7 @@
         }
       },
       {"spacer1": {
-        "type": "panel","size": [0, 10]
+        "type": "panel","size": [0, 5]
       }},
       {
         "pack_description_panel@common.scrolling_panel": {
@@ -297,6 +325,7 @@
       {
         "buttons_panel": {
           "type": "panel",
+          "ignored": "$touch",
           "size": [ "100% - 10px", "100%c" ],
           "controls": [
             {
@@ -370,7 +399,7 @@
       },
       {"spacer0": {
         "type": "panel",
-        "size": [0, 5]
+        "size": [0, 3]
       }},
       {
         "file_location": {
@@ -404,12 +433,13 @@
       },
       {"spacer1": {
         "type": "panel",
-        "size": [0, 10]
+        "size": [0, 3]
       }},
       {"error_list_text@dungeons_common.colored_mcTen_label": {
         "$text": "manifestvalidation.errorlist",
         "size": ["100%", "100%cm"],
-        "$font_scale_factor": 2
+        "$font_scale_factor": 2,
+        "$shadow_offset": [0, 1.5]
       }},
       {"spacer2": {
         "type": "panel",
@@ -431,17 +461,17 @@
   "manifest_validation_new_content": {
     "type": "stack_panel",
     "orientation": "horizontal",
-    "size": ["100% - 100px", "100% - 110px"],
+    "size": ["100% - 80px", "100% - 90px"],
     "anchor_from": "top_middle",
     "anchor_to": "top_middle",
-    "offset": [0, 85],
+    "offset": [0, 70],
     "controls": [
       {
         "left_side_pack_info@manifest_validation._pack_info": {}
       },
       {"spacer": {
         "type": "panel",
-        "size": [30, 0]
+        "size": [15, 0]
       }},
       {
         "right_side_error_list@manifest_validation._error_list": {}
@@ -490,7 +520,8 @@
           "layer": 5
         }
       },
-      { "background@manifest_validation.manifest_validation_new_content": {} }
+      { "background@manifest_validation.manifest_validation_new_content": {} },
+      { "buttons_panel_touch@manifest_validation.buttons_panel_touch": {} }
     ]
   }
 }
