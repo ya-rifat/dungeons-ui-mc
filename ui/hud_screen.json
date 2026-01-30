@@ -713,9 +713,12 @@
       "control_name": "hud.__scoreboard_popup"
     },
     "bindings": [
+      { "binding_name": "#is_using_gamepad" },
+      { "binding_name": "#scoreboard_sidebar_visible" },
       {
-        "binding_name": "((#scoreboard_sidebar_visible and not $touch) * 1)",
-        "binding_name_override": "#collection_length"
+        "binding_type": "view",
+        "source_property_name": "((#scoreboard_sidebar_visible and not $touch and not #is_using_gamepad) * 1)",
+        "target_property_name": "#collection_length"
       }
     ]
   },
@@ -781,9 +784,8 @@
       {
         "scoreboard@scoreboard.scoreboard_sidebar": {
           "bindings": [
-            {
-              "binding_name": "#scoreboard_sidebar_visible"
-            },
+            { "binding_name": "#is_using_gamepad" },
+            { "binding_name": "#scoreboard_sidebar_visible" },
             {
               "binding_type": "view",
               "source_control_name": "scoreboard_toggle",
@@ -792,7 +794,7 @@
             },
             {
               "binding_type": "view",
-              "source_property_name": "(#key or (#scoreboard_sidebar_visible and $touch))",
+              "source_property_name": "(#key or (#scoreboard_sidebar_visible and $touch) or (#scoreboard_sidebar_visible and #is_using_gamepad))",
               "target_property_name": "#visible"
             }
           ]

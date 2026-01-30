@@ -501,6 +501,7 @@
   },
   
   "option_text_edit_control": {
+    "$text_edit_box_label_offset": [2, 0],
     "variables": [
       {
         "requires": "$settings_layout",
@@ -511,6 +512,7 @@
   },
 
   "option_text_edit_control_with_button": {
+    "$text_edit_box_label_offset": [2, 0],
     "variables": [
       {
         "requires": "$settings_layout",
@@ -522,6 +524,7 @@
   },
 
   "option_text_edit_control_with_text_button": {
+    "$text_edit_box_label_offset": [2, 0],
     "variables": [
       {
         "requires": "$settings_layout",
@@ -586,8 +589,8 @@
       {
         "requires": "$settings_layout",
         "$default_texture": "textures/ui/slider_background",
-        "$hover_texture": "textures/ui/slider_background",
-        "$pressed_texture": "textures/ui/slider_background",
+        "$hover_texture": "textures/ui/edit_box_indent_hover",
+        "$pressed_texture": "textures/ui/edit_box_indent_hover",
         "$pressed_no_hover_texture": "textures/ui/slider_background",
         "$option_dropdown_size": [ "50%", 20 ],
         "$_dropdown_font_shadow": false,
@@ -611,8 +614,8 @@
       {
         "requires": "$settings_layout",
         "$default_texture": "textures/ui/slider_background",
-        "$hover_texture": "textures/ui/slider_background",
-        "$pressed_texture": "textures/ui/slider_background",
+        "$hover_texture": "textures/ui/edit_box_indent_hover",
+        "$pressed_texture": "textures/ui/edit_box_indent_hover",
         "$pressed_no_hover_texture": "textures/ui/slider_background",
         "$option_dropdown_size": [ "50%", 20 ],
         "$_dropdown_font_shadow": false,

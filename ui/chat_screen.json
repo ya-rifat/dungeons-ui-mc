@@ -108,6 +108,7 @@
   },
 
   "text_edit_box": {
+    "$text_edit_box_label_offset": [2, 0],
     "size": [ "fill", 18 ]
   },
 
