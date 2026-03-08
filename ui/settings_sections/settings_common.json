@@ -322,7 +322,7 @@
   
   "dynamic_dialog_screen": {
     "$settings_layout": true,
-    "$screen_bg_content": "dungeons_common.default_dungeons_background",
+    "$screen_bg_content": "dui:background.default_dungeons_background",
     "$header_safezone_control": "common.empty_panel",
     "$header_bar_control": "common.empty_panel",
     "button_mappings": [
@@ -346,17 +346,6 @@
       "@common.screen_entrance_animation_pop_fade"
     ]
   },
-
-  // "option_generic": {
-  //   "type": "panel",
-  //   "$option_generic_panel_size|default": [ "100%", "100%c" ],
-  //   "size": "$option_generic_panel_size",
-  //   "$enabled|default": true,
-  //   "$option_enabled_binding_name|default": "",
-  //   "controls": [
-  //     { "option_generic_core@dungeons_common.option_generic_core": {} }
-  //   ]
-  // },
 
   /*
     * Option Generic 💀 *

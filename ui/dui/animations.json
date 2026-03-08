@@ -1,0 +1,34 @@
+{
+  "namespace": "dui:anims",
+
+  // * loading spin
+
+  "loading_spin": {
+    "type": "image",
+    "layer": 30,
+    "texture": "textures/dui/animations/loading_spin",
+    "size": [ 36, 36 ],
+    "uv_size": [ 7, 7 ],
+    "uv": "@dui:anims.loading_spin_anim",
+    "disable_anim_fast_forward": true
+  },
+
+  "loading_spin_anim": {
+    "anim_type": "flip_book",
+    "initial_uv": [ 0, 0 ],
+    "frame_count": 10,
+    "frame_step": 7,
+    "fps": 10,
+    "easing": "linear"
+  },
+
+  // * scoreboard
+
+  "scoreboard_offset_anim": {
+    "anim_type": "offset",
+    "from": ["100%", 0],
+    "to": [0, 0],
+    "duration": 0.5,
+    "easing": "out_expo"
+  }
+}

@@ -44,12 +44,12 @@
     "font_scale_factor": 1.5
   },
 
-  "popup_dialog_button@dungeons_common.primary_button": {
+  "popup_dialog_button@dui:buttons.primary_button": {
     "layer": 101,
     "size": [ "40%", "20%" ]
   },
 
-  "popup_dialog_button_with_binding@dungeons_common.primary_button": {
+  "popup_dialog_button_with_binding@dui:buttons.primary_button": {
     "layer": 101,
     "size": [ "40%", "20%" ]
   },
@@ -176,7 +176,7 @@
     ]
   },
 
-  "modal_left_button@dungeons_common.primary_button": {
+  "modal_left_button@dui:buttons.primary_button": {
     "anchor_to": "top_middle",
     "anchor_from": "top_middle",
     "size": [ "100%", "50%-1px" ],
@@ -186,7 +186,7 @@
     "default_focus_precedence": "$left_focus_number"
   },
 
-  "modal_rightcancel_button@dungeons_common.primary_button": {
+  "modal_rightcancel_button@dui:buttons.primary_button": {
     "anchor_to": "bottom_middle",
     "anchor_from": "bottom_middle",
     "size": [ "100%", "50%-1px" ],
@@ -196,7 +196,7 @@
     "default_focus_precedence": "$right_focus_number"
   },
 
-  "modal_middle_button@dungeons_common.primary_button": {
+  "modal_middle_button@dui:buttons.primary_button": {
     "anchor_to": "center",
     "anchor_from": "center",
     "size": [ "100%", "50%-1px" ],

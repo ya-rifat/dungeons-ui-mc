@@ -170,7 +170,7 @@
         "operation": "insert_front",
         "value": [
           {
-            "subpack_chosen@dungeons_common.tag_v2": {
+            "subpack_chosen@dui:common.tag_v2": {
               "$tag_bg_color": [0.25, 0.65, 0.35],
               "$tag1_text": "dui.pack.settings.subpack",
               "$tag2_text": "#text",
@@ -199,7 +199,7 @@
             ]
           }},
           {
-            "default_tag@dungeons_common.tag": {
+            "default_tag@dui:common.tag": {
               "$tag_text": "dui.pack.settings.default",
               "bindings": [
                 { "binding_name": "#content_tier_value" },

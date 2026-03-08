@@ -39,7 +39,7 @@
     ]
   },
 
-  "send_button@dungeons_common.primary_button": {
+  "send_button@dui:buttons.primary_button": {
     "$pressed_button_offset": [0, 0],
     "$button_color": "_white",
     "$hover_button_texture": "$default_button_texture",
@@ -74,7 +74,7 @@
     "size": [ 28, 16 ]
   },
 
-  "small_button@dungeons_common.primary_button": {
+  "small_button@dui:buttons.primary_button": {
     "$default_button_texture": "",
     "$pressed_button_offset": [0, 0],
     "$hover_button_texture": "textures/ui/White",
@@ -142,7 +142,7 @@
           "size": ["100%c + 3px", "100%cm"],
           "controls": [
             {
-              "my_position@dungeons_common.primary_toggle": {
+              "my_position@dui:toggles.primary_toggle": {
                 "$toggle_type": "image",
                 "$button_image_texture": "textures/ui/icon_steve",
                 "$button_image_size": [14, 14],
@@ -156,7 +156,7 @@
               }
             },
             {
-              "block_position@dungeons_common.primary_toggle": {
+              "block_position@dui:toggles.primary_toggle": {
                 "$toggle_type": "image",
                 "$button_image_texture": "textures/dui/icons/world",
                 "$button_image_size": [14, 14],
@@ -290,7 +290,7 @@
     ]
   },
 
-  "background@dungeons_common.default_dungeons_background": {
+  "background@dui:background.default_dungeons_background": {
     "$frame_visible": false,
     "$background_alpha": 0.8
   },
@@ -363,7 +363,7 @@
             }
           },
           {
-            "my_position@dungeons_common.primary_toggle": {
+            "my_position@dui:toggles.primary_toggle": {
               "$button_text": "dui.chat.coordinates.toggle",
               "$button_text_offset": [0, -1.5],
               "anchor_from": "top_right",

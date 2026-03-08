@@ -1,0 +1,226 @@
+{
+  "namespace": "dui:buttons",
+  
+  /*
+    * Buttons *
+
+    - enum: text, content, image, image_text
+  */
+
+  "primary_button@common.button": {
+    "$button_color|default": "",
+    "$default_button_texture|default": "('textures/dui/buttons/primary_button' + $button_color)",
+    "$hover_button_texture|default": "('textures/dui/buttons/primary_button_hover' + $button_color)",
+    "$pressed_button_texture|default": "$hover_button_texture",
+    "$locked_button_texture|default": "textures/dui/buttons/primary_button_locked",
+    "locked_control": "locked",
+
+    "$pressed_button_name": "",
+    "$pressed_button_offset|default": [0, 1],
+    "$pressed_button_content_offset|default": [0, 0],
+    "$default_button_alpha|default": 1,
+    "$hover_button_alpha|default": 1,
+    "$pressed_button_alpha|default": 1,
+    "$locked_button_alpha|default": 1,
+
+    "$default_state|default": false,
+    "$hover_state|default": false,
+    "$pressed_state|default": false,
+    "$locked_state|default": false,
+
+    "$button_type": "text", //enum: text, content, image, image_text
+    "$button_content_panel|default": "dui:common.text_button_content",
+    "variables": [
+      {
+        "requires": "($button_type = 'image')",
+        "$button_content_panel": "dui:common.image_button_content"
+      },
+      {
+        "requires": "($button_type = 'image_text')",
+        "$button_content_panel": "dui:common.image_text_button_content"
+      }
+    ],
+    "controls": [
+      {"default": {
+        "type": "image",
+        "texture": "$default_button_texture",
+        "$default_state": true,
+        "alpha": "$default_button_alpha",
+        "controls": [
+          {"button_state_default@$button_content_panel": {}}
+        ]
+      }},
+      {"hover": {
+        "type": "image",
+        "texture": "$hover_button_texture",
+        "$hover_state": true,
+        "alpha": "$hover_button_alpha",
+        "controls": [
+          {"button_state_hover@$button_content_panel": {}}
+        ]
+      }},
+      {"pressed": {
+        "type": "image",
+        "offset": "$pressed_button_offset",
+        "texture": "$pressed_button_texture",
+        "alpha": "$pressed_button_alpha",
+        "$pressed_state": true,
+        "controls": [
+          {"button_state_pressed@$button_content_panel": {
+            "offset": "$pressed_button_content_offset"
+          }}
+        ]
+      }},
+      {"locked": {
+        "type": "image",
+        "texture": "$locked_button_texture",
+        "alpha": "$locked_button_alpha",
+        "propagate_alpha": true,
+        "$locked_state": true,
+        "controls": [
+          {"button_state_locked@$button_content_panel": {}}
+        ]
+      }}
+    ]
+  },
+
+  "settings_content_background": {
+    "type": "button",
+    "$default_button_texture": "textures/dui/toggles/settings_toggle",
+    "$hover_button_texture": "textures/dui/toggles/settings_toggle_hover",
+    "hover_control": "hover",
+    "pressed_control": "hover",
+    "button_mappings": [],
+    "controls": [
+      {"button_state_default@$button_content_panel": {}},
+      {"default": {
+        "type": "image",
+        "texture": "$default_button_texture"
+      }},
+      {
+        "hover": {
+          "type": "image",
+          "texture": "$hover_button_texture",
+          "controls": [
+            {
+              "hover_text": {
+                "offset": ["100% + 15px", -1],
+                "ignored": "(not $has_option_description)",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "type": "label",
+                "text": "$option_description",
+                "font_type": "smooth",
+                "layer": 5,
+                "size": ["50%", "default"],
+                "font_scale_factor": 1.1,
+                "color": "$settings_primary_color"
+              }
+            },
+            {
+              "tooltip_text": {
+                "offset": ["100% + 15px", -1],
+                "ignored": "($option_tooltip_text_binding_name = '')",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "type": "label",
+                "text": "$option_tooltip_text_binding_name",
+                "font_type": "smooth",
+                "layer": 5,
+                "size": ["50%", "default"],
+                "font_scale_factor": 1.1,
+                "color": "$settings_primary_color",
+                "bindings": [
+                  {
+                    "binding_name": "$option_tooltip_text_binding_name",
+                    "binding_collection_name": "$option_tooltip_collection_name",
+                    "binding_type": "$option_tooltip_binding_type",
+                    "binding_condition": "visibility_changed",
+                    "binding_name_override": "$option_tooltip_text_binding_name"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "secondary_button@dui:buttons.primary_button": {
+    "$default_button_texture": "textures/dui/buttons/secondary_button",
+    "$hover_button_texture": "textures/dui/buttons/secondary_button_hover",
+    "$pressed_button_texture": "textures/dui/buttons/secondary_button_hover"
+  },
+
+  "outlined_button@dui:buttons.primary_button": { // skin panel
+    "$default_button_texture": "textures/dui/buttons/sp_button",
+    "$hover_button_texture": "textures/dui/buttons/sp_button_hover",
+    "$pressed_button_texture": "textures/dui/buttons/sp_button_hover"
+  },
+
+  "close_button_common@common.button": {
+    "$default_button_texture": "textures/dui/buttons/close_button_default",
+    "$hover_button_texture": "textures/dui/buttons/close_button_hover",
+    "$pressed_button_texture": "textures/dui/buttons/close_button_hover",
+    "locked_control": "locked",
+    "size": [26, 26],
+
+    "sound_volume": "$sound_volume",
+    "$sound_volume|default": 1.0,
+    "$pressed_button_name": "button.menu_exit",
+    "controls": [
+      {"default": {
+        "type": "image",
+        "texture": "$default_button_texture"
+      }},
+      {"hover": {
+        "type": "image",
+        "texture": "$hover_button_texture"
+      }},
+      {"pressed": {
+        "type": "image",
+        "texture": "$pressed_button_texture"
+      }},
+      {"locked": {
+        "type": "image",
+        "texture": "$pressed_button_texture"
+      }}
+    ]
+  },
+  
+  "close_button_dialogs@common.button": {
+    "ignored": "(not $show_custom_close_button)",
+    "$default_button_texture": "textures/dui/buttons/close_button_default",
+    "$hover_button_texture": "textures/dui/buttons/close_button_hover",
+    "$pressed_button_texture": "textures/dui/buttons/close_button_hover",
+    "locked_control": "locked",
+    "size": [20, 20],
+    "anchor_from": "top_right",
+    "anchor_to": "top_left",
+    "offset": [3, 0],
+
+    "sound_volume": "$sound_volume",
+    "$sound_volume|default": 1.0,
+    "default_focus_precedence": -2,
+    "$pressed_button_name": "button.menu_exit",
+    "controls": [
+      {"default": {
+        "type": "image",
+        "texture": "$default_button_texture"
+      }},
+      {"hover": {
+        "type": "image",
+        "texture": "$hover_button_texture"
+      }},
+      {"pressed": {
+        "type": "image",
+        "texture": "$pressed_button_texture"
+      }},
+      {"locked": {
+        "type": "image",
+        "texture": "$pressed_button_texture"
+      }}
+    ]
+  }
+}

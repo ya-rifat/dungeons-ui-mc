@@ -1,0 +1,181 @@
+{
+  "namespace": "dui_screen:progress",
+
+  "block_loading_animation": {
+    "type": "image",
+    "layer": 30,
+    "texture": "textures/dui/animations/loader",
+    "anchor_from": "bottom_left",
+    "anchor_to": "bottom_left",
+    "offset": [ 20, -20 ],
+    "size": [ 60, 60 ],
+    "uv_size": [ 240, 240 ],
+    "uv": "@dui_screen:progress.block_loading_anim"
+  },
+
+  "block_loading_anim": {
+    "anim_type": "aseprite_flip_book",
+    "initial_uv": [0, 0]
+  },
+
+  "world_loading_content_common": {
+    "type": "panel",
+    "controls": [
+      {
+        "difficulty_decor": {
+          "type": "image",
+          "size": [30, 30],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [-30, 30],
+          "texture": "textures/dui/difficulty_loading",
+          "controls": [
+            {
+              "creeper_huh": {
+                "type": "image",
+                "size": [16, 16],
+                "offset": [0, 1],
+                "texture": "textures/dui/creeper_huh"
+              }
+            }
+          ]
+        }
+      },
+      { "block_loading_animation@dui_screen:progress.block_loading_animation": {} },
+      {
+        "progress@dungeons_common.colored_mcTen_label": {
+          "$text": "#text",
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [90, -28],
+          "property_bag": {
+            "#total": 100,
+            "#one": 1.0
+          },
+          "$shadow_offset": [0, 2],
+          "$foreground_color": [1, 0.8, 0.3],
+          "$shadow_color": [0.93, 0.415, 0.1],
+          "$localize_label": false,
+          "$font_scale_factor": 3,
+          "bindings": [
+            {
+              "binding_name": "#loading_bar_percentage"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#one - #loading_bar_percentage) * 100)",
+              "target_property_name": "#percentage"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#percentage > 0) * #total)",
+              "target_property_name": "#progress"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#progress - (#progress > #percentage) * 1)",
+              "target_property_name": "#progress"
+            }
+          ],
+          "$label_bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "progress",
+              "source_property_name": "('Progress: ' + #progress + '%')",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      },
+      {
+        "progress_title_text@progress.progress_screen_text": {
+          "size": [ "default", 20 ],
+          "max_size": [ "100% - 8px", 20 ],
+          "font_type": "smooth",
+          "font_scale_factor": 1.3,
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [ 90, -53 ],
+          "text": "#title_text",
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            }
+          ]
+        }
+      },
+      {
+        "text_and_button": {
+          "type": "stack_panel",
+          "size": ["40%", "100%c"],
+          "anchor_from": "bottom_right",
+          "anchor_to": "bottom_right",
+          "offset": [ -30, -30 ],
+          "$extra_text_content|default": "",
+          "controls": [
+            {
+              "extra_text_content": {
+                "ignored": "($extra_text_content = '')",
+                "type": "panel",
+                "size": ["100%c", "100%c"],
+                "controls": [
+                  { "content@$extra_text_content": {} }
+                ]
+              }
+            },
+            {
+              "progress_text": {
+                "type": "label",
+                "size": ["100%", "default"],
+                "text": "#progress_text",
+                "text_alignment": "right",
+                "bindings": [
+                  {
+                    "binding_name": "#progress_text"
+                  }
+                ]
+              }
+            },
+            {
+              "spacer": {
+                "type": "panel",
+                "size": [0, 5],
+                "bindings": [
+                  {
+                    "binding_name": "#cancel_visible",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "cancel_button_panel": {
+                "type": "panel",
+                "size": ["100%", "100%c"],
+                "controls": [
+                  {
+                    "cancel_button@dui:buttons.primary_button": {
+                      "$pressed_button_name": "button.menu_exit",
+                      "$button_text": "#cancel_button_text",
+                      "$button_text_binding_type": "global",
+                      "anchor_from": "right_middle",
+                      "anchor_to": "right_middle",
+                      "size": [ 66, 26 ]
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#cancel_visible",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      { "popup_dialog_factory@progress.popup_dialog_factory": {} }
+    ]
+  }
+}

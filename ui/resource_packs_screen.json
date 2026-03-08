@@ -255,7 +255,7 @@
     "$button_text_offset": [0, -2],
     "controls": [
       {
-        "selected_packs_toggle@dungeons_common.primary_toggle": {
+        "selected_packs_toggle@dui:toggles.primary_toggle": {
           "size": ["fill", 30],
           "$button_text": "$selected_label_text",
           "$toggle_default_state": true,
@@ -272,7 +272,7 @@
         }
       },
       {
-        "available_packs_toggle@dungeons_common.primary_toggle": {
+        "available_packs_toggle@dui:toggles.primary_toggle": {
           "size": ["fill", 30],
           "$button_text": "$available_label_text",
           "$radio_toggle_group": true,
@@ -296,7 +296,7 @@
         }
       },
       {
-        "realms_packs_toggle@dungeons_common.primary_toggle": {
+        "realms_packs_toggle@dui:toggles.primary_toggle": {
           "size": [27, 30],
           "$toggle_type": "image",
           "$button_image_size": [18, 18],
@@ -323,7 +323,7 @@
         }
       },
       {
-        "unowned_packs_toggle@dungeons_common.primary_toggle": {
+        "unowned_packs_toggle@dui:toggles.primary_toggle": {
           "size": [27, 30],
           "$toggle_type": "image",
           "$button_image_size": [12, 12],
@@ -1215,19 +1215,19 @@
     "size": [ "100%", 18 ],
     "controls": [
       {
-        "dev_tag@dungeons_common.tag": {
+        "dev_tag@dui:common.tag": {
           "$tag_text": "Dev",
-          "ignored": "$touch",
           "$tag_offset": [0, 3.5],
           "bindings": [
             {
               "binding_collection_name": "$button_collection_name",
-              "binding_name": "#icon_path",
+              "binding_name": "(':' + #icon_path)",
+              "binding_name_override": "#path",
               "binding_type": "collection"
             },
             {
               "binding_type": "view",
-              "source_property_name": "(not (#icon_path - 'com.mojang/development_' = #icon_path))",
+              "source_property_name": "(not (#path - 'com.mojang/development_' = #path))",
               "target_property_name": "#visible"
             }
           ]
@@ -1268,19 +1268,19 @@
     "size": [ "100%", 18 ],
     "controls": [
       {
-        "dev_tag@dungeons_common.tag": {
+        "dev_tag@dui:common.tag": {
           "$tag_text": "Dev",
           "$tag_offset": [0, 3.5],
-          "ignored": "$touch",
           "bindings": [
             {
               "binding_collection_name": "$button_collection_name",
-              "binding_name": "#icon_path",
+              "binding_name": "(':' + #icon_path)",
+              "binding_name_override": "#path",
               "binding_type": "collection"
             },
             {
               "binding_type": "view",
-              "source_property_name": "(not (#icon_path - 'com.mojang/development_' = #icon_path))",
+              "source_property_name": "(not (#path - 'com.mojang/development_' = #path))",
               "target_property_name": "#visible"
             }
           ]

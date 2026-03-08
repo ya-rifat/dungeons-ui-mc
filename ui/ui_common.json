@@ -40,8 +40,25 @@
     ]
   },
 
+  "toggle": {
+    "$consume_hover_events|default": true,
+    "consume_hover_events": "$consume_hover_events"
+  },
+
+  "text_edit_box": {
+    "$consume_hover_events|default": true,
+    "consume_hover_events": "$consume_hover_events"
+  },
+
   "slider": {
+    "$consume_hover_events|default": true,
+    "consume_hover_events": "$consume_hover_events",
     "$slider_box_size|default": [ 18, 18 ] //--
+  },
+
+  "slider_box": {
+    "$consume_hover_events|default": true,
+    "consume_hover_events": "$consume_hover_events"
   },
 
   "slider_step": {

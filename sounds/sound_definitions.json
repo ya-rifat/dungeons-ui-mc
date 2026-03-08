@@ -1,0 +1,18 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "dui.click": {
+      "__use_legacy_max_distance": "true",
+      "category": "ui",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "load_on_low_memory": true,
+          "name": "sounds/random/click",
+          "volume": 0.20
+        }
+      ]
+    }
+  }
+}

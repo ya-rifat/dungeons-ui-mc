@@ -14,7 +14,7 @@
     ]
   },
 
-  "host_main_button@dungeons_common.primary_button": {
+  "host_main_button@dui:buttons.primary_button": {
     "$default_button_texture": "",
     "$pressed_button_offset": [0, 0],
     "$hover_button_texture": "textures/ui/White",
@@ -57,8 +57,10 @@
     "$hover_checked_text_color": [1, 1, 1],
     "$default_state_border_visible": false,
     "$hover_state_border_visible": false,
+    "$pressed_state_border_visible": false,
     "$default_border_visible": false,
     "$hover_border_visible": false,
+    "$pressed_border_visible": false,
     "$default_texture": "textures/dui/buttons/primary_button",
     "$pressed_no_hover_texture": "textures/dui/buttons/primary_button_hover",
     "$hover_texture": "textures/dui/buttons/primary_button",

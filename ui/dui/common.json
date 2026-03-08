@@ -1,0 +1,246 @@
+{
+  "namespace": "dui:common",
+
+  /*
+    * Spacers & Fillers (Useless) *
+  */
+
+  "spacer": {
+    "type": "panel",
+    "size": [5, 0]
+  },
+
+  "filler": {
+    "type": "panel",
+    "size": ["fill", 0]
+  },
+
+  /*
+    * Tags
+  */
+
+  "tag": {
+    "type": "panel",
+    "size": ["100%c", "100%c"],
+
+    "$tag_text|default": "",
+    "$tag_text_bindings|default": [],
+    "$tag_text_color|default": [0, 0, 0],
+    "$tag_bg_color|default": [0.95, 0.85, 0.4],
+    "$tag_offset|default": [0, 0],
+    "controls": [
+      {
+        "tag_bg": {
+          "type": "image",
+          "size": ["100%c + 10px", "100%c"],
+          "texture": "textures/ui/White",
+          "offset": "$tag_offset",
+          "color": "$tag_bg_color",
+          "controls": [
+            {
+              "text": {
+                "type": "label",
+                "text": "$tag_text",
+                "layer": 1,
+                "offset": [0, -0.5],
+                "color": "$tag_text_color",
+                "bindings": "$tag_text_bindings"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "tag_v2": { // two texts to use localization. just ignore...
+    "type": "panel",
+    "size": ["100%c", "100%c"],
+
+    "$tag1_text|default": "",
+    "$tag1_text_bindings|default": [],
+    "$tag1_text_color|default": [0, 0, 0],
+
+    "$tag2_text|default": "$tag1_text",
+    "$tag2_text_bindings|default": "$tag1_text_bindings",
+    "$tag2_text_color|default": "$tag1_text_color",
+
+    "$tag_bg_color|default": [0.95, 0.85, 0.4],
+    "$tag_offset|default": [0, 0],
+    "$spacing|default": [0, 0],
+    "controls": [
+      {
+        "tag_bg": {
+          "type": "image",
+          "size": ["100%c + 10px", "100%c"],
+          "texture": "textures/ui/White",
+          "offset": "$tag_offset",
+          "color": "$tag_bg_color",
+          "controls": [
+            {
+              "text_stack": {
+                "type": "stack_panel",
+                "offset": [0, -0.5],
+                "orientation": "horizontal",
+                "size": ["100%c", "100%cm"],
+                "controls": [
+                  {
+                    "text1": {
+                      "type": "label",
+                      "text": "$tag1_text",
+                      "layer": 1,
+                      "color": "$tag1_text_color",
+                      "bindings": "$tag1_text_bindings"
+                    }
+                  },
+                  {"spacer": {
+                    "type": "panel",
+                    "size": "$spacing"
+                  }},
+                  {
+                    "text2": {
+                      "type": "label",
+                      "text": "$tag2_text",
+                      "layer": 1,
+                      "color": "$tag2_text_color",
+                      "bindings": "$tag2_text_bindings"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  /*
+    * Button & Toggle Content
+  */
+
+  "text_button_content": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "layer": 5,
+
+    "$button_text_binding_type|default": "none",
+    "$button_binding_condition|default": "none",
+    "$button_text_grid_collection_name|default": "",
+    "controls": [
+      {
+        "button_text_0x0": {
+          "type": "label",
+          "font_type": "$button_font_type",
+          "$button_font_type|default": "default",
+          "font_scale_factor": "$button_font_scale_factor",
+          "$button_font_scale_factor|default": 1,
+          "text": "$button_text",
+          "offset": "$button_text_offset",
+          "$button_text_offset|default": [0, 0],
+          "color": "$button_text_color",
+          "$button_text_color|default": [1, 1, 1],
+          "shadow": "$shadow",
+          "$shadow|default": true,
+          "variables": [
+            {
+              "requires": "($button_font_type = 'smooth')",
+              "$shadow": false
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "$button_text_binding_type",
+              "binding_condition": "$button_binding_condition",
+              "binding_collection_name": "$button_text_grid_collection_name",
+              "binding_name": "$button_text",
+              "binding_name_override": "$button_text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "image_button_content": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "layer": 5,
+    "controls": [
+      {
+        "button_image_0x0": {
+          "type": "image",
+          "size": "$button_image_size",
+          "$button_image_size|default": [32, 32],
+          "color": "$button_text_color",
+          "$button_text_color|default": [1, 1, 1],
+          "offset": "$button_image_offset",
+          "$button_image_offset|default": [0, 0],
+          "texture": "$button_image_texture",
+          "$button_image_texture|default": ""
+        }
+      }
+    ]
+  },
+
+  "image_text_button_content": {
+    "type": "stack_panel",
+    "size": ["100%c", "100%cm"],
+    "orientation": "horizontal",
+    "layer": 5,
+    "controls": [
+      {
+        "image_wrapper": {
+          "type": "panel",
+          "size": ["100%c", "100%c"],
+          "controls": [
+            {
+              "button_image_0x1": {
+                "type": "image",
+                "size": "$button_image_size",
+                "$button_image_size|default": [32, 32],
+                "color": "$button_text_color",
+                "$button_text_color|default": [1, 1, 1],
+                "offset": "$button_image_offset",
+                "$button_image_offset|default": [0, 0],
+                "texture": "$button_image_texture",
+                "$button_image_texture|default": ""
+              }
+            }
+          ]
+        }
+      },
+      { "spacer@spacer": {} },
+      {
+        "text_wrapper": {
+          "type": "panel",
+          "size": ["100%c", "100%c"],
+          "controls": [
+            {
+              "button_text_0x1": {
+                "type": "label",
+                "font_type": "$button_font_type",
+                "$button_font_type|default": "default",
+                "font_scale_factor": "$button_font_scale_factor",
+                "$button_font_scale_factor|default": 1,
+                "text": "$button_text",
+                "offset": "$button_text_offset",
+                "$button_text_offset|default": [0, 0],
+                "color": "$button_text_color",
+                "$button_text_color|default": [1, 1, 1],
+                "shadow": "$shadow",
+                "$shadow|default": true,
+                "variables": [
+                  {
+                    "requires": "($button_font_type = 'smooth')",
+                    "$shadow": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

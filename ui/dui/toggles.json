@@ -1,0 +1,145 @@
+{
+  "namespace": "dui:toggles",
+
+  /*
+    * Toggles *
+
+    - enum: text, content, image, image_text
+  */
+
+  "template_toggle@common.toggle": {
+    "$default_texture|default": "textures/dui/toggles/primary_toggle",
+    "$hover_texture|default": "textures/dui/toggles/primary_toggle_hover",
+    "$locked_texture|default": "textures/dui/toggles/primary_toggle_locked",
+    "$checked_texture|default": "textures/dui/toggles/primary_toggle_pressed",
+    "$checked_hover_texture|default": "textures/dui/toggles/primary_toggle_pressed_hover",
+    "$checked_locked_texture|default": "textures/dui/toggles/primary_toggle_pressed_locked",
+    "checked_locked_hover_control": "checked_locked",
+    "unchecked_locked_hover_control": "unchecked_locked",
+
+    "sound_volume": "$sound_volume",
+    "$sound_volume|default": 1.0,
+
+    "$is_checked|default": false,
+    "$is_hovered|default": false,
+    "$is_locked|default": false,
+    "$checked_offset|default": [0, 0],
+    "$checked_offset_content|default": [0, 3],
+
+    "$toggle_type|default": "text", //enum: text, content, image, image_text
+    "$toggle_content_panel|default": "dui:common.text_button_content",
+    "variables": [
+      {
+        "requires": "($toggle_type = 'image')",
+        "$toggle_content_panel": "dui:common.image_button_content"
+      },
+      {
+        "requires": "($toggle_type = 'image_text')",
+        "$toggle_content_panel": "dui:common.image_text_button_content"
+      }
+    ],
+    "button_mappings": "$button_mappings",
+    "$button_mappings|default": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "button.menu_select",
+        "mapping_type": "pressed"
+      },
+      {
+        "from_button_id": "button.menu_ok",
+        "to_button_id": "button.menu_ok",
+        "mapping_type": "focused"
+      },
+      {
+        "from_button_id": "button.controller_back",
+        "to_button_id": "button.controller_back",
+        "mapping_type": "focused",
+        "ignored": "(not $allow_controller_back_button_mapping)"
+      },
+      {
+        "ignored": "(not $enable_directional_toggling)",
+        "from_button_id": "button.menu_left",
+        "to_button_id": "$toggle_off_button",
+        "mapping_type": "pressed",
+        "input_mode_condition": "gamepad"
+      },
+      {
+        "ignored": "(not $enable_directional_toggling)",
+        "from_button_id": "button.menu_right",
+        "to_button_id": "$toggle_on_button",
+        "mapping_type": "pressed",
+        "input_mode_condition": "gamepad"
+      }
+    ],
+    "controls": [
+      {"unchecked": {
+        "type": "image",
+        "texture": "$default_texture",
+        "controls": [
+          {"state_panel@$toggle_content_panel": {}}
+        ]
+      }},
+      {"checked": {
+        "type": "image",
+        "texture": "$checked_texture",
+        "$is_checked": true,
+        "offset": "$checked_offset",
+        "controls": [
+          {"state_panel@$toggle_content_panel": {
+            "offset": "$checked_offset_content"
+          }}
+        ]
+      }},
+      {"unchecked_hover": {
+        "type": "image",
+        "texture": "$hover_texture",
+        "$is_hovered": true,
+        "controls": [
+          {"state_panel@$toggle_content_panel": {}}
+        ]
+      }},
+      {"checked_hover": {
+        "type": "image",
+        "texture": "$checked_hover_texture",
+        "$is_checked": true,
+        "$is_hovered": true,
+        "offset": "$checked_offset",
+        "controls": [
+          {"state_panel@$toggle_content_panel": {
+            "offset": "$checked_offset_content"
+          }}
+        ]
+      }},
+      {"unchecked_locked": {
+        "type": "image",
+        "texture": "$hover_texture",
+        "$is_locked": true,
+        "controls": [
+          {"state_panel@$toggle_content_panel": {}}
+        ]
+      }},
+      {"checked_locked": {
+        "type": "image",
+        "texture": "$checked_hover_texture",
+        "$is_checked": true,
+        "$is_locked": true,
+        "offset": "$checked_offset",
+        "controls": [
+          {"state_panel@$toggle_content_panel": {
+            "offset": "$checked_offset_content"
+          }}
+        ]
+      }}
+    ]
+  },
+
+  "primary_toggle": { // to allow parent bindings
+    "type": "panel",
+    "$toggle_view_binding_name|default": "custom_toggle",
+    "controls": [
+      {
+        "$toggle_view_binding_name@dui:toggles.template_toggle": {}
+      }
+    ]
+  }
+}

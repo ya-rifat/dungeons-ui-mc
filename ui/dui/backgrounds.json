@@ -1,0 +1,50 @@
+{
+  "namespace": "dui:background",
+
+  "loading_background": {
+    "type": "image",
+    "fill": true,
+    "layer": -50,
+    "size": ["100%", "100%"],
+    "$texture_name": "",
+    "$texture_path": "('textures/dui_backgrounds/loading_backgrounds/' + $texture_name)",
+    "texture": "$texture_path",
+    "$color1": [0, 0, 0, 0],
+    "$color2": [0, 0, 0, 0.4],
+    "controls": [
+      {
+        "background_gradient": {
+          "type": "custom",
+          "renderer": "gradient_renderer",
+          "color1": "$color1",
+          "color2": "$color2"
+        }
+      }
+    ]
+  },
+
+  "default_dungeons_background": {
+    "$background_alpha|default": 1,
+    "$frame_visible|default": true,
+    "$frame_alpha|default": 0.5,
+    "type": "image",
+    "texture": "textures/dui_backgrounds/settings_background",
+    "keep_ratio": false,
+    "layer": -100,
+    "alpha": "$background_alpha",
+    "size": [ "100%", "100%" ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "background_frame": {
+          "type": "image",
+          "texture": "textures/dui_backgrounds/background_frame",
+          "ignored": "(not $frame_visible)",
+          "alpha": "$frame_alpha",
+          "size": [ "100% - 10px", "100% - 10px" ]
+        }
+      }
+    ]
+  }
+}

@@ -21,7 +21,7 @@
 
   "menu_background": {
     "type": "image",
-    "keep_ratio": false,
+    "fill": true,
     "size": ["100%", "100%"],
     "texture": "$ui_background_texture",
     "layer": -100
@@ -132,177 +132,8 @@
   },
 
   /*
-    * Toggles *
-
-    - enum: text, content, image, image_text
+    * Layouts *
   */
-
-  "template_toggle@common.toggle": {
-    "size": ["100%", "100%"],
-
-    "$default_texture|default": "textures/dui/toggles/primary_toggle",
-    "$hover_texture|default": "textures/dui/toggles/primary_toggle_hover",
-    "$locked_texture|default": "textures/dui/toggles/primary_toggle_locked",
-    "$checked_texture|default": "textures/dui/toggles/primary_toggle_pressed",
-    "$checked_hover_texture|default": "textures/dui/toggles/primary_toggle_pressed_hover",
-    "$checked_locked_texture|default": "textures/dui/toggles/primary_toggle_pressed_locked",
-
-    "checked_locked_hover_control": "checked_locked",
-    "unchecked_locked_hover_control": "unchecked_locked",
-    
-    "$button_text_binding_type|default": "none",
-    "$button_binding_condition|default": "none",
-    "$button_text_grid_collection_name|default": "",
-
-    "sound_volume": "$sound_volume",
-    "$sound_volume|default": 1.0,
-
-    "$is_checked|default": false,
-    "$is_hovered|default": false,
-    "$is_locked|default": false,
-    "$checked_offset|default": [0, 0],
-    "$checked_offset_content|default": [0, 3],
-    
-    "$toggle_type|default": "text", //enum: text, content, image, image_text
-    "$toggle_content_panel|default": "dungeons_common.text_button_content",
-    "variables": [
-      {
-        "requires": "($toggle_type = 'image')",
-        "$toggle_content_panel": "dungeons_common.image_button_content"
-      },
-      {
-        "requires": "($toggle_type = 'image_text')",
-        "$toggle_content_panel": "dungeons_common.image_text_button_content"
-      }
-    ],
-    "button_mappings": "$button_mappings",
-    "$button_mappings|default": [
-      {
-        "from_button_id": "button.menu_select",
-        "to_button_id": "button.menu_select",
-        "mapping_type": "pressed"
-      },
-      {
-        "from_button_id": "button.menu_ok",
-        "to_button_id": "button.menu_ok",
-        "mapping_type": "focused"
-      },
-      {
-        "from_button_id": "button.controller_back",
-        "to_button_id": "button.controller_back",
-        "mapping_type": "focused",
-        "ignored": "(not $allow_controller_back_button_mapping)"
-      },
-      {
-        "ignored": "(not $enable_directional_toggling)",
-        "from_button_id": "button.menu_left",
-        "to_button_id": "$toggle_off_button",
-        "mapping_type": "pressed",
-        "input_mode_condition": "gamepad"
-      },
-      {
-        "ignored": "(not $enable_directional_toggling)",
-        "from_button_id": "button.menu_right",
-        "to_button_id": "$toggle_on_button",
-        "mapping_type": "pressed",
-        "input_mode_condition": "gamepad"
-      }
-    ],
-    "controls": [
-      {
-        "unchecked": {
-          "type": "image",
-          "texture": "$default_texture",
-          "controls": [
-            {
-              "state_panel@$toggle_content_panel": {}
-            }
-          ]
-        }
-      },
-      {
-        "checked": {
-          "type": "image",
-          "texture": "$checked_texture",
-          "$is_checked": true,
-          "offset": "$checked_offset",
-          "controls": [
-            {
-              "state_panel@$toggle_content_panel": {
-                "offset": "$checked_offset_content"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "unchecked_hover": {
-          "type": "image",
-          "texture": "$hover_texture",
-          "$is_hovered": true,
-          "controls": [
-            {
-              "state_panel@$toggle_content_panel": {}
-            }
-          ]
-        }
-      },
-      {
-        "checked_hover": {
-          "type": "image",
-          "texture": "$checked_hover_texture",
-          "$is_checked": true,
-          "$is_hovered": true,
-          "offset": "$checked_offset",
-          "controls": [
-            {
-              "state_panel@$toggle_content_panel": {
-                "offset": "$checked_offset_content"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "unchecked_locked": {
-          "type": "image",
-          "texture": "$hover_texture",
-          "$is_locked": true,
-          "controls": [
-            {
-              "state_panel@$toggle_content_panel": {}
-            }
-          ]
-        }
-      },
-      {
-        "checked_locked": {
-          "type": "image",
-          "texture": "$checked_hover_texture",
-          "$is_checked": true,
-          "$is_locked": true,
-          "offset": "$checked_offset",
-          "controls": [
-            {
-              "state_panel@$toggle_content_panel": {
-                "offset": "$checked_offset_content"
-              }
-            }
-          ]
-        }
-      }
-    ]
-  },
-
-  "primary_toggle": { //to allow parent bindings
-    "type": "panel",
-    "$toggle_view_binding_name|default": "custom_toggle",
-    "controls": [
-      {
-        "$toggle_view_binding_name@dungeons_common.template_toggle": {}
-      }
-    ]
-  },
 
   "settings_layout": {
     "type": "stack_panel",
@@ -337,7 +168,9 @@
       },
       {
         "$control_name@$control_name": {
-          "$_use_default_toggle_style": false
+          "$_use_default_toggle_style": false,
+          "$consume_hover_events": false,
+          "$toggle_consume_hover_events": false
         }
       }
     ]
@@ -641,103 +474,6 @@
     - enum: text, content, image, image_text
   */
 
-  "primary_button@common.button": {
-    "$button_color|default": "",
-    "$default_button_texture|default": "('textures/dui/buttons/primary_button' + $button_color)",
-    "$hover_button_texture|default": "('textures/dui/buttons/primary_button_hover' + $button_color)",
-    "$pressed_button_texture|default": "$hover_button_texture",
-    "$locked_button_texture|default": "textures/dui/buttons/primary_button_locked",
-    "locked_control": "locked",
-
-    "$pressed_button_name": "",
-    "$pressed_button_offset|default": [0, 1],
-    "$pressed_button_content_offset|default": [0, 0],
-    "$default_button_alpha|default": 1,
-    "$hover_button_alpha|default": 1,
-    "$pressed_button_alpha|default": 1,
-    "$locked_button_alpha|default": 1,
-
-    "$button_text_binding_type|default": "none",
-    "$button_binding_condition|default": "none",
-    "$button_text_grid_collection_name|default": "",
-
-    "$default_state|default": false,
-    "$hover_state|default": false,
-    "$pressed_state|default": false,
-    "$locked_state|default": false,
-
-    "$button_type": "text", //enum: text, content, image, image_text
-    "$button_content_panel|default": "dungeons_common.text_button_content",
-    "variables": [
-      {
-        "requires": "($button_type = 'image')",
-        "$button_content_panel": "dungeons_common.image_button_content"
-      },
-      {
-        "requires": "($button_type = 'image_text')",
-        "$button_content_panel": "dungeons_common.image_text_button_content"
-      }
-    ],
-    "controls": [
-      {
-        "default": {
-          "type": "image",
-          "texture": "$default_button_texture",
-          "$default_state": true,
-          "alpha": "$default_button_alpha",
-          "controls": [
-            {
-              "button_state_default@$button_content_panel": {}
-            }
-          ]
-        }
-      },
-      {
-        "hover": {
-          "type": "image",
-          "texture": "$hover_button_texture",
-          "$hover_state": true,
-          "alpha": "$hover_button_alpha",
-          "controls": [
-            {
-              "button_state_hover@$button_content_panel": {}
-            }
-          ]
-        }
-      },
-      {
-        "pressed": {
-          "type": "image",
-          "offset": "$pressed_button_offset",
-          "texture": "$pressed_button_texture",
-          "alpha": "$pressed_button_alpha",
-          "$pressed_state": true,
-          "controls": [
-            {
-              "button_state_pressed@$button_content_panel": {
-                "offset": "$pressed_button_content_offset"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "locked": {
-          "type": "image",
-          "texture": "$locked_button_texture",
-          "alpha": "$locked_button_alpha",
-          "propagate_alpha": true,
-          "$locked_state": true,
-          "controls": [
-            {
-              "button_state_locked@$button_content_panel": {}
-            }
-          ]
-        }
-      }
-    ]
-  },
-
   "settings_content_background": {
     "type": "button",
     "$default_button_texture": "textures/dui/toggles/settings_toggle",
@@ -805,18 +541,6 @@
     ]
   },
 
-  "secondary_button@dungeons_common.primary_button": {
-    "$default_button_texture": "textures/dui/buttons/secondary_button",
-    "$hover_button_texture": "textures/dui/buttons/secondary_button_hover",
-    "$pressed_button_texture": "textures/dui/buttons/secondary_button_hover"
-  },
-
-  "outlined_button@dungeons_common.primary_button": { //skin panel
-    "$default_button_texture": "textures/dui/buttons/sp_button",
-    "$hover_button_texture": "textures/dui/buttons/sp_button_hover",
-    "$pressed_button_texture": "textures/dui/buttons/sp_button_hover"
-  },
-
   "close_button_common@common.button": {
     "$default_button_texture": "textures/dui/buttons/close_button_default",
     "$hover_button_texture": "textures/dui/buttons/close_button_hover",
@@ -855,7 +579,6 @@
       }
     ]
   },
-
   
   "close_button_dialogs@common.button": {
     "ignored": "(not $show_custom_close_button)",
@@ -944,95 +667,6 @@
   /*
     * Button and Toggle Content *
   */
-
-  "tag": {
-    "type": "panel",
-    "size": ["100%c", "100%c"],
-    "$tag_text|default": "",
-    "$tag_text_bindings|default": [],
-    "$tag_text_color|default": [0, 0, 0],
-    "$tag_bg_color|default": [0.95, 0.85, 0.4],
-    "$tag_offset|default": [0, 0],
-    "controls": [
-      {
-        "tag_bg": {
-          "type": "image",
-          "size": ["100%c + 10px", "100%c"],
-          "texture": "textures/ui/White",
-          "offset": "$tag_offset",
-          "color": "$tag_bg_color",
-          "controls": [
-            {
-              "text": {
-                "type": "label",
-                "text": "$tag_text",
-                "layer": 1,
-                "offset": [0, -0.5],
-                "color": "$tag_text_color",
-                "bindings": "$tag_text_bindings"
-              }
-            }
-          ]
-        }
-      }
-    ]
-  },
-
-  "tag_v2": { // two texts to use localization. just ignore...
-    "type": "panel",
-    "size": ["100%c", "100%c"],
-
-    "$tag1_text|default": "",
-    "$tag1_text_bindings|default": [],
-    "$tag1_text_color|default": [0, 0, 0],
-
-    "$tag2_text|default": "$tag1_text",
-    "$tag2_text_bindings|default": "$tag1_text_bindings",
-    "$tag2_text_color|default": "$tag1_text_color",
-
-    "$tag_bg_color|default": [0.95, 0.85, 0.4],
-    "$tag_offset|default": [0, 0],
-    "$spacing|default": [0, 0],
-    "controls": [
-      {
-        "tag_bg": {
-          "type": "image",
-          "size": ["100%c + 10px", "100%c"],
-          "texture": "textures/ui/White",
-          "offset": "$tag_offset",
-          "color": "$tag_bg_color",
-          "controls": [
-            {"text_stack": {
-              "type": "stack_panel",
-              "offset": [0, -0.5],
-              "orientation": "horizontal",
-              "size": ["100%c", "100%cm"],
-              "controls": [
-                {"text": {
-                  "type": "label",
-                  "text": "$tag1_text",
-                  "layer": 1,
-                  "color": "$tag1_text_color",
-                  "bindings": "$tag1_text_bindings"
-                }},
-                {"spacer": {
-                  "type": "panel",
-                  "size": "$spacing"
-                }},
-                {"text": {
-                  "type": "label",
-                  "text": "$tag2_text",
-                  "layer": 1,
-                  "color": "$tag2_text_color",
-                  "bindings": "$tag2_text_bindings"
-                }}
-              ]
-            }}
-          ]
-        }
-      }
-    ]
-  },
 
   "text_button_content": {
     "type": "panel",
@@ -1152,35 +786,6 @@
               }
             }
           ]
-        }
-      }
-    ]
-  },
-
-  /*
-    * Background *
-  */
-
-  "default_dungeons_background": {
-    "$background_alpha|default": 1,
-    "$frame_visible|default": true,
-    "$frame_alpha|default": 0.5,
-    "type": "image",
-    "texture": "textures/dui_backgrounds/settings_background",
-    "keep_ratio": false,
-    "layer": -100,
-    "alpha": "$background_alpha",
-    "size": [ "100%", "100%" ],
-    "anchor_from": "top_left",
-    "anchor_to": "top_left",
-    "controls": [
-      {
-        "background_frame": {
-          "type": "image",
-          "texture": "textures/dui_backgrounds/background_frame",
-          "ignored": "(not $frame_visible)",
-          "alpha": "$frame_alpha",
-          "size": [ "100% - 10px", "100% - 10px" ]
         }
       }
     ]

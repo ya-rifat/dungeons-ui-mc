@@ -12,7 +12,7 @@
     "size": [ "100% - 1px", "100%c" ]
   },
 
-  "reset_button@dungeons_common.primary_button": {
+  "reset_button@dui:buttons.primary_button": {
     "size": [ "100%", 25 ],
     "$pressed_button_name": "button.reset_chat_settings",
     "$button_text": "options.resetSettings",

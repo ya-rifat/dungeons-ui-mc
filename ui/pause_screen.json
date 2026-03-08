@@ -4,7 +4,7 @@
       {
         "requires": "$ignore_edu_pause",
         "$screen_content": "pause.pause_screen_content",
-        "$screen_bg_content": "dungeons_common.default_dungeons_background"
+        "$screen_bg_content": "dui:background.default_dungeons_background"
       },
       {
         "requires": "(not $ignore_edu_pause)",
@@ -58,11 +58,11 @@
           "size": [ "100%c", 32 ],
           "anchor_from": "top_right",
           "anchor_to": "top_right",
-          "offset": [-135, 25],
+          "offset": [-125, 27.5],
           "layer": 15,
           "controls": [
             {
-              "pause_text@pause.paused_text_panel": {}
+              "pause_text@pause.paused_text_panel_grey": {}
             }
           ],
           "bindings": [
@@ -89,18 +89,6 @@
     "offset": [0, 3],
     "layer": 50,
     "size": [ "120%c", 22 ]
-  },
-
-  "paused_text_panel/horizontal_stack": {
-    "offset": [0, 0],
-    "size": [ "100%c", "100%c" ],
-    "modifications": [
-      {
-        "array_name": "controls",
-        "operation": "remove",
-        "control_name": "pause_icon"
-      }
-    ]
   },
 
   "pause_screen_main_panels": {
@@ -294,15 +282,6 @@
     "anchor_from": "top_left",
     "anchor_to": "top_left",
     "modifications": [
-      {
-        "array_name": "controls",
-        "operation": "insert_after",
-        "control_name": "return_to_game_button",
-        "value": [
-          { "aa@pause.vertical_padding": {} },
-          { "settings_button@pause.settings_button": {} }
-        ]
-      },
       {
         "array_name": "controls",
         "operation": "insert_after",

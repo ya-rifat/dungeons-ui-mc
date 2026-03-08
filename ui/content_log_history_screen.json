@@ -70,7 +70,7 @@
     ]
   },
 
-  "clipboard_button@dungeons_common.primary_button": {
+  "clipboard_button@dui:buttons.primary_button": {
     "size": [ 140, 30 ],
     "$pressed_button_name": "button.copy_to_clipboard",
     "$button_content_panel": "content_log_history.clipboard_icon_wrapper"
@@ -114,7 +114,7 @@
     ]
   },
 
-  "clear_button@dungeons_common.primary_button": {
+  "clear_button@dui:buttons.primary_button": {
     "$button_color": "_red",
     "size": [ 140, 30 ],
     "$pressed_button_name": "button.clear",
@@ -201,7 +201,7 @@
               }
             },
             {
-              "warning@dungeons_common.tag": {
+              "warning@dui:common.tag": {
                 "$tag_text": "dui.content.log.warning",
                 "anchor_from": "left_middle",
                 "anchor_to": "left_middle",
@@ -218,7 +218,7 @@
               }
             },
             {
-              "error@dungeons_common.tag": {
+              "error@dui:common.tag": {
                 "$tag_text": "dui.content.log.error",
                 "anchor_from": "left_middle",
                 "anchor_to": "left_middle",
@@ -237,7 +237,7 @@
               }
             },
             {
-              "info@dungeons_common.tag": {
+              "info@dui:common.tag": {
                 "$tag_text": "dui.content.log.information",
                 "anchor_from": "left_middle",
                 "anchor_to": "left_middle",
@@ -256,7 +256,7 @@
               }
             },
             {
-              "verbose@dungeons_common.tag": {
+              "verbose@dui:common.tag": {
                 "$tag_text": "dui.content.log.verbose",
                 "anchor_from": "left_middle",
                 "anchor_to": "left_middle",
@@ -291,7 +291,7 @@
   },
 
   "content_log_history_screen": {
-    "$screen_bg_content": "dungeons_common.default_dungeons_background",
+    "$screen_bg_content": "dui:background.default_dungeons_background",
     "$screen_animations": [
       "@common.screen_exit_animation_push_fade",
       "@common.screen_exit_animation_pop_fade",

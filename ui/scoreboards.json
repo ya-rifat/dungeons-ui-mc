@@ -19,8 +19,10 @@
     ]
   },
 
-  "_player_list_title@dungeons_common.colored_label": {
-    
+  "_player_list_title@dungeons_common.colored_label": {},
+
+  "scoreboard_sidebar": {
+    "offset": "@dui:anims.scoreboard_offset_anim"
   },
 
   "scoreboard_sidebar/main": {

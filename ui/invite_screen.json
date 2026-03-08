@@ -2,7 +2,7 @@
   "namespace": "invite",
 
   "invite_screen": {
-    "$screen_bg_content": "dungeons_common.default_dungeons_background",
+    "$screen_bg_content": "dui:background.default_dungeons_background",
     "$screen_animations": [
       "@common.screen_exit_animation_push_fade",
       "@common.screen_exit_animation_pop_fade",
@@ -191,303 +191,184 @@
     "layer": 2
   },
 
+  "platform_friend_button_layout/third_party_pic_panel_positioner": {
+    "size": [ "100%y", "100% - 6px" ]
+  },
+  
+  "platform_friend_button_layout/third_party_pic_panel_positioner/pp": {
+    "offset": [ 0, 3 ]
+  },
+
   "platform_friend_button_layout": {
-    "controls": [
+    "modifications": [
       {
-        "online_indication_positioner": {
-          "type": "panel",
-          "size": [ 10, "100%" ],
-          "controls": [
-            {
-              "indicator_images@invite.online_indicator": {
-                "layer": 1,
-                "$indicator_offset": [ 0, 0 ]
-              }
-            }
-          ]
-        }
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "online_indication_positioner"
       },
       {
-        "spacer01": {
-          "type": "panel",
-          "size": [ 20, "100%" ]
-        }
-      },
-      {
-        "platform_icon_spacer": {
-          "type": "panel",
-          "size": [ 19, "100%" ],
-          "ignored": "(not $is_ps4 or not $is_inviting_to_realm)"
-        }
-      },
-      {
-        "third_party_pic_panel_positioner": {
-          "type": "panel",
-          "size": [ "100%y", "100% - 6px" ],
-          "controls": [
-            {
-              "pp@invite.third_party_profile_pic_panel": {
-                "layer": 1,
-                "offset": [ 0, 3 ],
-                "anchor_to": "center",
-                "anchor_from": "center"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "spacer_02": {
-          "type": "panel",
-          "size": [ 3, "100%" ]
-        }
-      },
-      {
-        "friend_grid_label_layout_wrapper": {
-          "type": "panel",
-          "size": [ "fill", "100%" ],
-          "controls": [
-            {
-              "friend_grid_label_layout": {
-                "type": "stack_panel",
-                "size": [ "100%", "100%c" ],
-                "controls": [
-                  {
-                    "friend_grid_third_party_tag@invite.friend_grid_third_party_tag": {
-                      "layer": 1
-                    }
-                  },
-                  {
-                    "friend_grid_current_game_label@invite.friend_grid_current_game_label": {
-                      "layer": 1
-                    }
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "online_indication_positioner": {
+              "type": "panel",
+              "size": [ 10, "100%" ],
+              "controls": [
+                {
+                  "indicator_images@invite.online_indicator": {
+                    "layer": 1,
+                    "$indicator_offset": [ 0, 0 ]
                   }
-                ]
-              }
+                }
+              ]
             }
-          ]
-        }
+          }
+        ]
       },
       {
-        "platform_icon_positioner": {
-          "type": "panel",
-          "size": [ 15, "100%" ],
-          "controls": [
-            {
-              "platform_icon@invite.platform_icon_panel": {
-                "layer": 1,
-                "$icon_offset": [ -10, 4 ],
-                "anchor_to": "top_left",
-                "anchor_from": "top_left"
-              }
+        "array_name": "controls",
+        "operation": "replace",
+        "control_name": "friend_grid_label_layout",
+        "value": [
+          {
+            "friend_grid_label_layout": {
+              "type": "panel",
+              "size": [ "fill", "100%" ],
+              "controls": [
+                {
+                  "friend_grid_label_layout_wrapped": {
+                    "type": "stack_panel",
+                    "size": [ "100%", "100%c" ],
+                    "controls": [
+                      {"friend_grid_third_party_tag@invite.friend_grid_third_party_tag": {
+                        "layer": 1
+                      }},
+                      {"friend_grid_current_game_label@invite.friend_grid_current_game_label": {
+                        "layer": 1
+                      }}
+                    ]
+                  }
+                }
+              ]
             }
-          ]
-        }
+          }
+        ]
       }
     ]
+  },
+
+  "linked_friend_button_layout/platform_profile_pictures": {
+    "size": [ "100%y", "100% - 6px" ]
   },
 
   "linked_friend_button_layout": {
-    "controls": [
+    "modifications": [
       {
-        "online_indication_positioner": {
-          "type": "panel",
-          "size": [ 10, "100%" ],
-          "controls": [
-            {
-              "indicator_images@invite.online_indicator": {
-                "layer": 1,
-                "$indicator_offset": [ 0, 0 ]
-              }
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "online_indication_positioner"
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "online_indication_positioner": {
+              "type": "panel",
+              "size": [ 10, "100%" ],
+              "controls": [
+                {
+                  "indicator_images@invite.online_indicator": {
+                    "layer": 1,
+                    "$indicator_offset": [ 0, 0 ]
+                  }
+                }
+              ]
             }
-          ]
-        }
-      },
-      {
-        "spacer01": {
-          "type": "panel",
-          "size": [ 6, "100%" ]
-        }
-      },
-      {
-        "platform_icon_positioner": {
-          "type": "panel",
-          "size": [ 15, "100%" ],
-          "controls": [
-            {
-              "platform_icon@invite.platform_icon_panel": {
-                "layer": 1,
-                "$icon_offset": [ 0, 4 ],
-                "anchor_to": "top_left",
-                "anchor_from": "top_left"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "spacer02": {
-          "type": "panel",
-          "size": [ 5, "100%" ]
-        }
-      },
-      {
-        "platform_profile_pictures": {
-          "type": "stack_panel",
-          "orientation": "vertical",
-          "size": [ "100%y", "100% - 6px" ],
-          "anchor_to": "center",
-          "anchor_from": "center",
-          "offset": [ 0, 2 ],
-          "controls": [
-            {
-              "spacer_01": {
-                "type": "panel",
-                "size": [ "100%", 3 ]
-              }
-            },
-            {
-              "pp2@invite.third_party_profile_pic_panel": {
-                "size": [ "100%", "fill" ],
-                "layer": 1
-              }
-            },
-            {
-              "account_link@invite.account_link_icon": {
-                "size": [ "100%", "10%" ]
-              }
-            },
-            {
-              "pp1@invite.gamerpic_panel": {
-                "size": [ "100%", "fill" ],
-                "layer": 1
-              }
-            },
-            {
-              "spacer_03": {
-                "type": "panel",
-                "size": [ "100%", 3 ]
-              }
-            }
-          ]
-        }
-      },
-      {
-        "spacer03": {
-          "type": "panel",
-          "size": [ 3, "100%" ]
-        }
-      },
-      {
-        "platform_profile_names": {
-          "type": "stack_panel",
-          "size": [ "fill", "100%" ],
-          "controls": [
-            {
-              "spacer_01": {
-                "type": "panel",
-                "size": [ "100%", 4 ]
-              }
-            },
-            {
-              "friend_grid_third_party_tag@invite.friend_grid_third_party_tag": {
-                "size": [ "100%", "25%" ],
-                "layer": 1
-              }
-            },
-            {
-              "spacer_02": {
-                "type": "panel",
-                "size": [ "100%", 10 ]
-              }
-            },
-            {
-              "friend_grid_xbl_gamertag@invite.friend_grid_xbl_gamertag": {
-                "size": [ "100%", "25%" ],
-                "layer": 1
-              }
-            },
-            {
-              "friend_grid_current_game_label@invite.friend_grid_current_game_label": {
-                "size": [ "100%", "fill" ],
-                "layer": 1
-              }
-            }
-          ]
-        }
+          }
+        ]
       }
     ]
   },
 
+  "msa_friend_button_layout/spacer_02": {
+    "size": [ 10, "100%" ]
+  },
+
   "msa_friend_button_layout": {
-    "controls": [
+    "modifications": [
       {
-        "online_indication_positioner": {
-          "type": "panel",
-          "size": [ 10, "100%" ],
-          "controls": [
-            {
-              "indicator_images@invite.online_indicator": {
-                "layer": 1,
-                "$indicator_offset": [ 0, 0 ]
-              }
-            }
-          ]
-        }
-      },
-      {
-        "spacer01": {
-          "type": "panel",
-          "size": [ 20, "100%" ]
-        }
-      },
-      {
-        "gamerpic_panel_positioner": {
-          "type": "panel",
-          "size": [ "100%y", "100% - 6px" ],
-          "controls": [
-            {
-              "pp@invite.gamerpic_panel": {
-                "layer": 1,
-                "offset": [ 0, 3 ],
-                "anchor_to": "center",
-                "anchor_from": "center"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "spacer_02": {
-          "type": "panel",
-          "size": [ 10, "100%" ]
-        }
-      },
-      {
-        "friend_grid_label_layout_wrapper": {
-          "type": "panel",
-          "size": [ "fill", "100%" ],
-          "controls": [
-            {
-              "friend_grid_label_layout": {
-                "type": "stack_panel",
-                "size": [ "100%", "100%c" ],
-                "controls": [
-                  {
-                    "friend_grid_xbl_gamertag@invite.friend_grid_xbl_gamertag": {
-                      "layer": 1
-                    }
-                  },
-                  {
-                    "friend_grid_current_game_label@invite.friend_grid_current_game_label": {
-                      "layer": 1
-                    }
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "online_indication_positioner": {
+              "type": "panel",
+              "size": [ 10, "100%" ],
+              "controls": [
+                {
+                  "indicator_images@invite.online_indicator": {
+                    "layer": 1,
+                    "$indicator_offset": [ 0, 0 ]
                   }
-                ]
-              }
+                }
+              ]
             }
-          ]
-        }
+          }
+        ]
+      },
+      {
+        "array_name": "controls",
+        "operation": "replace",
+        "control_name": "platform_icon_spacer",
+        "value": [
+          {
+            "platform_icon_spacer": {
+              "type": "panel",
+              "size": [ "100%y", "100% - 6px" ],
+              "controls": [
+                {
+                  "pp@invite.gamerpic_panel": {
+                    "layer": 1,
+                    "offset": [ 0, 3 ],
+                    "anchor_to": "center",
+                    "anchor_from": "center"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "array_name": "controls",
+        "operation": "replace",
+        "control_name": "friend_grid_label_layout",
+        "value": [
+          {
+            "friend_grid_label_layout": {
+              "type": "panel",
+              "size": [ "fill", "100%" ],
+              "controls": [
+                {
+                  "friend_grid_label_layout_wrapped": {
+                    "type": "stack_panel",
+                    "size": [ "100%", "100%c" ],
+                    "controls": [
+                      {"friend_grid_xbl_gamertag@invite.friend_grid_xbl_gamertag": {
+                        "layer": 1
+                      }},
+                      {"friend_grid_current_game_label@invite.friend_grid_current_game_label": {
+                        "layer": 1
+                      }}
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
       }
     ]
   },
