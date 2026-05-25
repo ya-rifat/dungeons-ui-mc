@@ -21,7 +21,7 @@
         }
       },
       {
-        "close_button@dungeons_common.close_button_dialogs": {}
+        "close_button@dui:buttons.close_button_dialogs": {}
       }
     ]
   }

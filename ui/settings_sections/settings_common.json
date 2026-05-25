@@ -3,7 +3,7 @@
     "type": "panel",
     "controls": [
       {
-        "version@dungeons_common.smooth_grey_text": {
+        "version@dui:common.smooth_grey_text": {
           "$text": "dui.version",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -11,7 +11,7 @@
         }
       },
       {
-        "settings_title@dungeons_common.colored_mcTen_label": {
+        "settings_title@dui:common.colored_mcTen_label": {
           "$text": "menu.settings",
           "$font_scale_factor": 2.5,
           "anchor_from": "top_left",
@@ -28,7 +28,7 @@
         }
       },
       {
-        "section_title@dungeons_common.colored_mcTen_label": {
+        "section_title@dui:common.colored_mcTen_label": {
           "$text": "#section_title",
           "$label_bindings": [
             {
@@ -54,17 +54,17 @@
           "size": [28, 28],
           "anchor_from": "top_right",
           "anchor_to": "top_right",
-          "offset": [-24, 24],
+          "offset": [-60, 24],
           "$button_text": "",
           "$radio_toggle_group": true,
-          "$toggle_group_forced_index": 0,
-          "$toggle_default_state": true,
+          "$toggle_group_forced_index": 255,
+          "$toggle_default_state": false,
           "$toggle_name": "navigation_tab",
           "$toggle_view_binding_name": "content_visible_toggle",
-          "$default_texture": "textures/dui/buttons/close_button_default",
-          "$hover_texture": "textures/dui/buttons/close_button_default",
-          "$pressed_texture": "textures/dui/buttons/close_button_hover",
-          "$pressed_no_hover_texture": "textures/dui/buttons/close_button_hover",
+          "$default_texture": "textures/dui/buttons/back_button_default",
+          "$hover_texture": "textures/dui/buttons/back_button_default",
+          "$pressed_texture": "textures/dui/buttons/back_button_hover",
+          "$pressed_no_hover_texture": "textures/dui/buttons/back_button_hover",
           "$default_border_visible": false,
           "$hover_border_visible": false,
           "bindings": [
@@ -74,53 +74,11 @@
               "source_property_name": "(not #toggle_state)",
               "target_property_name": "#visible"
             }
-          ],
-          "$button_mappings": [
-            {
-              "from_button_id": "button.menu_cancel",
-              "to_button_id": "button.menu_select",
-              "mapping_type": "global"
-            },
-            {
-              "from_button_id": "button.menu_select",
-              "to_button_id": "button.menu_select",
-              "mapping_type": "pressed"
-            },
-            {
-              "from_button_id": "button.menu_ok",
-              "to_button_id": "button.menu_ok",
-              "mapping_type": "focused"
-            },
-            {
-              "from_button_id": "button.controller_back",
-              "to_button_id": "button.controller_back",
-              "mapping_type": "focused",
-              "ignored": "(not $allow_controller_back_button_mapping)"
-            },
-            {
-              "ignored": "(not $enable_directional_toggling)",
-              "from_button_id": "button.menu_left",
-              "to_button_id": "$toggle_off_button",
-              "mapping_type": "pressed",
-              "input_mode_condition": "gamepad"
-            },
-            {
-              "ignored": "(not $enable_directional_toggling)",
-              "from_button_id": "button.menu_right",
-              "to_button_id": "$toggle_on_button",
-              "mapping_type": "pressed",
-              "input_mode_condition": "gamepad"
-            },
-            {
-              "ignored": "(not $enable_hover_event_mapping)",
-              "to_button_id": "$toggle_hover_event_mapping",
-              "mapping_type": "pressed"
-            }
           ]
         }
       },
       {
-        "close_button@dungeons_common.close_button_common": {
+        "close_button@dui:buttons.close_button_common": {
           "anchor_from": "top_right",
           "anchor_to": "top_right",
           "offset": [-25, 25],
@@ -142,40 +100,29 @@
               "to_button_id": "$pressed_button_name",
               "mapping_type": "focused"
             }
-          ],
-          "bindings": [
-            {
-              "binding_type": "view",
-              "source_control_name": "content_visible_toggle",
-              "source_property_name": "#toggle_state",
-              "target_property_name": "#visible"
-            }
           ]
         }
       },
-      {
-        "selector_area@settings_common.selector_area": {}
-      },
-      {
-        "content_area@settings_common.content_area": {}
-      }
+      { "selector_area@settings_common.selector_area": {} },
+      { "content_area@settings_common.content_area": {} }
     ]
   },
 
   "selector_area": {
     "type": "panel",
-    "offset": [ 45, 80 ],
     "size": [ "100% - 64px", "100% - 100px" ],
     "anchor_from": "top_left",
     "anchor_to": "top_left",
+    "use_anchored_offset": true,
     "layer": 2,
     "controls": [
       {
         "scrolling_panel@common.scrolling_panel": {
           "$scrolling_pane_size": [ "100%", "100%" ],
-          "$scroll_track_image_control": "dungeons_common.scroll_indent_image",
-          "$scroll_box_mouse_image_control": "dungeons_common.scrollbar_box_image",
-          "$scroll_box_touch_image_control": "dungeons_common.touch_scrollbar_box_image",
+          "offset": [ 45, 80 ],
+          "$scroll_track_image_control": "dui:common.scroll_indent_image",
+          "$scroll_box_mouse_image_control": "dui:common.scrollbar_box_image",
+          "$scroll_box_touch_image_control": "dui:common.touch_scrollbar_box_image",
           "$scrolling_content": "settings_common.scrollable_selector_area_content",
           "$show_background": false,
           "$scroll_size": [ 3, "100% - 4px" ],
@@ -187,8 +134,8 @@
       {
         "binding_type": "view",
         "source_control_name": "content_visible_toggle",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#visible"
+        "source_property_name": "(2 - 2 * #toggle_state)",
+        "target_property_name": "#anchored_offset_value_x"
       }
     ]
   },
@@ -227,9 +174,9 @@
               "scrolling_panel@common.scrolling_panel": {
                 "$scrolling_content": "$section_content_panels",
                 "$scrolling_pane_size": [ "100%", "100%" ],
-                "$scroll_track_image_control": "dungeons_common.scroll_indent_image",
-                "$scroll_box_mouse_image_control": "dungeons_common.scrollbar_box_image",
-                "$scroll_box_touch_image_control": "dungeons_common.touch_scrollbar_box_image",
+                "$scroll_track_image_control": "dui:common.scroll_indent_image",
+                "$scroll_box_mouse_image_control": "dui:common.scrollbar_box_image",
+                "$scroll_box_touch_image_control": "dui:common.touch_scrollbar_box_image",
                 "$show_background": false,
                 "$scroll_size": [ 3, "100% - 4px" ],
                 "$scroll_bar_left_padding_size": [ 10, 0 ]
@@ -347,6 +294,20 @@
     ]
   },
 
+  "dynamic_dialog_fullscreen": {
+    "$settings_layout": true,
+    "$screen_bg_content": "dui:background.default_dungeons_background",
+    "$header_safezone_control": "common.empty_panel",
+    "$header_bar_control": "common.empty_panel",
+    "button_mappings": [],
+    "$screen_animations": [
+      "@common.screen_exit_animation_push_fade",
+      "@common.screen_exit_animation_pop_fade",
+      "@common.screen_entrance_animation_push_fade",
+      "@common.screen_entrance_animation_pop_fade"
+    ]
+  },
+
   /*
     * Option Generic 💀 *
   */
@@ -362,10 +323,10 @@
         "operation": "insert_front",
         "value": [
           {
-            "settings_layout@dungeons_common.settings_content_background": {
+            "settings_layout@dui:buttons.settings_content_background": {
               "ignored": "(not $settings_layout)",
               "size": ["100%", 28],
-              "$button_content_panel": "dungeons_common.settings_layout"
+              "$button_content_panel": "dui_screen:settings.settings_layout"
             }
           }
         ]
@@ -386,7 +347,7 @@
         "array_name": "controls",
         "operation": "insert_back",
         "value": [
-          {"option_tooltip_02@dungeons_common.option_tooltip_panel": {}}
+          {"option_tooltip_02@dui_screen:settings.option_tooltip_panel": {}}
         ]
       }
     ]
@@ -418,7 +379,7 @@
         "array_name": "controls",
         "operation": "insert_back",
         "value": [
-          {"option_tooltip_02@dungeons_common.option_tooltip_panel": {}}
+          {"option_tooltip_02@dui_screen:settings.option_tooltip_panel": {}}
         ]
       }
     ]

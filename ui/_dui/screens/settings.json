@@ -1,0 +1,295 @@
+{
+  "namespace": "dui_screen:settings",
+
+  /*
+    * Layouts *
+  */
+
+  "settings_layout": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [ "100% - 15px", "100%cm" ],
+    "controls": [
+      {
+        "option_label_panel": {
+          "type": "panel",
+          "size": "$settings_layout_label_size",
+          "$settings_layout_label_size|default": [ "fill", "100%c" ],
+          "controls": [
+            {
+              "option_label": {
+                "type": "label",
+                "text_alignment": "$option_label_alignment",
+                "color": "$settings_primary_color",
+                "offset": "$label_offset",
+                "size": ["100%", "default"],
+                "max_size": ["100%", 15],
+                "layer": 1,
+                "text": "$option_label",
+                "font_type": "smooth",
+                "font_scale_factor": 1.2,
+                "visible": "$show_option_label",
+                "bindings": "$label_bindings",
+                "locked_alpha": 0.5
+              }
+            }
+          ]
+        }
+      },
+      {
+        "$control_name@$control_name": {
+          "$_use_default_toggle_style": false,
+          "$consume_hover_events": false,
+          "$toggle_consume_hover_events": false
+        }
+      }
+    ]
+  },
+
+  "general_layout": { // discarded
+    "$slider_size_section": ["100% - 10px", 16],
+    "$option_text_edit_control_size": [ "100% - 17px", 16 ],
+    "type": "stack_panel",
+    "size": [ "100%", "100%c" ],
+    "controls": [
+      {
+        "option_label_and_tootltip_panel": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [ "100%", "100%cm" ],
+          "controls": [
+            {
+              "option_label_panel": {
+                "type": "panel",
+                "size": ["fill", "100%c"],
+                "min_size": ["fill", 15],
+                "controls": [
+                  {
+                    "option_label": {
+                      "type": "label",
+                      "text_alignment": "$option_label_alignment",
+                      "color": "$settings_primary_color",
+                      "offset": [0, -1.5],
+                      "size": ["100%", "default"],
+                      "layer": 1,
+                      "text": "$option_label",
+                      "font_type": "smooth",
+                      "font_scale_factor": 1.2,
+                      "visible": "$show_option_label",
+                      "bindings": "$label_bindings",
+                      "locked_alpha": 0.5
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "option_tooltip_panel": {
+                "ignored": "($option_tooltip_text_binding_name = '')",
+                "type": "panel",
+                "size": [20, "100%sm"],
+                "bindings": [
+                  {
+                    "binding_name": "(not ($option_tooltip_text_binding_name = ''))",
+                    "binding_collection_name": "$option_tooltip_collection_name",
+                    "binding_type": "$option_tooltip_binding_type",
+                    "binding_name_override": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "tooltip": {
+                      "controls": [
+                        {
+                          "hover": {
+                            "controls": [
+                              {  
+                                "tooltip_text_bg": {
+                                  "type": "image",
+                                  "allow_clipping": false,
+                                  "texture": "textures/dui/tooltip_display",
+                                  "size": [200, "100%c + 10px"],
+                                  "anims": [
+                                    "@dui:anims.tooltip_hover_offset_anim",
+                                    "@dui:anims.tooltip_hover_alpha_anim"
+                                  ],
+                                  "animation_reset_name": "$pressed_button_name",
+                                  "propagate_alpha": true,
+                                  "layer": 10,
+                                  "controls": [
+                                    {
+                                      "tooltip_text": {
+                                        "offset": [0, -2.5],
+                                        "type": "label",
+                                        "text": "$option_tooltip_text_binding_name",
+                                        "layer": 5,
+                                        "size": ["95%", "default"],
+                                        "color": [0, 0, 0],
+                                        "bindings": [
+                                          {
+                                            "binding_name": "$option_tooltip_text_binding_name",
+                                            "binding_collection_name": "$option_tooltip_collection_name",
+                                            "binding_type": "$option_tooltip_binding_type",
+                                            "binding_name_override": "$option_tooltip_text_binding_name"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "type": "image",
+                            "texture": "$hover_button_texture"
+                          }
+                        },
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "$default_button_texture"
+                          }
+                        }
+                      ],
+                      "type": "button",
+                      "$pressed_button_name": "button.hover_custom",
+                      "size": [13, 14],
+                      "focus_enabled": false,
+                      "$default_button_texture": "textures/dui/info",
+                      "$hover_button_texture": "textures/dui/info",
+                      "hover_control": "hover",
+                      "pressed_control": "hover",
+                      "button_mappings": [
+                        {
+                          "to_button_id": "$pressed_button_name",
+                          "mapping_type": "pressed"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "option_description": {
+          "ignored": "(not $has_option_description)",
+          "type": "label",
+          "text": "$option_description",
+          "font_type": "smooth",
+          "layer": 5,
+          "size": ["100%", "default"],
+          "color": "$settings_primary_color"
+        }
+      },
+      {
+        "spacer": {
+          "type": "panel",
+          "size": [0, 2]
+        }
+      },
+      {
+        "option_control": {
+          "type": "image",
+          "texture": "textures/dui/toggles/settings_toggle",
+          "$control_offset_form|default": [-1, -0.5],
+          "size": ["100%", 25],
+          "controls": [
+            {
+              "$control_name@$control_name": { "offset": "$control_offset_form" }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "option_tooltip_panel": { // looks good hehe :) might remove if it causes incompatibility issues
+    "ignored": "(($option_tooltip_text_binding_name = '') or not $custom_tooltip)",
+    "type": "panel",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [0, 9],
+    "size": ["100%cm", 0],
+    "bindings": [
+      {
+        "binding_name": "(not ($option_tooltip_text_binding_name = ''))",
+        "binding_collection_name": "$option_tooltip_collection_name",
+        "binding_type": "$option_tooltip_binding_type",
+        "binding_name_override": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "tooltip": {
+          "controls": [
+            {
+              "hover": {
+                "controls": [
+                  {  
+                    "tooltip_text_bg": {
+                      "type": "image",
+                      "allow_clipping": false,
+                      "texture": "textures/dui/tooltip_display",
+                      "size": [200, "100%c + 10px"],
+                      "anims": [
+                        "@dui:anims.tooltip_hover_offset_anim",
+                        "@dui:anims.tooltip_hover_alpha_anim"
+                      ],
+                      "animation_reset_name": "$pressed_button_name",
+                      "propagate_alpha": true,
+                      "layer": 100,
+                      "controls": [
+                        {
+                          "tooltip_text": {
+                            "offset": [0, -2.5],
+                            "type": "label",
+                            "text": "$option_tooltip_text_binding_name",
+                            "layer": 5,
+                            "size": ["95%", "default"],
+                            "color": [0, 0, 0],
+                            "bindings": [
+                              {
+                                "binding_name": "$option_tooltip_text_binding_name",
+                                "binding_collection_name": "$option_tooltip_collection_name",
+                                "binding_type": "$option_tooltip_binding_type",
+                                "binding_name_override": "$option_tooltip_text_binding_name"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "type": "image",
+                "texture": "$hover_button_texture"
+              }
+            },
+            {
+              "default": {
+                "type": "image",
+                "texture": "$default_button_texture"
+              }
+            }
+          ],
+          "type": "button",
+          "$pressed_button_name": "button.hover_custom",
+          "size": [13, 14],
+          "focus_enabled": false,
+          "$default_button_texture": "textures/dui/info",
+          "$hover_button_texture": "textures/dui/info",
+          "hover_control": "hover",
+          "pressed_control": "hover",
+          "button_mappings": [
+            {
+              "to_button_id": "$pressed_button_name",
+              "mapping_type": "pressed"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

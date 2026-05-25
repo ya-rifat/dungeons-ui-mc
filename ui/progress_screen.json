@@ -24,7 +24,7 @@
       },
       { "loading_anim@dui:anims.loading_spin": {} },
       {
-        "progress_title_text@dungeons_common.colored_mcTen_label": {
+        "progress_title_text@dui:common.colored_mcTen_label": {
           "offset": [ 0, -100 ],
           "layer": 10,
           "$text": "#title_text",
@@ -220,7 +220,7 @@
     "controls": [
       { "loading_anim@dui:anims.loading_spin": {} },
       {
-        "progress_title_text@dungeons_common.colored_mcTen_label": {
+        "progress_title_text@dui:common.colored_mcTen_label": {
           "offset": [ 0, -100 ],
           "$text": "#title_text",
           "$shadow_offset": [0, 2],

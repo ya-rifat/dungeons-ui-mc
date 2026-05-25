@@ -47,7 +47,7 @@
         "$default_state": true,
         "alpha": "$default_button_alpha",
         "controls": [
-          {"button_state_default@$button_content_panel": {}}
+          { "button_state_default@$button_content_panel": {} }
         ]
       }},
       {"hover": {
@@ -56,7 +56,7 @@
         "$hover_state": true,
         "alpha": "$hover_button_alpha",
         "controls": [
-          {"button_state_hover@$button_content_panel": {}}
+          { "button_state_hover@$button_content_panel": {} }
         ]
       }},
       {"pressed": {
@@ -78,7 +78,7 @@
         "propagate_alpha": true,
         "$locked_state": true,
         "controls": [
-          {"button_state_locked@$button_content_panel": {}}
+          { "button_state_locked@$button_content_panel": {} }
         ]
       }}
     ]
@@ -92,11 +92,13 @@
     "pressed_control": "hover",
     "button_mappings": [],
     "controls": [
-      {"button_state_default@$button_content_panel": {}},
-      {"default": {
-        "type": "image",
-        "texture": "$default_button_texture"
-      }},
+      { "button_state_default@$button_content_panel": {} },
+      {
+        "default": {
+          "type": "image",
+          "texture": "$default_button_texture"
+        }
+      },
       {
         "hover": {
           "type": "image",

@@ -37,20 +37,9 @@
         }
       },
       {
-        "version@dungeons_common.smooth_grey_text": {
-          "$text": "dui.version",
-          "anchor_from": "top_left",
-          "anchor_to": "top_left",
-          "offset": [45, 30]
-        }
-      },
-      {
-        "settings_title@dungeons_common.colored_mcTen_label": {
-          "$text": "dui.pause.screen.title",
-          "$font_scale_factor": 2.5,
-          "anchor_from": "top_left",
-          "anchor_to": "top_left",
-          "offset": [45, 40]
+        "screen_components@dui:common.screen_components": {
+          "$screen_title_text": "dui.pause.screen.title",
+          "$ignore_close_button": true
         }
       },
       {

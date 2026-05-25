@@ -1,8 +1,4 @@
 {
-  "selector_pane_content/game_button": {
-    "$toggle_group_forced_index": 101 //:)
-  },
-
   "game_section": {
     "$slider_size_section": [280, 16],
     "$dropdown_size_section": [280, 20],

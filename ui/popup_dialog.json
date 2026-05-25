@@ -30,7 +30,7 @@
         "array_name": "controls",
         "operation": "insert_front",
         "value": [
-          {"close_button@dungeons_common.close_button_dialogs": {
+          {"close_button@dui:buttons.close_button_dialogs": {
             "$pressed_button_name": "$popup_dialog_escape_button_name"
           }}
         ]

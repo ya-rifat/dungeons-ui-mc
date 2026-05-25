@@ -11,12 +11,12 @@
     ]
   },
 
-  "button": {
+  "button_base": {
     "$button_content_size_override": [ "100%c", "100%c" ],
     "$button_content": "friendsbutton.friendsdrawer_button_content_"
   },
 
-  "button/default": {
+  "button_base/default": {
     "$text_color": [1, 1, 1],
     "$glyph_color": [1, 1, 1]
   },

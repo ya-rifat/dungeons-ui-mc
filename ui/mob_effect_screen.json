@@ -75,7 +75,7 @@
         "operation": "insert_front",
         "value": [
           {
-            "effcts@dungeons_common.colored_mcTen_label": {
+            "effcts@dui:common.colored_mcTen_label": {
               "$text": "dui.effect.screen.title",
               "$font_scale_factor": 2,
               "anchor_from": "top_middle",
@@ -84,7 +84,7 @@
             }
           },
           {
-            "close_button@dungeons_common.close_button_common": {
+            "close_button@dui:buttons.close_button_common": {
               "anchor_from": "top_right",
               "anchor_to": "top_right",
               "offset": [-25, 25]

@@ -1,7 +1,7 @@
 {
   "namespace": "dui:anims",
 
-  // * loading spin
+  // * Loading spin
 
   "loading_spin": {
     "type": "image",
@@ -22,7 +22,7 @@
     "easing": "linear"
   },
 
-  // * scoreboard
+  // * Scoreboard
 
   "scoreboard_offset_anim": {
     "anim_type": "offset",
@@ -30,5 +30,23 @@
     "to": [0, 0],
     "duration": 0.5,
     "easing": "out_expo"
+  },
+
+  // * Tooltip
+
+  "tooltip_hover_offset_anim": {
+    "anim_type": "offset",
+    "from": ["-50%x + 8px", "-50%y + 5px"], 
+    "to": ["-50%x + 8px", "-50%y - 10px"],
+    "duration": 0.15,
+    "easing": "out_circ"
+  },
+
+  "tooltip_hover_alpha_anim": {
+    "anim_type": "alpha",
+    "from": 0, 
+    "to": 1,
+    "duration": 0.15,
+    "easing": "out_circ"
   }
 }

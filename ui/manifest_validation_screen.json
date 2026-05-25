@@ -387,10 +387,12 @@
     "font_type": "smooth",
     "layer": 1,
     "text": "#pack_header_description",
-    "bindings": [{
-      "binding_name": "#pack_header_description",
-      "binding_condition": "visible"
-    }]
+    "bindings": [
+      {
+        "binding_name": "#pack_header_description",
+        "binding_condition": "visible"
+      }
+    ]
   },
 
   "_error_list": {
@@ -403,25 +405,29 @@
           "orientation": "horizontal",
           "size": ["100%c", "100%cm"],
           "controls": [
-            {"pack_id_text": {
-              "type": "label",
-              "text": "manifestvalidation.packid"
-            }},
+            {
+              "pack_id_text": {
+                "type": "label",
+                "text": "manifestvalidation.packid"
+              }
+            },
             {"spacer": {
               "type": "panel",
               "size": [5, 0]
             }},
-            {"id@dui:common.tag": {
-              "$tag_text": "#pack_id",
-              "$tag_text_color": [1, 1, 1],
-              "$tag_bg_color": [0.25, 0.65, 0.35],
-              "$tag_text_bindings": [
-                {
-                  "binding_name": "#pack_id",
-                  "binding_condition": "visible"
-                }
-              ]
-            }}
+            {
+              "id@dui:common.tag": {
+                "$tag_text": "#pack_id",
+                "$tag_text_color": [1, 1, 1],
+                "$tag_bg_color": [0.25, 0.65, 0.35],
+                "$tag_text_bindings": [
+                  {
+                    "binding_name": "#pack_id",
+                    "binding_condition": "visible"
+                  }
+                ]
+              }
+            }
           ]
         }
       },
@@ -435,27 +441,33 @@
           "orientation": "horizontal",
           "size": [ "100%", "100%cm" ],
           "controls": [
-            {"path_text": {
-              "type": "label",
-              "text": "manifestvalidation.filelocation"
-            }},
+            {
+              "path_text": {
+                "type": "label",
+                "text": "manifestvalidation.filelocation"
+              }
+            },
             {"spacer": {
               "type": "panel",
               "size": [ 5, 0 ]
             }},
-            {"offset": {
-              "type": "panel",
-              "size": [ "fill", "100%c" ],
-              "controls": [
-                {"description@manifest_validation.text_label": {
-                  "layer": 1,
-                  "size": [ "100%", "default" ],
-                  "font_type": "smooth",
-                  "font_scale_factor": 1.1,
-                  "$text_label": "#pack_path"
-                }}
-              ]
-            }}
+            {
+              "offset": {
+                "type": "panel",
+                "size": [ "fill", "100%c" ],
+                "controls": [
+                  {
+                    "description@manifest_validation.text_label": {
+                      "layer": 1,
+                      "size": [ "100%", "default" ],
+                      "font_type": "smooth",
+                      "font_scale_factor": 1.1,
+                      "$text_label": "#pack_path"
+                    }
+                  }
+                ]
+              }
+            }
           ]
         }
       },
@@ -463,12 +475,14 @@
         "type": "panel",
         "size": [0, 3]
       }},
-      {"error_list_text@dungeons_common.colored_mcTen_label": {
-        "$text": "manifestvalidation.errorlist",
-        "size": ["100%", "100%cm"],
-        "$font_scale_factor": 2,
-        "$shadow_offset": [0, 1.5]
-      }},
+      {
+        "error_list_text@dui:common.colored_mcTen_label": {
+          "$text": "manifestvalidation.errorlist",
+          "size": ["100%", "100%cm"],
+          "$font_scale_factor": 2,
+          "$shadow_offset": [0, 1.5]
+        }
+      },
       {"spacer2": {
         "type": "panel",
         "size": [0, 5]
@@ -524,28 +538,8 @@
     "max_size": ["100%", "100%"],
     "controls": [
       {
-        "version@dungeons_common.smooth_grey_text": {
-          "$text": "dui.version",
-          "anchor_from": "top_left",
-          "anchor_to": "top_left",
-          "offset": [45, 30]
-        }
-      },
-      {
-        "title@dungeons_common.colored_mcTen_label": {
-          "$text": "manifestvalidation.title",
-          "$font_scale_factor": 2.5,
-          "anchor_from": "top_left",
-          "anchor_to": "top_left",
-          "offset": [45, 40]
-        }
-      },
-      {
-        "close_button@dungeons_common.close_button_common": {
-          "anchor_from": "top_right",
-          "anchor_to": "top_right",
-          "offset": [-25, 25],
-          "layer": 5
+        "screen_components@dui:common.screen_components": {
+          "$screen_title_text": "manifestvalidation.title"
         }
       },
       { "background@manifest_validation.manifest_validation_new_content": {} },

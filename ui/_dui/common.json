@@ -16,6 +16,180 @@
   },
 
   /*
+    * Screen Components (Title + Version + Close Button)
+  */
+
+  "screen_components": {
+    "type": "panel",
+    "$screen_title_text|default": "",
+    "$screen_title_scale|default": 2.5,
+    "$screen_title_bindings|default": [],
+    "$dui_version_offset|default": [45, 30],
+    "$screen_title_offset|default": [45, 40],
+    "$close_button_offset|default": [-25, 25],
+    "$ignore_dui_version|default": false,
+    "$ignore_screen_title|default": false,
+    "$ignore_close_button|default": false,
+    "controls": [
+      {
+        "dui_version@dui:common.smooth_grey_text": {
+          "$text": "dui.version",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 10,
+          "offset": "$dui_version_offset",
+          "ignored": "$ignore_dui_version"
+        }
+      },
+      {
+        "screen_title@dui:common.colored_mcTen_label": {
+          "$text": "$screen_title_text",
+          "$font_scale_factor": "$screen_title_scale",
+          "$label_bindings": "$screen_title_bindings",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 10,
+          "offset": "$screen_title_offset",
+          "ignored": "$ignore_screen_title"
+        }
+      },
+      {
+        "close_button@dui:buttons.close_button_common": {
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "layer": 10,
+          "offset": "$close_button_offset",
+          "ignored": "$ignore_close_button"
+        }
+      }
+    ]
+  },
+
+  /*
+    * Labels *
+  */
+
+  "colored_mcTen_label": {
+    "type": "panel",
+    "size": ["100%cm", "100%cm"],
+    "$text|default": "",
+    "$max_size|default": ["default", "default"],
+    "$font_scale_factor|default": 1,
+    "$shadow_offset|default": [0, 2],
+    "$label_bindings|default": [],
+    "$localize_label|default": true,
+    "controls": [
+      {
+        "text_shadow": {
+          "type": "label",
+          "text": "$text",
+          "max_size": "$max_size",
+          "localize": "$localize_label",
+          "offset": "$shadow_offset",
+          "$shadow_color|default": [0.84, 0.46, 0.27],
+          "color": "$shadow_color",
+          "font_scale_factor": "$font_scale_factor",
+          "font_type": "MinecraftTen",
+          "bindings": "$label_bindings"
+        }
+      },
+      {
+        "text": {
+          "type": "label",
+          "text": "$text",
+          "max_size": "$max_size",
+          "localize": "$localize_label",
+          "$foreground_color|default": [0.945, 0.855, 0.47],
+          "color": "$foreground_color",
+          "font_scale_factor": "$font_scale_factor",
+          "font_type": "MinecraftTen",
+          "bindings": "$label_bindings"
+        }
+      }
+    ]
+  },
+
+  "colored_label": {
+    "type": "panel",
+    "size": ["100%cm", "100%cm"],
+    "$text|default": "",
+    "$text_alignment|default": "left",
+    "$font_scale_factor|default": 1,
+    "$shadow_offset|default": [0, 1],
+    "$max_size|default": ["default", "default"],
+    "$label_bindings|default": [],
+    "$localize_label|default": true,
+    "controls": [
+      {
+        "text_shadow": {
+          "type": "label",
+          "text": "$text",
+          "text_alignment": "$text_alignment",
+          "max_size": "$max_size",
+          "localize": "$localize_label",
+          "offset": "$shadow_offset",
+          "$shadow_color|default": [0.84, 0.46, 0.27],
+          "color": "$shadow_color",
+          "font_scale_factor": "$font_scale_factor",
+          "bindings": "$label_bindings"
+        }
+      },
+      {
+        "text": {
+          "type": "label",
+          "text": "$text",
+          "max_size": "$max_size",
+          "text_alignment": "$text_alignment",
+          "localize": "$localize_label",
+          "$foreground_color|default": [0.945, 0.855, 0.47],
+          "color": "$foreground_color",
+          "font_scale_factor": "$font_scale_factor",
+          "bindings": "$label_bindings"
+        }
+      }
+    ]
+  },
+
+  "smooth_grey_text": {
+    "type": "label",
+    "$text|default": "",
+    "$font_scale_factor|default": 1,
+    "text": "$text",
+    "font_scale_factor": "$font_scale_factor",
+    "font_type": "smooth",
+    "color": [0.64, 0.64, 0.64]
+  },
+
+  /*
+    * Scrolls *
+  */
+  
+  "scroll_indent_image": { //scroll track
+    "type": "image",
+    "texture": "",
+    "size": [ 0, "100%" ],
+    "layer": 3
+  },
+
+  "scrollbar_box_image": {
+    "type": "image",
+    "texture": "textures/dui/scroll_bar",
+    "color": "$settings_primary_color",
+    "keep_ratio": false,
+    "size": [ 3, "100%" ],
+    "layer": 4
+  },
+
+  "touch_scrollbar_box_image": {
+    "type": "image",
+    "texture": "textures/dui/scroll_bar",
+    "color": "$settings_primary_color",
+    "keep_ratio": false,
+    "layer": 3,
+    "alpha": "@common.anim_scrollbar_box_fadeout"
+  },
+
+  /*
     * Tags
   */
 

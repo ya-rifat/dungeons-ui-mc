@@ -2,13 +2,15 @@
   "ui_defs": [
     "ui/dungeons_ui_common.json",
 
-    "ui/dui/animations.json",
-    "ui/dui/backgrounds.json",
-    "ui/dui/buttons.json",
-    "ui/dui/common.json",
-    "ui/dui/toggles.json",
+    "ui/_dui/animations.json",
+    "ui/_dui/backgrounds.json",
+    "ui/_dui/buttons.json",
+    "ui/_dui/common.json",
+    "ui/_dui/sliders.json",
+    "ui/_dui/toggles.json",
 
-    "ui/dui/screens/progress.json",
-    "ui/dui/screens/start.json"
+    "ui/_dui/screens/progress.json",
+    "ui/_dui/screens/settings.json",
+    "ui/_dui/screens/start.json"
   ]
 }

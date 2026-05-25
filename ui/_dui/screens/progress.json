@@ -43,7 +43,7 @@
       },
       { "block_loading_animation@dui_screen:progress.block_loading_animation": {} },
       {
-        "progress@dungeons_common.colored_mcTen_label": {
+        "progress@dui:common.colored_mcTen_label": {
           "$text": "#text",
           "anchor_from": "bottom_left",
           "anchor_to": "bottom_left",

@@ -1,0 +1,72 @@
+{
+  "namespace": "dui:sliders",
+
+  "simple_vertical_slider@common.slider": { // simplest of it's kind
+    "$slider_direction": "vertical",
+    "$slider_step_factory_control_ids": {}
+  },
+
+  "vertical_slider@common.slider": {
+    "size": [10, 150],
+    "$slider_step_offset": [0, "1500%x"], // y value = ${100 / slider_size_x * slider_size_y}%x
+    "$slider_step_size": [6, 2],
+    "$progress_clip_direction": "up",
+    "$slider_direction": "vertical",
+    "$slider_value|default": 1,
+    "$slider_timeout|default": 0.25,
+
+    // "$slider_box_size": [16, 10],
+    // "$slider_tts_text_value": "#null",
+    // "$tts_section_header": "#null",
+    // "$slider_name": "_",
+
+    "property_bag": {
+      "#slider_steps": "$slider_steps",
+      "#slider_value": "$slider_value",
+      "#slider_timeout": "$slider_timeout"
+    },
+
+    "factory": {
+      "name": "slider_step_factory",
+      "factory_variables": [
+        "$slider_step_offset",
+        "$slider_step_size"
+      ],
+      "control_ids": {
+        "slider_step": "@dui:sliders.vertical_slider_step",
+        "slider_step_hover": "@dui:sliders.vertical_slider_step_hover",
+        "slider_step_progress": "@dui:sliders.vertical_slider_step_progress",
+        "slider_step_progress_hover": "@dui:sliders.vertical_slider_step_progress_hover"
+      }
+    }
+  },
+
+  "vertical_slider_step": {
+    "type": "panel",
+    "$texture": "textures/ui/slider_step_background",
+    "layer": 4,
+    "size": "$step_offset",
+    "offset": "$slider_step_offset",
+    "controls": [
+      {
+        "image": {
+          "type": "image",
+          "size": "$slider_step_size",
+          "texture": "$texture"
+        }
+      }
+    ]
+  },
+
+  "vertical_slider_step_hover@dui:sliders.vertical_slider_step": {
+    "$texture": "textures/ui/slider_step_background_hover"
+  },
+
+  "vertical_slider_step_progress@dui:sliders.vertical_slider_step": {
+    "$texture": "textures/ui/slider_step_progress"
+  },
+
+  "vertical_slider_step_progress_hover@dui:sliders.vertical_slider_step": {
+    "$texture": "textures/ui/slider_step_progress_hover"
+  }
+}

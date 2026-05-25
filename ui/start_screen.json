@@ -38,7 +38,7 @@
     "easing": "out_circ"
   },
 
-  "background@dungeons_common.menu_background": {
+  "background@dui:background.menu_background": {
     "$ui_background_texture": "textures/dui_backgrounds/main_menu"
   },
   
@@ -345,12 +345,7 @@
                 ]
               }
             },
-            {
-              "badge_and_caption@start.badge_and_caption": {}
-            },
-            {
-              "badge_and_caption_animated@start.badge_and_caption_animated": {}
-            },
+            { "badge_and_caption@start.badge_and_caption": {} },
             {
               "gathering_button@dui:buttons.primary_button": {
                 "size": [ 20, 20 ],

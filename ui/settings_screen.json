@@ -4,9 +4,5 @@
   "selector_stack_panel": {
     "$spatialPatternsPadding": [ 0, 0 ],
     "$settings_spatial_pattern_fix_enabled": false
-  },
-
-  "selector_stack_panel/accessibility_button": {
-    "$toggle_group_forced_index": 100 //:)
   }
 }

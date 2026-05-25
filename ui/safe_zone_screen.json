@@ -120,7 +120,7 @@
     "ttsSectionContainer": true,
     "controls": [
       {
-        "title_text@dungeons_common.colored_mcTen_label": {
+        "title_text@dui:common.colored_mcTen_label": {
           "size": ["100%", "100%cm"],
           "$text": "options.safeZone.title",
           "$font_scale_factor": 2.5
