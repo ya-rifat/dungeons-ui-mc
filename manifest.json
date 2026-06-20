@@ -7,28 +7,28 @@
     ]
   },
   "header": {
-    "name": "Dungeons UI V-0.1.3",
-    "description": "Remake of Minecraft Dungeons UI for Minecraft Bedrock\n- Made by @ya_rifat\n- Version 0.1.3\nTo use animated background, activate the Animated Background pack and keep that above this pack\n",
+    "name": "Dungeons UI V-0.1.5-Hotfix",
+    "description": "Remake of Minecraft Dungeons UI for Minecraft Bedrock\n- Made by @ya_rifat\n- Version 0.1.5-Hotfix\nTo use animated background, activate the Animated Background pack and keep that above this pack\n",
     "min_engine_version": [
       1,
       21,
       0
     ],
-    "uuid": "8384c755-46b1-432a-92c2-e9aea755c5bc",
+    "uuid": "0921710c-7902-4965-ad52-29c1bfa3c7a9",
     "version": [
       0,
       1,
-      3
+      5
     ]
   },
   "modules": [
     {
       "type": "resources",
-      "uuid": "28053808-eb00-4ffc-8891-d658a8351b1e",
+      "uuid": "99493dfa-5021-46b7-98ec-3b6ceaee61b3",
       "version": [
         0,
         1,
-        3
+        5
       ]
     }
   ]

@@ -6,7 +6,7 @@
     "texture": "textures/ui/lock"
   },
 
-  "storage_footer_panel/visibleContent/delete_button": {
+  "storage_footer_panel/footer_wrapper/visibleContent/delete_button": {
     "ignored": true
   },
 
@@ -20,7 +20,7 @@
     "$border_visible": false
   },
 
-  "storage_header_panel/header_panel/panel": {
+  "storage_header_panel/header_wrapper/header_panel/panel": {
     "type": "stack_panel",
     "orientation": "horizontal",
     "size": [ "100%", 30 ],
@@ -49,7 +49,7 @@
     ]
   },
 
-  "storage_header_panel/header_panel/panel/multiselect_button": {
+  "storage_header_panel/header_wrapper/header_panel/panel/multiselect_button": {
     "$default_texture": "textures/dui/toggles/settings_toggle",
     "$hover_texture": "textures/dui/toggles/settings_toggle_pressed_no_hover",
     "$pressed_texture": "textures/dui/toggles/settings_toggle_hover",

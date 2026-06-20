@@ -432,6 +432,14 @@
     * Option Things *
   */
 
+  "radio_with_label_and_content/radio_background": {
+    "size": ["100% - 2px", "100%sm"]
+  },
+
+  "radio_with_label_and_content/radio_item_with_description_stack": {
+    "size": ["100%", "100%c"]
+  },
+
   "option_radio_dropdown_group/radio_control_group": {
     "anchor_from": "$_toggle_group_anchor_from",
     "anchor_to": "$_toggle_group_anchor_to",

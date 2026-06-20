@@ -8,6 +8,53 @@
     "size": ["100% - 10px", "100%c"]
   },
 
+  "player_waypoints_option_control": {
+    "orientation": "horizontal",
+    "size": ["100%", "100%cm"],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "swap",
+        "control_name": "player_waypoints_toggle_row",
+        "target_control": "player_waypoints_everyone_description"
+      },
+      {
+        "array_name": "controls",
+        "operation": "swap",
+        "control_name": "player_waypoints_description_spacing",
+        "target_control": "player_waypoints_off_description"
+      }
+    ]
+  },
+
+  "player_waypoints_option_control/player_waypoints_toggle_row": {
+    "size": [150, 15]
+  },
+
+  "player_waypoints_option_control/player_waypoints_toggle_row/player_waypoints_off_toggle": {
+    "size": ["fill", 15]
+  },
+
+  "player_waypoints_option_control/player_waypoints_toggle_row/player_waypoints_everyone_toggle": {
+    "size": ["fill", 15]
+  },
+
+  "player_waypoints_option_control/player_waypoints_description_spacing": {
+    "size": [5, 0]
+  },
+
+  "player_waypoints_option_control/player_waypoints_off_description": {
+    "size": ["100% - 155px", "default"],
+    "font_scale_factor": 1.2,
+    "layer": 10
+  },
+
+  "player_waypoints_option_control/player_waypoints_everyone_description": {
+    "size": ["100% - 155px", "default"],
+    "font_scale_factor": 1.2,
+    "layer": 10
+  },
+
   "game_section/option_dropdown_3": {
     "$label_offset": [0, 4]
   },
