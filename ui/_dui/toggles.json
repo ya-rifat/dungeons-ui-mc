@@ -72,64 +72,76 @@
       }
     ],
     "controls": [
-      {"unchecked": {
-        "type": "image",
-        "texture": "$default_texture",
-        "controls": [
-          {"state_panel@$toggle_content_panel": {}}
-        ]
-      }},
-      {"checked": {
-        "type": "image",
-        "texture": "$checked_texture",
-        "$is_checked": true,
-        "offset": "$checked_offset",
-        "controls": [
-          {"state_panel@$toggle_content_panel": {
-            "offset": "$checked_offset_content"
-          }}
-        ]
-      }},
-      {"unchecked_hover": {
-        "type": "image",
-        "texture": "$hover_texture",
-        "$is_hovered": true,
-        "controls": [
-          {"state_panel@$toggle_content_panel": {}}
-        ]
-      }},
-      {"checked_hover": {
-        "type": "image",
-        "texture": "$checked_hover_texture",
-        "$is_checked": true,
-        "$is_hovered": true,
-        "offset": "$checked_offset",
-        "controls": [
-          {"state_panel@$toggle_content_panel": {
-            "offset": "$checked_offset_content"
-          }}
-        ]
-      }},
-      {"unchecked_locked": {
-        "type": "image",
-        "texture": "$hover_texture",
-        "$is_locked": true,
-        "controls": [
-          {"state_panel@$toggle_content_panel": {}}
-        ]
-      }},
-      {"checked_locked": {
-        "type": "image",
-        "texture": "$checked_hover_texture",
-        "$is_checked": true,
-        "$is_locked": true,
-        "offset": "$checked_offset",
-        "controls": [
-          {"state_panel@$toggle_content_panel": {
-            "offset": "$checked_offset_content"
-          }}
-        ]
-      }}
+      {
+        "unchecked": {
+          "type": "image",
+          "texture": "$default_texture",
+          "controls": [
+            { "state_panel@$toggle_content_panel": {} }
+          ]
+        }
+      },
+      {
+        "checked": {
+          "type": "image",
+          "texture": "$checked_texture",
+          "$is_checked": true,
+          "offset": "$checked_offset",
+          "controls": [
+            {"state_panel@$toggle_content_panel": {
+              "offset": "$checked_offset_content"
+            }}
+          ]
+        }
+      },
+      {
+        "unchecked_hover": {
+          "type": "image",
+          "texture": "$hover_texture",
+          "$is_hovered": true,
+          "controls": [
+            { "state_panel@$toggle_content_panel": {} }
+          ]
+        }
+      },
+      {
+        "checked_hover": {
+          "type": "image",
+          "texture": "$checked_hover_texture",
+          "$is_checked": true,
+          "$is_hovered": true,
+          "offset": "$checked_offset",
+          "controls": [
+            {"state_panel@$toggle_content_panel": {
+              "offset": "$checked_offset_content"
+            }}
+          ]
+        }
+      },
+      {
+        "unchecked_locked": {
+          "type": "image",
+          "texture": "$locked_texture",
+          "$is_locked": true,
+          "controls": [
+            { "state_panel@$toggle_content_panel": {} }
+          ]
+        }
+      },
+      {
+        "checked_locked": {
+          "type": "image",
+          "texture": "$checked_locked_texture",
+          "$is_checked": true,
+          "$is_locked": true,
+          "offset": "$checked_offset",
+          "controls": [
+            {"state_panel@$toggle_content_panel": {
+              "offset": "$checked_offset_content"
+            }}
+          ]
+        }
+      }
     ]
   },
 
@@ -141,5 +153,27 @@
         "$toggle_view_binding_name@dui:toggles.template_toggle": {}
       }
     ]
+  },
+
+  "radio_toggle_wrapper": {
+    "type": "panel",
+    "$radio_toggle_group": true,
+    "$toggle_name": "__",
+    "controls": "$content"
+    // Must define (for toggles)
+    // - $toggle_view_binding_name
+    // - $toggle_group_forced_index
+    // - Content variables
+  },
+
+  "vertical_radio_toggle@radio_toggle_wrapper": {
+    "type": "stack_panel",
+    "size": ["100%cm", "100%c"]
+  },
+
+  "horizontal_radio_toggle@radio_toggle_wrapper": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": ["100%c", "100%cm"]
   }
 }

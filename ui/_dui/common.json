@@ -10,9 +10,69 @@
     "size": [5, 0]
   },
 
+  "vspacer": {
+    "type": "panel",
+    "size": [0, 5]
+  },
+
+  "hspacer": {
+    "type": "panel",
+    "size": [5, 0]
+  },
+
   "filler": {
     "type": "panel",
     "size": ["fill", 0]
+  },
+  
+  "vfiller": {
+    "type": "panel",
+    "size": [0, "fill"]
+  },
+
+  "hfiller": {
+    "type": "panel",
+    "size": ["fill", 0]
+  },
+
+  /*
+    * Factories *
+  */
+
+  "common_factory": {
+    "type": "collection_panel",
+    "size": [ "100%c", "100%c" ],
+    "factory": {
+      "name": "__name__",
+      "control_name": "$control_name"
+    },
+    "$use_view_type": false,
+    "$use_both_type": false,
+    "$binding_type|default": "global",
+    "$resolve_sibling_scope|default": false,
+    "$resolve_ancestor_scope|default": false,
+    "bindings": [
+      {
+        "ignored": "$use_view_type",
+        "binding_type": "$binding_type",
+        "binding_name": "$binding_name",
+        "binding_name_override": "#length"
+      },
+      {
+        "ignored": "(not $use_view_type)",
+        "binding_type": "view",
+        "resolve_sibling_scope": "$resolve_sibling_scope",
+        "resolve_ancestor_scope": "$resolve_ancestor_scope",
+        "source_control_name": "$source_control_name",
+        "source_property_name": "$source_property_name",
+        "target_property_name": "#length"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(1 * #length)",
+        "target_property_name": "#collection_length"
+      }
+    ]
   },
 
   /*
@@ -73,6 +133,8 @@
     "type": "panel",
     "size": ["100%cm", "100%cm"],
     "$text|default": "",
+    "$text_alignment|default": "left",
+    "$size|default": ["default", "default"],
     "$max_size|default": ["default", "default"],
     "$font_scale_factor|default": 1,
     "$shadow_offset|default": [0, 2],
@@ -83,9 +145,11 @@
         "text_shadow": {
           "type": "label",
           "text": "$text",
+          "size": "$size",
           "max_size": "$max_size",
           "localize": "$localize_label",
           "offset": "$shadow_offset",
+          "text_alignment": "$text_alignment",
           "$shadow_color|default": [0.84, 0.46, 0.27],
           "color": "$shadow_color",
           "font_scale_factor": "$font_scale_factor",
@@ -97,8 +161,10 @@
         "text": {
           "type": "label",
           "text": "$text",
+          "size": "$size",
           "max_size": "$max_size",
           "localize": "$localize_label",
+          "text_alignment": "$text_alignment",
           "$foreground_color|default": [0.945, 0.855, 0.47],
           "color": "$foreground_color",
           "font_scale_factor": "$font_scale_factor",
@@ -292,6 +358,40 @@
   /*
     * Button & Toggle Content
   */
+
+  "wrapped_label": {
+    "type": "panel",
+    "controls": [
+      {
+        "button_text_0x0": {
+          "type": "label",
+          "font_type": "$button_font_type",
+          "$button_font_type|default": "default",
+          "text_alignment": "$button_text_alignment",
+          "$button_text_alignment|default": "left",
+          "size": "$button_text_size",
+          "$button_text_size|default": ["default", "default"],
+          "font_scale_factor": "$button_font_scale_factor",
+          "$button_font_scale_factor|default": 1,
+          "text": "$button_text",
+          "offset": "$button_text_offset",
+          "$button_text_offset|default": [0, 0],
+          "color": "$button_text_color",
+          "$button_text_color|default": [1, 1, 1],
+          "shadow": "$shadow",
+          "$shadow|default": true,
+          "bindings": "$button_text_bindings",
+          "$button_text_bindings|default": [],
+          "variables": [
+            {
+              "requires": "($button_font_type = 'smooth')",
+              "$shadow": false
+            }
+          ]
+        }
+      }
+    ]
+  },
 
   "text_button_content": {
     "type": "panel",

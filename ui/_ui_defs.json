@@ -1,6 +1,6 @@
 {
   "ui_defs": [
-    "ui/dungeons_ui_common.json",
+    "ui/dungeons_ui_common.json", // Abandoned
 
     "ui/_dui/animations.json",
     "ui/_dui/backgrounds.json",
@@ -9,8 +9,11 @@
     "ui/_dui/sliders.json",
     "ui/_dui/toggles.json",
 
+    "ui/_dui/screens/command_block.json",
     "ui/_dui/screens/progress.json",
     "ui/_dui/screens/settings.json",
-    "ui/_dui/screens/start.json"
+    "ui/_dui/screens/start.json",
+    "ui/_dui/screens/structure_editor.json",
+    "ui/_dui/screens/toast.json"
   ]
 }

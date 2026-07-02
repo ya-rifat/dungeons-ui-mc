@@ -6,19 +6,11 @@
     "modifications": [
       {
         "array_name": "controls",
-        "operation": "replace",
-        "control_name": "sidebar",
-        "value": [
-          { "sidebar@hud._sidebar": {} }
-        ]
-      },
-      {
-        "array_name": "controls",
         "operation": "insert_front",
         "value": [
-          { "scoreboard_popup@hud.scoreboard_popup_panel": {}},
-          { "_scoreboard_toggle@hud._scoreboard_toggle": {}},
-          { "_slot_count_panel@hud._slot_count_panel": {}}
+          { "scoreboard_popup@hud.scoreboard_popup_panel": {} },
+          { "_scoreboard_toggle_panel@hud._scoreboard_toggle_panel": {} },
+          { "_slot_count_panel@hud._slot_count_panel": {} }
         ]
       }
     ]
@@ -654,43 +646,54 @@
    Scoreboard
   */
 
-  "_sidebar": {
-    "type": "collection_panel",
-    "factory": {
-      "name": "_scoreboard_",
-      "control_name": "scoreboard.scoreboard_sidebar"
-    },
+  "_scoreboard_toggle@dui:toggles.primary_toggle": {
+    "alpha": 0,
+    "propagate_alpha": true,
+    "$toggle_content_panel": "common.empty_panel",
+    "$toggle_name": "undefined",
+    "$toggle_view_binding_name": "('scoreboard_toggle' + $toggle_group_forced_index)",
+    "$sound_volume": 0,
     "bindings": [
-      { "binding_name": "#is_using_gamepad" },
-      { "binding_name": "#scoreboard_sidebar_visible" },
       {
         "binding_type": "view",
-        "source_control_name": "scoreboard_toggle",
-        "source_property_name": "#toggle_state",
-        "target_property_name": "#key"
-      },
-      {
-        "binding_type": "view",
-        "source_property_name": "(1 * (#key or (#scoreboard_sidebar_visible and $touch) or (#scoreboard_sidebar_visible and #is_using_gamepad)))",
-        "target_property_name": "#collection_length"
+        "source_control_name": "$toggle_view_binding_name",
+        "source_property_name": "(not #toggle_state)",
+        "target_property_name": "#visible"
       }
     ]
   },
 
-  "_scoreboard_toggle@dui:toggles.primary_toggle": {
-    "alpha": 0,
-    "propagate_alpha": true,
+  "_scoreboard_toggle_panel": {
+    "type": "panel",
     "size": [0, 0],
-    "$button_text": "",
-    "$toggle_name": "undefined",
-    "$toggle_view_binding_name": "scoreboard_toggle",
-    "$default_focus_precedence": -1,
-    "$sound_volume": 0,
-    "$button_mappings": [
+    "$radio_toggle_group": true,
+    "controls": [
       {
-        "from_button_id": "button.scoreboard",
-        "to_button_id": "button.menu_select",
-        "mapping_type": "global"
+        "0@hud._scoreboard_toggle": {
+          "$toggle_group_forced_index": 0,
+          "$toggle_default_state": true,
+          "$button_mappings": [
+            {
+              "from_button_id": "button.scoreboard",
+              "to_button_id": "button.show_scoreboard",
+              "mapping_type": "global",
+              "scope": "global"
+            }
+          ]
+        }
+      },
+      {
+        "1@hud._scoreboard_toggle": {
+          "$toggle_group_forced_index": 1,
+          "$button_mappings": [
+            {
+              "from_button_id": "button.scoreboard",
+              "to_button_id": "button.hide_scoreboard",
+              "mapping_type": "global",
+              "scope": "global"
+            }
+          ]
+        }
       }
     ]
   },

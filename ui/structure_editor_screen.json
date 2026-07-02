@@ -1,0 +1,314 @@
+{
+  "namespace": "structure_editor",
+
+  "structure_editor_screen": {
+    "$background_alpha": 0.8,
+    "$screen_bg_content": "dui:background.default_dungeons_background"
+  },
+
+  "structure_editor_content": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "background_panel"
+      },
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "title"
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "screen_components@dui:common.screen_components": {
+              "$screen_title_text": "structure_block.title"
+            }
+          }
+        ]
+      }
+    ]
+  },
+
+  "structure_editor_content/content": {
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle"
+  },
+
+  "divider_content": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [ "100% - 90px", "100% - 120px" ],
+    "offset": [0, 90],
+    "controls": [
+      {
+        "left_side@structure_editor.left_divider_content": {
+          "size": ["35%", "100%"]
+        }
+      },
+      { "filler@dui:common.hfiller": {} },
+      {
+        "right_side@structure_editor.right_divider_content": {
+          "size": ["60%", "100%"]
+        }
+      }
+    ]
+  },
+
+  "left_divider_content": {
+    "controls": [
+      { "scrolling_panel@structure_editor.scrolling_panel": {} }
+    ]
+  },
+
+  "scroll_panel_content": {
+    "size": ["100% - 2px", "100%c" ],
+    "min_size": ["100% - 2px", "100%"]
+  },
+
+  "scroll_panel_content/content_stack_panel": {
+    "size": [ "100%", "100%c" ]
+  },
+
+  "scroll_panel_content/content_stack_panel/base_offset": {
+    "ignored": true
+  },
+
+  "scroll_panel_content/content_stack_panel/mode_panel_offset": {
+    "size": [0, 5]
+  },
+
+  "right_divider_content": {
+    "controls": [
+      {
+        "preview@structure_editor.structure_contents": {
+          "size": [ "100%", "fill" ]
+        }
+      },
+      {
+        "button_wrapper": {
+          "type": "panel",
+          "size": [ "100%", 45 ],
+          "controls": [
+            { "buttons@structure_editor.button_panel_wrapper": {} }
+          ]
+        }
+      }
+    ]
+  },
+
+  "structure_contents": {
+    "type": "panel",
+    "controls": [
+      { "structure_main_content@structure_editor.structure_main_content": {} },
+      {
+        "save_message_factory": {
+          "type": "factory",
+          "control_name": "@structure_editor.save_message_text"
+        }
+      },
+      {
+        "import_message_factory": {
+          "type": "factory",
+          "control_name": "@structure_editor.import_message_text"
+        }
+      },
+      {
+        "import_failed_message_factory": {
+          "type": "factory",
+          "control_name": "@structure_editor.import_failed_message_text"
+        }
+      },
+      { "export_disabled@structure_editor.export_disabled_label": {} }
+    ]
+  },
+
+  "structure_main_content": {
+    "type": "panel",
+    "layer": 2,
+    "controls": [
+      { "structure_renderer@structure_editor.structure_renderer": { "layer": 3 } },
+      { "text_corner@structure_editor.corner_text_panel": { "layer": 3 } },
+      { "progress_panel@structure_editor.progress_panel": { "layer": 3 } }
+    ]
+  },
+
+  "corner_text_panel": {
+    "size": ["75%", "100%c"]
+  },
+
+  "progress_panel": {
+    "type": "input_panel",
+    "modal": true,
+    "anchor_from": "top_middle",
+    "anchor_to": "bottom_middle",
+    "size": ["100%", "100%c"],
+    "bindings": [
+      {
+        "binding_name": "#progress_panel_visible",
+        "binding_name_override": "#visible",
+        "binding_condition": "always",
+        "binding_type": "global"
+      }
+    ],
+    "controls": [
+      {
+        "stack_panel": {
+          "type": "stack_panel",
+          "size": ["60%", "100%c"],
+          "controls": [
+            {
+              "progress_label@dui:common.colored_label": {
+                "size": ["100%", "100%cm"],
+                "$shadow_offset": [0, 0.5],
+                "$text": "structure_block.progress.generating"
+              }
+            },
+            { "spacer@dui:common.vspacer": {} },
+            {
+              "progress_bar@file_upload.progress_bar_icon": {
+                "size": ["100%", 5],
+                "layer": 3,
+                "$progress_bindings": [
+                  {
+                    "binding_name": "#progress_percentage",
+                    "binding_name_override": "#clip_ratio",
+                    "binding_condition": "always_when_visible",
+                    "binding_type": "global"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "save_message_text@factory_message_text": {
+    "$text": "structure_block.save.successful"
+  },
+
+  "import_message_text@factory_message_text": {
+    "$text": "structure_block.import.successful"
+  },
+
+  "import_failed_message_text@factory_message_text": {
+    "$text": "structure_block.import.failed"
+  },
+
+  "export_disabled_label@dui:common.colored_label": {
+    "anchor_from": "top_middle",
+    "anchor_to": "bottom_middle",
+    "$shadow_offset": [0, 0.5],
+    "layer": 7,
+    "$text": "structure_block.export.disabled_message",
+    "bindings": [
+      {
+        "binding_name": "#export_disabled_visible",
+        "binding_name_override": "#visible"
+      }
+    ]
+  },
+
+  "factory_message_text": {
+    "type": "panel",
+    "size": [ "100%c", "100%c" ],
+    "anchor_from": "top_middle",
+    "anchor_to": "bottom_middle",
+    "controls": [
+      {
+        "message_label@dui:common.colored_label": {
+          "layer": 7,
+          "$shadow_offset": [0, 0.5],
+          "alpha": "@structure_editor.anim_save_message_text_alpha",
+          "propagate_alpha": true
+        }
+      }
+    ]
+  },
+
+  "button_panel_wrapper": {
+    "type": "image",
+    "texture": "textures/ui/recipe_back_panel",
+    "layer": 2,
+    "offset": [ 0, 2 ],
+    "controls": [
+      {
+        "panel": {
+          "type": "panel",
+          "size": [ "100% - 6px", "100% - 6px" ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "controls": [
+            {
+              "divider": {
+                "type": "panel",
+                "size": [ "4px", "100%" ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left"
+              }
+            },
+            {
+              "save_panel@structure_editor.save_button_panel": {
+                "layer": 3,
+                "ignored": "(not $file_picking_supported)"
+              }
+            },
+            {
+              "save_panel_no_export@structure_editor.save_button_panel_no_export": {
+                "layer": 3,
+                "ignored": "($file_picking_supported)"
+              }
+            },
+            {
+              "corner_panel@structure_editor.corner_button_panel": {
+                "layer": 3,
+                "ignored": "(not $file_picking_supported)"
+              }
+            },
+            {
+              "load_panel_no_export@structure_editor.load_button_panel_no_export": {
+                "layer": 3,
+                "ignored": "($file_picking_supported)"
+              }
+            },
+            {
+              "load_panel@structure_editor.load_button_panel": {
+                "layer": 3,
+                "ignored": "(not $file_picking_supported)"
+              }
+            },
+            {
+              "3d_export_panel@structure_editor.3d_export_button_panel": {
+                "ignored": "(not $3DExport_support)",
+                "layer": 3
+              }
+            },
+            {
+              "data_panel@structure_editor.data_button_panel": {
+                "layer": 3,
+                "ignored": "(not $data_support)"
+              }
+            },
+            {
+              "how_to_play_button@structure_editor.help_button_panel": {
+                "layer": 3
+              }
+            },
+            {
+              "end_divider": {
+                "type": "panel",
+                "size": [ "4px", "100%" ],
+                "anchor_from": "top_right",
+                "anchor_to": "top_right"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

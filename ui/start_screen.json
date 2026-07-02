@@ -56,18 +56,33 @@
               "anchor_to": "top_left"
             }
           },
-          {
-            "dui_play_button@dui_screen:start.dui_play_button": {}
-          },
-          {
-            "dui_button_stack@dui_screen:start.dui_button_stack": {}
-          },
+          { "dui_play_button@dui_screen:start.dui_play_button": {} },
+          { "dui_button_stack@dui_screen:start.dui_button_stack": {} },
           {
             "skin_panel@start.skin_panel": {
               "anchor_from": "center",
               "anchor_to": "center",
               "offset": [0, 0],
               "size": ["50% - 75px", 150]
+            }
+          },
+          {
+            "test_label": {
+              "type": "label",
+              "anchor_from": "top_middle",
+              "anchor_to": "top_middle",
+              "text": "#text",
+              "property_bag": {
+                "#text1": "bbaaaab",
+                "#text2": "b"
+              },
+              "bindings": [
+                {
+                  "binding_type": "view",
+                  "source_property_name": "('::' + (#text1 / #text2))",
+                  "target_property_name": "#text"
+                }
+              ]
             }
           }
         ]
@@ -236,6 +251,7 @@
                     "signingin": {
                       "type": "label",
                       "font_type": "smooth",
+                      "layer": 1,
                       "font_scale_factor": 1.2,
                       "text": "#signingin_text",
                       "bindings": [

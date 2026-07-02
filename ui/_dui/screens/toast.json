@@ -1,0 +1,32 @@
+{
+  "namespace": "dui_screen:toast",
+
+  "recipe_icon_with_background": {
+    "type": "panel",
+    "size": [ "100%y", "100%sm - 5px" ],
+    "$icon_offset|default": [0, 0],
+    "controls": [
+      {
+        "background": {
+          "type": "image",
+          "offset": "$icon_offset",
+          "texture": "textures/dui/modal_background_thin",
+          "size": ["100%y", "100%"]
+        }
+      },
+      {
+        "item_renderer@toast_screen.item_renderer": {
+          "size": [18, 18],
+          "offset": "$icon_offset",
+          "property_bag": { "#item_id_aux": 3801088 },
+          "bindings": [
+            {
+              "binding_name": "#recipe_unlocked",
+              "binding_name_override": "#item_id_aux"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

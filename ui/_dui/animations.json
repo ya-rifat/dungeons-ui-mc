@@ -26,10 +26,11 @@
 
   "scoreboard_offset_anim": {
     "anim_type": "offset",
-    "from": ["100%", 0],
+    "from": ["100%x", 0],
     "to": [0, 0],
     "duration": 0.5,
-    "easing": "out_expo"
+    "easing": "out_cubic",
+    "play_event": "button.show_scoreboard"
   },
 
   // * Tooltip

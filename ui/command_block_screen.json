@@ -1,0 +1,529 @@
+{
+  "namespace": "command_block",
+
+  "command_block_screen": {
+    "$background_alpha": 0.8,
+    "$screen_bg_content": "dui:background.default_dungeons_background"
+  },
+
+  "command_block_screen_content": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "max_size": ["100%", "100%"],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "background_divider"
+      },
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "maximized_command_block_text"
+      },
+      {
+        "array_name": "controls",
+        "operation": "remove",
+        "control_name": "title"
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "screen_components@dui:common.screen_components": {
+              "$screen_title_text": "commandBlock.genericName"
+            }
+          },
+          { "maximized_input_panel@maximized_input_panel": {} }
+        ]
+      }
+    ]
+  },
+
+  "command_block_screen_content/maximized_command_block_text": {
+    "layer": 50,
+    "size": [ "100% - 90px", "100% - 120px" ],
+    "offset": [0, 90]
+  },
+
+  "command_block_screen_content/content": {
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "size": [ "100% - 90px", "100% - 120px" ],
+    "offset": [0, 90]
+  },
+
+  "maximized_input_panel": {
+    "type": "stack_panel",
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "layer": 20,
+    "size": [ "100% - 90px", "100% - 130px" ],
+    "offset": [0, 80],
+    "controls": [
+      {
+        "actions_stack": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": ["100%", 30],
+          "controls": [
+            { "filler0@dui:common.hfiller": {} },
+            {
+              "paste_button@command_block.paste_button": {
+                "layer": 2,
+                "bindings": [
+                  {
+                    "binding_name": "#minimize_button_visible_binding_name",
+                    "binding_name_override": "#visible",
+                    "binding_type": "global"
+                  }
+                ]
+              }
+            },
+            { "spacer@dui:common.hspacer": {} },
+            {
+              "minimize@dui:buttons.primary_button": {
+                "size": [30, 30],
+                "$pressed_button_name": "command_block.input_minimize",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "$pressed_button_name",
+                    "mapping_type": "pressed",
+                    "scope": "global"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "$pressed_button_name",
+                    "mapping_type": "focused",
+                    "scope": "global"
+                  }
+                ],
+                "$button_type": "image",
+                "$button_image_texture": "textures/dui/icons/minus",
+                "$button_image_size": [15, 15],
+                "bindings": [
+                  {
+                    "binding_name": "#minimize_button_visible_binding_name",
+                    "binding_name_override": "#visible",
+                    "binding_type": "global"
+                  }
+                ]
+              }
+            },
+            { "filler1@dui:common.hfiller": {} }
+          ]
+        }
+      },
+      { "spacer@dui:common.vspacer": {} },
+      {
+        "wrapper": {
+          "type": "panel",
+          "size": ["100%", "100% - 15px"],
+          "controls": [
+            { "maximized_command_block_text@dui:command_block.maximized_command_block_text": {} }
+          ]
+        }
+      }
+    ]
+  },
+
+  "divider_content": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": ["100%", "100%"],
+    "controls": [
+      {
+        "left_side@command_block.left_divider_content": {
+          "size": [ "40%", "100%" ]
+        }
+      },
+      { "filler@dui:common.hfiller": {} },
+      {
+        "right_side@command_block.right_divider_content": {
+          "size": [ "55%", "100%" ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "(not #maximized_input_visible)",
+        "binding_name_override": "#visible"
+      }
+    ]
+  },
+
+  "left_scroll_panel_content": {
+    "size": ["100% - 2px", "100%c"],
+    "min_size": ["100% - 2px", "100%"],
+    "offset": [0, 0],
+    "controls": [
+      {
+        "content_stack_panel": {
+          "type": "stack_panel",
+          "size": [ "100%", "100%c" ],
+          "controls": [
+            {
+              "hover_note_text@common.text_edit_box": {
+                "size": ["100%", 20],
+                "$focus_id": "hover_note_text",
+                "$text_edit_box_label_offset": [0, -1],
+                "layer": 5,
+                "max_length": 15,
+                "$text_box_name": "command_block.hover_note_textbox",
+                "$text_edit_box_content_binding_name": "#command_hover_note",
+                "$place_holder_text": "commandBlockScreen.hoverNote"
+              }
+            },
+            { "spacer0@dui:common.vspacer": {} },
+            {
+              "block_type_wrapper": {
+                "type": "panel",
+                "size": ["100%", "100%c"],
+                "controls": [
+                  { "block_type_panel@dui:command_block.block_type_panel": {} }
+                ]
+              }
+            },
+            { "spacer1@dui:common.vspacer": {} },
+            {
+              "condition_mode_label@dui:common.wrapped_label": {
+                "size": ["100%", "100%c + 5px"],
+                "$button_text_offset": [0, -3],
+                "$button_text": "commandBlockScreen.condition"
+              }
+            },
+            { "condition_mode_panel@dui:command_block.condition_mode_panel": {} },
+            { "spacer2@dui:common.vspacer": {} },
+            {
+              "redstone_mode_label@dui:common.wrapped_label": {
+                "size": ["100%", "100%c + 5px"],
+                "$button_text_offset": [0, -3],
+                "$button_text": "commandBlockScreen.redstone"
+              }
+            },
+            { "redstone_mode_panel@dui:command_block.redstone_mode_panel": {} },
+            {
+              "offset_execute_on_first_tick": {
+                "type": "panel",
+                "size": [0, 6]
+              }
+            },
+            {
+              "execute_stack": {
+                "type": "stack_panel",
+                "orientation": "horizontal",
+                "size": ["100%", "100%cm"],
+                "controls": [
+                  {
+                    "execute_on_first_tick@dui:common.wrapped_label": {
+                      "$button_text_size": ["100%", 10],
+                      "size": ["fill", "100%c + 5px"],
+                      "$button_text_offset": [0, -3],
+                      "$button_text": "commandBlockScreen.executeFirstTick"
+                    }
+                  },
+                  {
+                    "execute_on_first_tick_toggle@settings_common.option_toggle": {
+                      "size": [35, "100%sm"],
+                      "$option_binding_name": "#execute_on_first_tick",
+                      "$option_enabled_binding_name": "#execute_on_first_tick_enabled",
+                      "$show_option_label": false,
+                      "$toggle_name": "execute_on_first_tick",
+                      "$toggle_binding_condition": "visible"
+                    }
+                  }
+                ]
+              }
+            },
+            { "spacer3@dui:common.vspacer": {} },
+            {
+              "tick_delay_label@dui:common.wrapped_label": {
+                "size": ["100%", "100%c + 5px"],
+                "$button_text_offset": [0, -3],
+                "$button_text": "commandBlockScreen.tickDelay"
+              }
+            },
+            {
+              "tick_delay_text@common.text_edit_box": {
+                "size": ["100%", 20],
+                "$focus_id": "tick_delay_text",
+                "$text_edit_box_label_offset": [0, -1],
+                "layer": 5,
+                "max_length": 5,
+                "$text_edit_box_text_type": "NumberChars",
+                "$text_box_name": "command_block.tick_delay_textbox",
+                "$text_edit_box_content_binding_name": "#command_tick_delay"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "right_scrolling_panel": {
+    "$scrolling_content": "command_block.right_scroll_panel_content_wrapper"
+  },
+
+  "right_scroll_panel_content_wrapper": {
+    "type": "panel",
+    "size": ["100% - 2px", "100%c"],
+    "min_size": ["100% - 2px", "100%"],
+    "controls": [
+      { "content@right_scroll_panel_content": {} }
+    ]
+  },
+
+  "right_scroll_panel_content": {
+    "controls": [
+      {
+        "condition_mode_label@dui:common.wrapped_label": {
+          "size": ["100%", "100%c + 5px"],
+          "$button_text_offset": [0, -3],
+          "$button_text": "advMode.command"
+        }
+      },
+      {
+        "command_block_commands_panel": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [ "100%", 30 ],
+          "bindings": [
+            {
+              "binding_name": "(not #char_limit_warning_visible)",
+              "binding_name_override": "#enabled"
+            }
+          ],
+          "controls": [
+            {
+              "command_block_commands_text@command_block.command_block_text_edit_box": {
+                "$focus_id": "command_block_commands_text",
+                "focus_change_left": "hover_note_text",
+                "focus_change_up": "hover_note_text",
+                "size": ["fill", 30],
+                "max_length": 32500,
+                "$text_box_name": "command_block.command_text",
+                "$text_edit_box_content_binding_name": "#command_text_edit",
+                "$place_holder_text": ""
+              }
+            },
+            { "s1@dui:common.hspacer": {} },
+            { "paste_button@command_block.paste_button": { "layer": 2 } },
+            { "s2@dui:common.hspacer": {} },
+            { "plus_button@command_block.plus_button": { "layer": 2 } }
+          ]
+        }
+      },
+      {
+        "switch_warning_panel@dui:common.wrapped_label": {
+          "size": ["100%", "100%c + 8px"],
+          "$button_text_size": ["100%", "default"],
+          "$button_text_color": "$c_color_format",
+          "$button_text_alignment": "center",
+          "$button_text": "advMode.command.charLimitExceeded",
+          "bindings": [
+            {
+              "binding_name": "#char_limit_warning_visible",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "self_label@dui:common.wrapped_label": {
+          "size": ["100%c", "100%c + 5px"],
+          "$button_text_offset": [10, 2],
+          "$button_text": "advMode.self"
+        }
+      },
+      {
+        "nearest_player_label@dui:common.wrapped_label": {
+          "size": ["100%c", "100%c + 2px"],
+          "$button_text_offset": [10, 0],
+          "$button_text": "advMode.nearestPlayer"
+        }
+      },
+      {
+        "random_player_label@dui:common.wrapped_label": {
+          "size": ["100%c", "100%c + 2px"],
+          "$button_text_offset": [10, 0],
+          "$button_text": "advMode.randomPlayer"
+        }
+      },
+      {
+        "all_players_label@dui:common.wrapped_label": {
+          "size": ["100%c", "100%c + 2px"],
+          "$button_text_offset": [10, 0],
+          "$button_text": "advMode.allPlayers"
+        }
+      },
+      {
+        "all_entities_label@dui:common.wrapped_label": {
+          "size": ["100%c", "100%c + 2px"],
+          "$button_text_offset": [10, 0],
+          "$button_text": "advMode.allEntities"
+        }
+      },
+      {
+        "nearest_label@dui:common.wrapped_label": {
+          "size": ["100%c", "100%c + 10px"],
+          "$button_text_offset": [10, -4],
+          "$button_text": "advMode.nearest"
+        }
+      },
+      {
+        "previous_output_label_stack": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": ["100%", "100%cm"],
+          "controls": [
+            {
+              "previous_output_label@dui:common.wrapped_label": {
+                "$button_text_size": ["100%", 10],
+                "size": ["fill", "100%c + 5px"],
+                "$button_text_offset": [0, -1],
+                "$button_text": "advMode.previousOutput"
+              }
+            },
+            {
+              "show_output_toggle@settings_common.option_toggle": {
+                "size": [35, "100%sm"],
+                "$show_option_label": false,
+                "$focus_id": "show_output_toggle",
+                "$option_binding_name": "#track_output_binding",
+                "$option_enabled_binding_name": "#close_button_visible_binding_name",
+                "$toggle_name": "track_output"
+              }
+            }
+          ]
+        }
+      },
+      { "spacer@dui:common.vspacer": {} },
+      {
+        "command_output_text@command_block.command_block_multiline_text_edit_box": {
+          "size": [ "100%", 60 ],
+          "focus_enabled": false,
+          "follows_cursor": true,
+          "$text_box_name": "command_block.output_text",
+          "max_length": 32500,
+          "$text_edit_box_content_binding_name": "#command_output_text",
+          "$place_holder_text": "",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.menu_select",
+              "handle_select": false,
+              "handle_deselect": false,
+              "mapping_type": "pressed"
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.menu_ok",
+              "handle_select": false,
+              "handle_deselect": false,
+              "mapping_type": "focused"
+            },
+            {
+              "from_button_id": "button.menu_cancel",
+              "to_button_id": "button.menu_cancel",
+              "handle_select": false,
+              "handle_deselect": false,
+              "mapping_type": "global"
+            }
+          ]
+        }
+      },
+      {
+        "previous_block_type_text@previous_output_text": {
+          "size": ["100%", "100%c + 4px"],
+          "$button_text_offset": [0, 1],
+          "$prefix": "§f%commandBlockScreen.blockType §r",
+          "$text_binding_name": "#previous_block_type_text",
+          "$text_color_binding_name": "#previous_block_type_text_color",
+          "$bind_type": "global"
+        }
+      },
+      {
+        "previous_conditional_mode_text@previous_output_text": {
+          "$prefix": "§f%commandBlockScreen.condition §r",
+          "$text_binding_name": "#previous_condition_mode_text"
+        }
+      },
+      {
+        "previous_redstone_mode_text@previous_output_text": {
+          "$prefix": "§f%commandBlockScreen.redstone §r",
+          "$text_binding_name": "#previous_redstone_mode_text"
+        }
+      }
+    ]
+  },
+
+  "previous_output_text@dui:common.wrapped_label": {
+    "size": ["100%", "100%c + 2px"],
+    "$button_text": "#text",
+    "$prefix": "",
+    "$text_binding_name": "",
+    "$text_color_binding_name": "",
+    "$bind_type": "none",
+    "$button_text_bindings": [
+      { "binding_name": "$text_binding_name" },
+      {
+        "binding_type": "view",
+        "source_property_name": "($prefix + '%' + $text_binding_name)",
+        "target_property_name": "#text"
+      },
+      {
+        "binding_type": "$bind_type",
+        "binding_name": "$text_color_binding_name",
+        "binding_name_override": "#color"
+      }
+    ]
+  },
+
+  "plus_icon": {
+    "texture": "textures/dui/icons/plus",
+    "size": [15, 15]
+  },
+
+  "plus_button@dui:buttons.primary_button": {
+    "size": [30, 30],
+    "layer": 1,
+    "$button_content_panel": "command_block.plus_icon",
+    "$pressed_button_name": "command_block.input_maximize",
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "$pressed_button_name",
+        "mapping_type": "pressed",
+        "scope": "global"
+      },
+      {
+        "from_button_id": "button.menu_ok",
+        "to_button_id": "$pressed_button_name",
+        "mapping_type": "focused",
+        "scope": "global"
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "(not #maximized_input_visible)",
+        "binding_name_override": "#enabled"
+      }
+    ]
+  },
+
+  "paste_button@dui:buttons.primary_button": {
+    "size": [30, 30],
+    "layer": 1,
+    "$button_content_panel": "command_block.paste_icon",
+    "$pressed_button_name": "command_block.paste",
+    "bindings": [
+      {
+        "binding_name": "(not #maximized_input_visible)",
+        "binding_name_override": "#enabled"
+      }
+    ]
+  }
+}

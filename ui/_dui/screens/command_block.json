@@ -1,0 +1,140 @@
+{
+  "namespace": "dui:command_block",
+
+  "maximized_command_block_text@command_block.command_block_text_edit_box": {
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "layer": 20,
+    "size": [0, 0],
+    "animation_reset_name": "command_block.input_minimize",
+    "anims": [
+      "@dui:command_block.maximize_animation"
+    ],
+    "max_length": 32500,
+    "$text_box_name": "command_block.command_text",
+    "$text_edit_box_content_binding_name": "#command_text_edit",
+    "$place_holder_text": "Enter your command input here",
+    "$cancel_button_id": "command_block.input_minimize",
+    "bindings": [
+      {
+        "binding_name": "#maximized_input_visible",
+        "binding_name_override": "#visible"
+      }
+    ]
+  },
+
+  "maximize_animation": {
+    "anim_type": "size",
+    "duration": 0.25,
+    "from": [0, 0],
+    "to": ["100%", "100%"],
+    "easing": "out_cubic",
+    "play_event": "command_block.input_maximize"
+  },
+
+  // not used
+  "minimize_animation": {
+    "anim_type": "size",
+    "duration": 0.5,
+    "from": ["100%", "fill"],
+    "to": [0, 0],
+    "easing": "in_sine",
+    "play_event": "command_block.input_minimize"
+  },
+
+  "block_type_panel@dui:toggles.horizontal_radio_toggle": {
+    "$toggle_type": "image",
+    "$button_image_size": [17, 17],
+    "$button_image_offset": [0.25, -1.25],
+    "$toggle_enabled_binding_name": "#block_type_dropdown_enabled",
+    "$toggle_enabled_binding_type": "global",
+    "controls": [
+      {
+        "label@dui:common.wrapped_label": {
+          "size": ["100%c", "100%sm"],
+          "$button_text_offset": [0, -2],
+          "$button_text": "commandBlockScreen.blockType"
+        }
+      },
+      { "s1@dui:common.hspacer": {} },
+      {
+        "impulse@dui:toggles.primary_toggle": {
+          "size": [32, 35],
+          "$toggle_state_binding_name": "#command_impulse_mode",
+          "$toggle_name": "#command_impulse_mode",
+          "$button_image_texture": "textures/ui/ImpulseSquare"
+        }
+      },
+      { "s2@dui:common.hspacer": {} },
+      {
+        "chain@dui:toggles.primary_toggle": {
+          "size": [32, 35],
+          "$toggle_state_binding_name": "#command_chain_mode",
+          "$toggle_name": "#command_chain_mode",
+          "$button_image_texture": "textures/ui/ChainSquare"
+        }
+      },
+      { "s3@dui:common.hspacer": {} },
+      {
+        "repeat@dui:toggles.primary_toggle": {
+          "size": [32, 35],
+          "$toggle_state_binding_name": "#command_repeat_mode",
+          "$toggle_name": "#command_repeat_mode",
+          "$button_image_texture": "textures/ui/RepeatSquare"
+        }
+      }
+    ]
+  },
+
+  "condition_mode_panel@dui:toggles.horizontal_radio_toggle": {
+    "size": ["100%", "100%cm"],
+    "$button_text_offset": [0, -2],
+    "$toggle_enabled_binding_name": "#condition_dropdown_enabled",
+    "$toggle_enabled_binding_type": "global",
+    "controls": [
+      {
+        "impulse@dui:toggles.primary_toggle": {
+          "size": ["fill", 32],
+          "$toggle_state_binding_name": "#command_conditional_mode",
+          "$toggle_name": "#command_conditional_mode",
+          "$button_text": "commandBlockScreen.condition.conditional"
+        }
+      },
+      { "s1@dui:common.hspacer": {} },
+      {
+        "chain@dui:toggles.primary_toggle": {
+          "size": ["fill", 32],
+          "$toggle_state_binding_name": "#command_unconditional_mode",
+          "$toggle_name": "#command_unconditional_mode",
+          "$button_text": "commandBlockScreen.condition.unconditional"
+        }
+      }
+    ]
+  },
+
+  "redstone_mode_panel@dui:toggles.horizontal_radio_toggle": {
+    "size": ["100%", "100%cm"],
+    "$button_text_offset": [0, -2],
+    "$toggle_enabled_binding_name": "#redstone_dropdown_enabled",
+    "$toggle_enabled_binding_type": "global",
+    "controls": [
+      {
+        "impulse@dui:toggles.primary_toggle": {
+          "size": ["fill", 32],
+          "$toggle_state_binding_name": "#command_always_on_mode",
+          "$toggle_name": "#command_always_on_mode",
+          "$button_text": "commandBlockScreen.redstone.always_on"
+        }
+      },
+      { "s1@dui:common.hspacer": {} },
+      {
+        "chain@dui:toggles.primary_toggle": {
+          "size": ["fill", 32],
+          "$toggle_state_binding_name": "#command_needs_redstone_mode",
+          "$toggle_name": "#command_needs_redstone_mode",
+          "$button_text": "commandBlockScreen.redstone.needs_redstone"
+        }
+      }
+    ]
+  }
+}

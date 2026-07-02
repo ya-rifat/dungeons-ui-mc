@@ -22,7 +22,20 @@
   "_player_list_title@dui:common.colored_label": {},
 
   "scoreboard_sidebar": {
-    "offset": "@dui:anims.scoreboard_offset_anim"
+    "$offset": ["100%x", 0],
+    "$anims": [
+      "@dui:anims.scoreboard_offset_anim"
+    ],
+    "variables": [
+      {
+        "requires": "($touch or $game_pad)",
+        "$offset": [0, 0],
+        "$anims": []
+      }
+    ],
+    "offset": "$offset",
+    "animation_reset_name": "button.hide_scoreboard",
+    "anims": "$anims"
   },
 
   "scoreboard_sidebar/main": {

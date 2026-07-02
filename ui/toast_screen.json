@@ -1,0 +1,236 @@
+{
+  "namespace": "toast_screen",
+
+  /*
+    List of content:
+    + popup
+    - chat_popup
+    + recipe_unlocked
+    + recipe_unlocked_pocket
+    - splitscreen_join_popup
+    - formfitting_alpha_toast
+    - progress_popup
+    - party_invite_popup
+    - party_travel_popup_opt_in
+    - party_travel_popup_opt_out
+    - snackbar
+
+    - content_log_panel
+    - perf_turtle
+  */
+
+  // popup
+
+  "popup_anim": {
+    "easing": "out_back"
+  },
+
+  "popup_alpha_anim@toast_screen.fade_anim_snackbar": {
+    "easing": "out_back"
+  },
+
+  "popup": {
+    "$alpha_anims": [
+      "@toast_screen.popup_alpha_anim"
+    ]
+  },
+
+  "popup/background": {
+    "texture": "textures/dui/modal_background_thin",
+    "size": ["100%sm + 20px", "100%sm + 20px"],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [0, 5]
+  },
+
+  "popup/popup_content": {
+    "size": ["65%", "80%"],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [0, 15]
+  },
+
+  "popup/popup_content/icon_padding": {
+    "size": [ "100%c + 5px", "100%" ]
+  },
+
+  "popup/popup_content/text_padding": {
+    "size": [5, 0]
+  },
+
+  "popup/popup_content/text_panel": {
+    "$toast_text_offset": [5, 0]
+  },
+  
+  "popup/popup_content/button_panel/visual_button": {
+    "offset": [-5, 0]
+  },
+
+  // recipe_unlcoked
+
+  "recipe_unlocked_popup/input_panel/label_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "replace",
+        "control_name": "recipe_unlocked_icon",
+        "value": { "recipe_unlocked_icon@dui_screen:toast.recipe_icon_with_background": { "$icon_offset": [0, 5] } }
+      }
+    ]
+  },
+
+  "recipe_unlocked_popup/input_panel/label_panel/horizontal_padding_2": {
+    "$icon_padding": [5, 0]
+  },
+
+  "recipe_unlocked_popup/input_panel/label_panel/panel/extender": {
+    "font_scale_factor": 1.2,
+    "font_type": "MinecraftTen",
+    "max_size": [300, 15]
+  },
+
+  "recipe_unlocked_popup/input_panel/label_panel/panel/label_panel": {
+    "size": ["100%sm", "100%c"],
+    "controls": [
+      {
+        "padding_vertical_1": {
+          "type": "panel",
+          "size": [ 0, 7 ]
+        }
+      },
+      {
+        "label@dui:common.colored_mcTen_label": {
+          "size": ["100%", "100%cm"],
+          "$size": ["100%", "default"],
+          "$text_alignment": "right",
+          "$shadow_offset": [1, 1],
+          "$font_scale_factor": 1.2,
+          "$foreground_color": [1, 1, 1],
+          "$shadow_color": [0.15, 0.15, 0.15],
+          "$text": "#toast_title",
+          "$label_bindings": [
+            {
+              "binding_name": "#toast_title",
+              "binding_name_override": "#toast_title"
+            }
+          ]
+        }
+      },
+      {
+        "title@dui:common.colored_mcTen_label": {
+          "layer": 3,
+          "size": ["100%", "100%cm"],
+          "$size": ["100%", "default"],
+          "$text_alignment": "right",
+          "$shadow_offset": [1, 1],
+          "$font_scale_factor": 0.8,
+          "$text": "#toast_second_line",
+          "$label_bindings": [
+            {
+              "binding_name": "#toast_second_line",
+              "binding_name_override": "#toast_second_line"
+            }
+          ]
+        }
+      },
+      {
+        "padding_vertical_2": {
+          "type": "panel",
+          "size": [ 0, 7 ]
+        }
+      }
+    ]
+  },
+
+  "recipe_unlocked_popup": {
+    "texture": "",
+    "size": [ "100%c + 7.5px", "100%c" ],
+    "$alpha_anims": [
+      "@toast_screen.popup_alpha_anim"
+    ]
+  },
+
+  // recipe_unlocked_pocket_popup
+
+  "recipe_unlocked_pocket_popup/input_panel/label_panel": {
+    "$icon_padding": [0, 8],
+    "controls": [
+      {
+        "horizontal_padding_1": {
+          "type": "panel",
+          "size": [12, 0]
+        }
+      },
+      { "recipe_unlocked_icon@toast_screen.recipe_unlocked_icon": {} },
+      {
+        "horizontal_padding_2": {
+          "type": "panel",
+          "size": [6, 0]
+        }
+      },
+      {
+        "label_panel": {
+          "type": "panel",
+          "size": ["100%c", "100%sm + 15px"],
+          "controls": [
+            { "label@toast_screen.game_tip_label": { "offset": [0, -1] } }
+          ]
+        }
+      },
+      {
+        "horizontal_padding_3": {
+          "type": "panel",
+          "size": [12, 0]
+        }
+      }
+    ]
+  },
+
+  "recipe_unlocked_pocket_popup": {
+    "texture": "textures/dui/modal_background_thin"
+  },
+
+
+
+
+  "toast_image": {
+    "size": [22, 22]
+  },
+
+  "resource_pack_icon": {
+    "$icon_size": [22, 22]
+  },
+
+  "text_stack_panel": {
+    "size": [ "100%", "100%c" ]
+  },
+
+  "text_stack_panel/title": {
+    "size": [ "100%-10px", 10 ]
+  },
+
+  "toast_screen_content": {
+    "type": "panel",
+    "clips_children": true,
+    "factory": {
+      "name": "toast_factory",
+      "control_ids": {
+        "popup": "popup@toast_screen.popup",
+        "chat_popup": "chat_popup@toast_screen.chat_popup",
+        "recipe_unlocked": "recipe_unlocked@toast_screen.recipe_unlocked_pocket_popup",
+        "recipe_unlocked_pocket": "recipe_unlocked_pocket@toast_screen.recipe_unlocked_pocket_popup",
+        "splitscreen_join_popup": "splitscreen_join_popup@toast_screen.splitscreen_join_popup",
+        "formfitting_alpha_toast": "toast_screen.formfitting_alpha_toast",
+        "progress_popup": "progress_popup@toast_screen.party_progress",
+        "party_invite_popup": "party_invite_popup@toast_screen.party_invite_popup",
+        "party_travel_popup_opt_in": "party_travel_popup@toast_screen.party_travel_opt_in",
+        "party_travel_popup_opt_out": "party_travel_popup@toast_screen.party_travel_opt_out",
+        "snackbar": "snackbar@toast_screen.snackbar"
+      }
+    },
+    "controls": [
+      { "content_log_panel@content_log.content_log_panel": {} },
+      { "perf_turtle_panel@perf_turtle.perf_turtle_panel": {} }
+    ]
+  }
+}
