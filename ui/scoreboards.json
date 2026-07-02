@@ -1,7 +1,7 @@
 {
   "namespace": "scoreboard",
 
-  "_player_list": {
+  "_player_list": { // unused
     "type": "stack_panel",
     "size": ["70%", "100%c"],
     "controls": [
@@ -10,16 +10,14 @@
           "type": "panel",
           "size": ["100%", "100%c + 10px"],
           "controls": [
-            {
-              "player_list_title@scoreboard._player_list_title": {}
-            }
+            { "player_list_title@scoreboard._player_list_title": {} }
           ]
         }
       }
     ]
   },
 
-  "_player_list_title@dui:common.colored_label": {},
+  "_player_list_title@dui:common.colored_label": {}, // unused
 
   "scoreboard_sidebar": {
     "$offset": ["100%x", 0],
@@ -56,7 +54,6 @@
   "displayed_objective@dui:common.colored_label": {
     "offset": [0, 3],
     "$text": "#objective_sidebar_name",
-    "$shadow_offset": [0, 0.5],
     "anchor_from": "top_middle",
     "anchor_to": "top_middle",
     "layer": 2,

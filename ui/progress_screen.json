@@ -383,7 +383,7 @@
 
   "realms_loading_world_modal_progress_screen_content": {
     "controls": [
-      { "world_loading_content_common@dui_screen:progress.world_loading_content_common": {
+      { "world_loading_content_common@dui:progress.world_loading_content_common": {
           "$extra_text_content": "progress._server_region_connected"
       } },
       {
@@ -459,7 +459,7 @@
 
   "world_convert_modal_progress_screen_content": {
     "controls": [
-      { "world_loading_content_common@dui_screen:progress.world_loading_content_common": {} },
+      { "world_loading_content_common@dui:progress.world_loading_content_common": {} },
       {
         "title_image": {
           "type": "image",

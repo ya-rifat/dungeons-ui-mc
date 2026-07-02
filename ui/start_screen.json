@@ -56,33 +56,14 @@
               "anchor_to": "top_left"
             }
           },
-          { "dui_play_button@dui_screen:start.dui_play_button": {} },
-          { "dui_button_stack@dui_screen:start.dui_button_stack": {} },
+          { "dui_play_button@dui:start.dui_play_button": {} },
+          { "dui_button_stack@dui:start.dui_button_stack": {} },
           {
             "skin_panel@start.skin_panel": {
               "anchor_from": "center",
               "anchor_to": "center",
               "offset": [0, 0],
               "size": ["50% - 75px", 150]
-            }
-          },
-          {
-            "test_label": {
-              "type": "label",
-              "anchor_from": "top_middle",
-              "anchor_to": "top_middle",
-              "text": "#text",
-              "property_bag": {
-                "#text1": "bbaaaab",
-                "#text2": "b"
-              },
-              "bindings": [
-                {
-                  "binding_type": "view",
-                  "source_property_name": "('::' + (#text1 / #text2))",
-                  "target_property_name": "#text"
-                }
-              ]
             }
           }
         ]
@@ -111,15 +92,9 @@
     "size": [ "100%", "100%c" ],
     "offset": "@start.online_button_offset_in",
     "controls": [
-      {
-        "lower_online_buttons_panel@start.lower_online_buttons_panel": {}
-      },
-      {
-        "upper_online_buttons_panel@start.upper_online_buttons_panel": {}
-      },
-      {
-        "gathering_panel@start.gathering_panel": {}
-      }
+      { "lower_online_buttons_panel@start.lower_online_buttons_panel": {} },
+      { "upper_online_buttons_panel@start.upper_online_buttons_panel": {} },
+      { "gathering_panel@start.gathering_panel": {} }
     ]
   },
 
@@ -144,12 +119,7 @@
                 "$button_image_size": [14, 14]
               }
             },
-            {
-              "spacer0": {
-                "type": "panel",
-                "size": [8, 0]
-              }
-            },
+            { "spacer0@dui:common.mhspacer": {} },
             {
               "achievements@dui:buttons.secondary_button": {
                 "$pressed_button_name": "button.menu_achievements",
@@ -159,12 +129,7 @@
                 "$button_image_size": [11, 15]
               }
             },
-            {
-              "spacer1": {
-                "type": "panel",
-                "size": [8, 0]
-              }
-            },
+            { "spacer1@dui:common.mhspacer": {} },
             {
               "inbox_icon_button": {
                 "type": "panel",
@@ -255,9 +220,7 @@
                       "font_scale_factor": 1.2,
                       "text": "#signingin_text",
                       "bindings": [
-                        {
-                          "binding_name": "#signingin_text"
-                        }
+                        { "binding_name": "#signingin_text" }
                       ]
                     }
                   }
@@ -271,10 +234,8 @@
               }
             },
             {
-              "signin_padding": {
+              "signin_padding@dui:common.mhspacer": {
                 "ignored": "($nx_os or $is_ps4)",
-                "type": "panel",
-                "size": [ 8, 0 ],
                 "bindings": [
                   {
                     "binding_name": "#sign_in_visible",
@@ -306,12 +267,8 @@
       }
     ],
     "bindings": [
-      {
-        "binding_name": "#sign_in_visible"
-      },
-      {
-        "binding_name": "#signingin_visible"
-      },
+      { "binding_name": "#sign_in_visible" },
+      { "binding_name": "#signingin_visible" },
       {
         "binding_type": "view",
         "source_property_name": "(#sign_in_visible or #signingin_visible)",
@@ -320,68 +277,15 @@
     ]
   },
 
-  "gathering_panel@common.empty_panel": {
-    "size": [ "100%", "100%c + 10px" ],
-    "controls": [
+  "gathering_panel": {
+    "size": [ "100%", "100%c + 5px" ],
+    "modifications": [
       {
-        "inner_panel": {
-          "type": "image",
-          "texture": "textures/dui/modal_background_thin",
-          "size": [200, 50],
-          "anchor_to": "right_middle",
-          "anchor_from": "right_middle",
-          "controls": [
-            {
-              "event": {
-                "type": "label",
-                "text": "#gathering_button_text",
-                "font_type": "MinecraftTen",
-                "anchor_from": "top_left",
-                "anchor_to": "top_left",
-                "offset": [90, 7],
-                "bindings": [
-                  {
-                    "binding_name": "#gathering_button_text"
-                  }
-                ]
-              }
-            },
-            {
-              "caption_and_padding": {
-                "type": "panel",
-                "anchor_from": "top_left",
-                "anchor_to": "top_left",
-                "offset": [90, 19],
-                "size": [ "100%c", "100%c" ],
-                "layer": 14,
-                "controls": [
-                  {
-                    "caption@start.gathering_caption_label": {}
-                  }
-                ]
-              }
-            },
-            { "badge_and_caption@start.badge_and_caption": {} },
-            {
-              "gathering_button@dui:buttons.primary_button": {
-                "size": [ 20, 20 ],
-                "anchor_from": "right_middle",
-                "anchor_to": "right_middle",
-                "offset": [-10, 0],
-                "$button_text_offset": [1, 0],
-                "$pressed_button_name": "button.gathering",
-                "$button_text": "§r>",
-                "$focus_override_right": "play_button",
-                "bindings": [
-                  {
-                    "binding_name": "#gathering_button_enabled",
-                    "binding_name_override": "#enabled"
-                  }
-                ]
-              }
-            }
-          ]
-        }
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          { "spacer@dui:common.vspacer": {} }
+        ]
       }
     ],
     "bindings": [
@@ -390,6 +294,86 @@
         "binding_name_override": "#visible"
       }
     ]
+  },
+
+  "gathering_panel/bottom_pad": {
+    "size": [0, 0]
+  },
+
+  "gathering_panel/horizontal_panel": {
+    "size": ["100%", "100%c"],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": { "filler@dui:common.hfiller": {} }
+      },
+      {
+        "array_name": "controls",
+        "operation": "replace",
+        "control_name": "inner_panel",
+        "value": [
+          {
+            "inner_panel": {
+              "type": "image",
+              "texture": "textures/dui/modal_background_thin",
+              "size": [200, 50],
+              "controls": [
+                {
+                  "event": {
+                    "type": "label",
+                    "text": "#gathering_button_text",
+                    "font_type": "MinecraftTen",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [90, 7],
+                    "bindings": [
+                      { "binding_name": "#gathering_button_text" }
+                    ]
+                  }
+                },
+                {
+                  "caption_and_padding": {
+                    "type": "panel",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [90, 19],
+                    "size": [ "100%c", "100%c" ],
+                    "layer": 14,
+                    "controls": [
+                      { "caption@start.gathering_caption_label": {} }
+                    ]
+                  }
+                },
+                { "badge_and_caption@start.badge_and_caption": {} },
+                {
+                  "gathering_button@dui:buttons.primary_button": {
+                    "size": [ 20, 20 ],
+                    "anchor_from": "right_middle",
+                    "anchor_to": "right_middle",
+                    "offset": [-10, 0],
+                    "$button_text_offset": [1, 0],
+                    "$pressed_button_name": "button.gathering",
+                    "$button_text": "§r>",
+                    "$focus_override_right": "play_button",
+                    "bindings": [
+                      {
+                        "binding_name": "#gathering_button_enabled",
+                        "binding_name_override": "#enabled"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+
+  "gathering_panel/horizontal_panel/pad": {
+    "size": [0, 0]
   },
 
   "badge_and_caption": {
@@ -428,7 +412,7 @@
       }
     ]
   },
-  
+
   "gathering_caption_label": {
     "type": "label",
     "text": "#text",
@@ -450,13 +434,8 @@
     ]
   },
 
-  "gamerpic": {
-    "size": [ 12, 12 ]
-  },
-
-  "alex_icon": {
-    "size": [ 12, 12 ]
-  },
+  "gamerpic": { "size": [13, 13] },
+  "alex_icon": { "size": [13, 13] },
 
   "profile_button_content": {
     "type": "stack_panel",
@@ -466,28 +445,19 @@
       {
         "gamerpic_offset_wrapper": {
           "type": "panel",
-          "size": [ "100%c", "100%c" ],
+          "size": [ "100%cm", "100%" ],
           "controls": [
             {
-              "gamerpic_with_border": {
-                "type": "panel",
-                "size": [ 12, 12 ],
-                "offset": [ -2, 6 ],
-                "controls": [
+              "gamerpic@start.gamerpic": {
+                "$gamerpic_visible": "#show_gamerpic"
+              }
+            },
+            {
+              "alex_icon@start.alex_icon": {
+                "bindings": [
                   {
-                    "gamerpic@start.gamerpic": {
-                      "$gamerpic_visible": "#show_gamerpic"
-                    }
-                  },
-                  {
-                    "alex_icon@start.alex_icon": {
-                      "bindings": [
-                        {
-                          "binding_name": "(not #show_gamerpic)",
-                          "binding_name_override": "#visible"
-                        }
-                      ]
-                    }
+                    "binding_name": "(not #show_gamerpic)",
+                    "binding_name_override": "#visible"
                   }
                 ]
               }
@@ -495,24 +465,12 @@
           ]
         }
       },
+      { "padding_middle@dui:common.hspacer": {} },
       {
-        "padding_middle": {
+        "centered_text": {
           "type": "panel",
-          "size": [ 3, 0 ]
-        }
-      },
-      {
-        "vertically_central_text": {
-          "type": "stack_panel",
-          "orientation": "vertical",
-          "size": [ "100%c", "100%c" ],
+          "size": ["100%c", "100%"],
           "controls": [
-            {
-              "top_padding": {
-                "type": "panel",
-                "size": [ "0px", 6 ]
-              }
-            },
             {
               "profile_button_label": {
                 "type": "label",
@@ -532,21 +490,7 @@
   },
 
   "skin_or_profile_panel": {
-    "type": "panel",
     "size": [ "100%c", "100%c" ],
-    "anchor_from": "bottom_middle",
-    "anchor_to": "bottom_middle",
-    "variables": [
-      {
-        "requires": "($showing_new_player_flow_buttons)",
-        "$anim_type": "@start.anim_main_buttons_panel_alpha"
-      },
-      {
-        "requires": "(not $showing_new_player_flow_buttons)",
-        "$anim_type": 1.0
-      }
-    ],
-    "alpha": "$anim_type",
     "controls": [
       {
         "background": {

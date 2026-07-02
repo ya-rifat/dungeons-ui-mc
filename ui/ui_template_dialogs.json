@@ -2,12 +2,8 @@
   "main_panel_no_buttons": {
     "$show_custom_close_button|default": false,
     "controls": [
-      {
-        "common_panel@common.common_panel": { "$dialog_background": "$custom_background" }
-      },
-      {
-        "title_label@common_dialogs.title_label": {}
-      },
+      { "common_panel@common.common_panel": { "$dialog_background": "$custom_background" } },
+      { "title_label@common_dialogs.title_label": {} },
       {
         "panel_indent": {
           "type": "panel",
@@ -20,9 +16,7 @@
           ]
         }
       },
-      {
-        "close_button@dui:buttons.close_button_dialogs": {}
-      }
+      { "close_button@dui:buttons.close_button_dialogs": {} }
     ]
   }
 }

@@ -1,5 +1,5 @@
 {
-  "namespace": "dui_screen:toast",
+  "namespace": "dui:toast",
 
   "recipe_icon_with_background": {
     "type": "panel",

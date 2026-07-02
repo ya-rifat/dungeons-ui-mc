@@ -326,7 +326,7 @@
             "settings_layout@dui:buttons.settings_content_background": {
               "ignored": "(not $settings_layout)",
               "size": ["100%", 28],
-              "$button_content_panel": "dui_screen:settings.settings_layout"
+              "$button_content_panel": "dui:settings.settings_layout"
             }
           }
         ]
@@ -347,7 +347,7 @@
         "array_name": "controls",
         "operation": "insert_back",
         "value": [
-          {"option_tooltip_02@dui_screen:settings.option_tooltip_panel": {}}
+          { "option_tooltip_02@dui:settings.option_tooltip_panel": {} }
         ]
       }
     ]
@@ -379,7 +379,7 @@
         "array_name": "controls",
         "operation": "insert_back",
         "value": [
-          {"option_tooltip_02@dui_screen:settings.option_tooltip_panel": {}}
+          { "option_tooltip_02@dui:settings.option_tooltip_panel": {} }
         ]
       }
     ]

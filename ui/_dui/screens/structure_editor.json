@@ -1,3 +1,121 @@
 {
-  "namespace": "dui:structure_editor"
+  "namespace": "dui:structure_editor",
+
+  "toggle_panel": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [ "100%", "100%cm + 5px" ],
+    "controls": [
+      {
+        "label@dui:common.wrapped_label": {
+          "$button_text_size": ["100%", 10],
+          "size": [ "fill", "100%c + 5px" ],
+          "$button_text_offset": [0, -1]
+        }
+      },
+      {
+        "toggle@settings_common.option_toggle": {
+          "size": [ 35, "100%sm" ],
+          "$show_option_label": false
+        }
+      }
+    ]
+  },
+
+  "save_spacer@dui:common.hspacer": {
+    "bindings": [
+      {
+        "binding_name": "#save_enabled",
+        "binding_name_override": "#visible"
+      }
+    ]
+  },
+
+  "load_spacer@dui:common.hspacer": {
+    "bindings": [
+      {
+        "binding_name": "#load_enabled",
+        "binding_name_override": "#visible"
+      }
+    ]
+  },
+
+  "export_spacer@dui:common.hspacer": {
+    "bindings": [
+      {
+        "binding_name": "#export_enabled",
+        "binding_name_override": "#visible"
+      }
+    ]
+  },
+
+  "import_spacer@dui:common.hspacer": {
+    "bindings": [
+      {
+        "binding_name": "#import_enabled",
+        "binding_name_override": "#visible"
+      }
+    ]
+  },
+
+  "3d_export_spacer@dui:common.hspacer": {
+    "bindings": [
+      {
+        "binding_name": "#3d_export_enabled",
+        "binding_name_override": "#visible"
+      }
+    ]
+  },
+
+  "factory_message_text": {
+    "type": "panel",
+    "size": [ "100%c", "100%c" ],
+    "anchor_from": "top_middle",
+    "anchor_to": "bottom_middle",
+    "controls": [
+      {
+        "message_label@dui:common.colored_label": {
+          "layer": 7,
+          "alpha": "@structure_editor.anim_save_message_text_alpha",
+          "propagate_alpha": true
+        }
+      }
+    ]
+  },
+
+  "structure_contents": {
+    "type": "panel",
+    "controls": [
+      { "structure_main_content@structure_main_content": {} },
+      {
+        "save_message_factory": {
+          "type": "factory",
+          "control_name": "@structure_editor.save_message_text"
+        }
+      },
+      {
+        "import_message_factory": {
+          "type": "factory",
+          "control_name": "@structure_editor.import_message_text"
+        }
+      },
+      {
+        "import_failed_message_factory": {
+          "type": "factory",
+          "control_name": "@structure_editor.import_failed_message_text"
+        }
+      },
+      { "export_disabled@structure_editor.export_disabled_label": {} }
+    ]
+  },
+
+  "structure_main_content": {
+    "type": "panel",
+    "layer": 2,
+    "controls": [
+      { "structure_renderer@structure_editor.structure_renderer": { "layer": 3 } },
+      { "text_corner@structure_editor.corner_text_panel": { "layer": 3 } },
+      { "progress_panel@structure_editor.progress_panel": { "layer": 3 } }
+    ]
+  }
 }

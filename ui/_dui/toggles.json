@@ -10,15 +10,17 @@
   "template_toggle@common.toggle": {
     "$default_texture|default": "textures/dui/toggles/primary_toggle",
     "$hover_texture|default": "textures/dui/toggles/primary_toggle_hover",
-    "$locked_texture|default": "textures/dui/toggles/primary_toggle_locked",
     "$checked_texture|default": "textures/dui/toggles/primary_toggle_pressed",
     "$checked_hover_texture|default": "textures/dui/toggles/primary_toggle_pressed_hover",
+    "$locked_texture|default": "textures/dui/toggles/primary_toggle_locked",
     "$checked_locked_texture|default": "textures/dui/toggles/primary_toggle_pressed_locked",
     "checked_locked_hover_control": "checked_locked",
     "unchecked_locked_hover_control": "unchecked_locked",
 
     "sound_volume": "$sound_volume",
     "$sound_volume|default": 1.0,
+    "consume_hover_events": "$consume_hover_events",
+    "$consume_hover_events|default": true,
 
     "$is_checked|default": false,
     "$is_hovered|default": false,
@@ -149,9 +151,7 @@
     "type": "panel",
     "$toggle_view_binding_name|default": "custom_toggle",
     "controls": [
-      {
-        "$toggle_view_binding_name@dui:toggles.template_toggle": {}
-      }
+      { "$toggle_view_binding_name@dui:toggles.template_toggle": {} }
     ]
   },
 

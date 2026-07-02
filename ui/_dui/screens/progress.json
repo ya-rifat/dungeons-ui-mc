@@ -1,5 +1,5 @@
 {
-  "namespace": "dui_screen:progress",
+  "namespace": "dui:progress",
 
   "block_loading_animation": {
     "type": "image",
@@ -10,7 +10,7 @@
     "offset": [ 20, -20 ],
     "size": [ 60, 60 ],
     "uv_size": [ 240, 240 ],
-    "uv": "@dui_screen:progress.block_loading_anim"
+    "uv": "@dui:progress.block_loading_anim"
   },
 
   "block_loading_anim": {
@@ -41,7 +41,7 @@
           ]
         }
       },
-      { "block_loading_animation@dui_screen:progress.block_loading_animation": {} },
+      { "block_loading_animation@dui:progress.block_loading_animation": {} },
       {
         "progress@dui:common.colored_mcTen_label": {
           "$text": "#text",

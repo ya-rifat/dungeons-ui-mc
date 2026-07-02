@@ -1,5 +1,5 @@
 {
-  "namespace": "dui_screen:start",
+  "namespace": "dui:start",
 
   "dui_button_stack": {
     "type": "stack_panel",
@@ -22,12 +22,7 @@
           "$button_font_scale_factor": 1.2
         }
       },
-      {
-        "spacer": {
-          "type": "panel",
-          "size": [8, 0]
-        }
-      },
+      { "spacer@dui:common.mhspacer": {} },
       {
         "realms@dui:buttons.secondary_button": {
           "$pressed_button_name": "button.menu_realms",
@@ -41,12 +36,7 @@
           "$button_font_scale_factor": 1.2
         }
       },
-      {
-        "spacer1": {
-          "type": "panel",
-          "size": [8, 0]
-        }
-      },
+      { "spacer1@dui:common.mhspacer": {} },
       {
         "marketplace@dui:buttons.secondary_button": {
           "$pressed_button_name": "button.menu_store",
@@ -59,12 +49,7 @@
           "$button_font_scale_factor": 1.2
         }
       },
-      {
-        "spacer2": {
-          "type": "panel",
-          "size": [8, 0]
-        }
-      },
+      { "spacer2@dui:common.mhspacer": {} },
       {
         "exit@dui:buttons.secondary_button": {
           "$pressed_button_name": "button.menu_exit",
@@ -83,6 +68,7 @@
   "top_button_panel": {
     "type": "stack_panel",
     "orientation": "horizontal",
+    "offset": [0, 3],
     "size": ["100% - 8px", "100% - 7px"],
     "controls": [
       {
@@ -95,7 +81,7 @@
           "$color|default": [1, 1, 1],
           "variables": [
             {
-              "requires": "($toggle_checked_hover or $toggle_unchecked_hover)",
+              "requires": "$is_hovered",
               "$color": [0.38, 0.81, 0.45]
             }
           ],
@@ -107,7 +93,7 @@
           "type": "image",
           "size": [10.5, 10.5],
           "texture": "textures/dui/tick_mark_start_scrn",
-          "visible": "($toggle_checked or $toggle_checked_hover)"
+          "visible": "$is_checked"
         }
       }
     ]
@@ -246,49 +232,6 @@
           "offset": [0, 30],
           "layer": 9,
           "modal": true,
-          "$updated_mappings": [
-            {
-              "from_button_id": "button.menu_select",
-              "to_button_id": "button.menu_select",
-              "mapping_type": "pressed",
-              "consume_event": false
-            },
-            {
-              "from_button_id": "button.menu_ok",
-              "to_button_id": "button.menu_ok",
-              "mapping_type": "focused",
-              "consume_event": false
-            },
-            {
-              "from_button_id": "button.controller_back",
-              "to_button_id": "button.controller_back",
-              "mapping_type": "focused",
-              "ignored": "(not $allow_controller_back_button_mapping)",
-              "consume_event": false
-            },
-            {
-              "ignored": "(not $enable_directional_toggling)",
-              "from_button_id": "button.menu_left",
-              "to_button_id": "$toggle_off_button",
-              "mapping_type": "pressed",
-              "input_mode_condition": "gamepad",
-              "consume_event": false
-            },
-            {
-              "ignored": "(not $enable_directional_toggling)",
-              "from_button_id": "button.menu_right",
-              "to_button_id": "$toggle_on_button",
-              "mapping_type": "pressed",
-              "input_mode_condition": "gamepad",
-              "consume_event": false
-            },
-            {
-              "ignored": "(not $enable_hover_event_mapping)",
-              "to_button_id": "$toggle_hover_event_mapping",
-              "mapping_type": "pressed",
-              "consume_event": false
-            }
-          ],
           "button_mappings": [
             {
               "from_button_id": "button.menu_select",
@@ -319,18 +262,6 @@
               "to_button_id": "button.menu_down",
               "mapping_type": "global",
               "scope": "view"
-            },
-            {
-              "from_button_id": "button.menu_left",
-              "to_button_id": "button.menu_left",
-              "mapping_type": "global",
-              "scope": "view"
-            },
-            {
-              "from_button_id": "button.menu_right",
-              "to_button_id": "button.menu_right",
-              "mapping_type": "global",
-              "scope": "view"
             }
           ],
           "bindings": [
@@ -349,23 +280,50 @@
                 "texture": "textures/dui/buttons/primary_button",
                 "alpha": 0.4,
                 "size": [140, 59],
+                "$radio_toggle_group": true,
+                "$default_texture": "",
+                "$checked_texture": "",
+                "$hover_texture": "textures/dui/buttons/sp_button_hover",
+                "$checked_hover_texture": "textures/dui/buttons/sp_button_hover",
+                "$toggle_content_panel": "dui:start.top_button_panel",
+                "$button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.menu_select",
+                    "mapping_type": "pressed",
+                    "consume_event": false
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.menu_ok",
+                    "mapping_type": "focused",
+                    "consume_event": false
+                  }
+                ],
                 "controls": [
                   {
-                    "play_button_toggle_2@common_toggles.light_template_toggle": {
-                      "size": [0, 0],
+                    "play_button_toggle_2@dui:toggles.template_toggle": {
                       "layer": 0,
-                      "$radio_toggle_group": true,
                       "$toggle_default_state": true,
                       "$toggle_group_forced_index": 0,
                       "sound_volume": 0.0,
-                      "sound_pitch": 0.0,
                       "$toggle_name": "online_offline",
-                      "$button_type_panel": "common.empty_panel",
-                      "$hover_texture_alpha": 0,
-                      "$hover_checked_texture_alpha": 0,
-                      "$default_texture_alpha": 0,
-                      "$default_checked_texture_alpha": 0,
+                      "$toggle_content_panel": "common.empty_panel",
+                      "$hover_texture": "",
+                      "$checked_hover_texture": "",
                       "$button_mappings": [
+                        {
+                          "from_button_id": "button.menu_select",
+                          "to_button_id": "button.menu_select",
+                          "mapping_type": "pressed",
+                          "consume_event": false
+                        },
+                        {
+                          "from_button_id": "button.menu_ok",
+                          "to_button_id": "button.menu_select",
+                          "mapping_type": "pressed",
+                          "consume_event": false
+                        },
                         {
                           "from_button_id": "button.close_submenu",
                           "to_button_id": "button.menu_select",
@@ -375,45 +333,29 @@
                     }
                   },
                   {
-                    "online_toggle@common_toggles.light_text_toggle": {
-                      "$button_type_panel": "dui_screen:start.top_button_panel",
-                      "size": [136, 25],
-                      "offset": [0, 2],
-                      "$radio_toggle_group": true,
-                      "$toggle_group_forced_index": 1,
+                    "online_toggle@dui:toggles.primary_toggle": {
+                      "size": [134, 24],
+                      "offset": [0, 3],
                       "anchor_from": "top_middle",
                       "anchor_to": "top_middle",
+                      "$toggle_group_forced_index": 1,
                       "$button_text": "dui.start.play.online.button",
                       "$toggle_name": "online_offline_toggle",
                       "$toggle_view_binding_name": "online_toggle_state",
-                      "$pressed_no_hover_texture": "textures/dui/buttons/sp_button_hover",
-                      "$pressed_texture": "textures/dui/buttons/sp_button_hover",
-                      "$default_texture_alpha": 0,
-                      "$default_checked_texture_alpha": 0,
-                      "$default_border_visible": false,
-                      "$hover_border_visible": false,
-                      "$button_mappings": "$updated_mappings"
+                      "$consume_hover_events": false
                     }
                   },
                   {
-                    "offline_toggle@common_toggles.light_text_toggle": {
-                      "$button_type_panel": "dui_screen:start.top_button_panel",
-                      "size": [136, 25],
-                      "$radio_toggle_group": true,
-                      "$toggle_group_forced_index": 0,
+                    "offline_toggle@dui:toggles.primary_toggle": {
+                      "size": [134, 24],
+                      "offset": [0, 27.5],
                       "anchor_from": "top_middle",
                       "anchor_to": "top_middle",
-                      "offset": [0, 25],
+                      "$toggle_group_forced_index": 0,
                       "$button_text": "dui.start.play.offline.button",
                       "$toggle_name": "online_offline_toggle",
                       "$toggle_view_binding_name": "offline_toggle_state",
-                      "$pressed_no_hover_texture": "textures/dui/buttons/sp_button_hover",
-                      "$pressed_texture": "textures/dui/buttons/sp_button_hover",
-                      "$default_texture_alpha": 0,
-                      "$default_checked_texture_alpha": 0,
-                      "$default_border_visible": false,
-                      "$hover_border_visible": false,
-                      "$button_mappings": "$updated_mappings"
+                      "$consume_hover_events": false
                     }
                   }
                 ]

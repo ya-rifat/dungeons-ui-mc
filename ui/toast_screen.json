@@ -74,7 +74,7 @@
         "array_name": "controls",
         "operation": "replace",
         "control_name": "recipe_unlocked_icon",
-        "value": { "recipe_unlocked_icon@dui_screen:toast.recipe_icon_with_background": { "$icon_offset": [0, 5] } }
+        "value": { "recipe_unlocked_icon@dui:toast.recipe_icon_with_background": { "$icon_offset": [0, 5] } }
       }
     ]
   },
@@ -207,30 +207,5 @@
 
   "text_stack_panel/title": {
     "size": [ "100%-10px", 10 ]
-  },
-
-  "toast_screen_content": {
-    "type": "panel",
-    "clips_children": true,
-    "factory": {
-      "name": "toast_factory",
-      "control_ids": {
-        "popup": "popup@toast_screen.popup",
-        "chat_popup": "chat_popup@toast_screen.chat_popup",
-        "recipe_unlocked": "recipe_unlocked@toast_screen.recipe_unlocked_pocket_popup",
-        "recipe_unlocked_pocket": "recipe_unlocked_pocket@toast_screen.recipe_unlocked_pocket_popup",
-        "splitscreen_join_popup": "splitscreen_join_popup@toast_screen.splitscreen_join_popup",
-        "formfitting_alpha_toast": "toast_screen.formfitting_alpha_toast",
-        "progress_popup": "progress_popup@toast_screen.party_progress",
-        "party_invite_popup": "party_invite_popup@toast_screen.party_invite_popup",
-        "party_travel_popup_opt_in": "party_travel_popup@toast_screen.party_travel_opt_in",
-        "party_travel_popup_opt_out": "party_travel_popup@toast_screen.party_travel_opt_out",
-        "snackbar": "snackbar@toast_screen.snackbar"
-      }
-    },
-    "controls": [
-      { "content_log_panel@content_log.content_log_panel": {} },
-      { "perf_turtle_panel@perf_turtle.perf_turtle_panel": {} }
-    ]
   }
 }

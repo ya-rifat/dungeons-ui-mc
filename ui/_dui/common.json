@@ -2,7 +2,7 @@
   "namespace": "dui:common",
 
   /*
-    * Spacers & Fillers (Useless) *
+    * Spacers & Fillers *
   */
 
   "spacer": {
@@ -18,6 +18,26 @@
   "hspacer": {
     "type": "panel",
     "size": [5, 0]
+  },
+
+  "mvspacer": {
+    "type": "panel",
+    "size": [0, 8]
+  },
+
+  "mhspacer": {
+    "type": "panel",
+    "size": [8, 0]
+  },
+
+  "lvspacer": {
+    "type": "panel",
+    "size": [0, 10]
+  },
+
+  "lhspacer": {
+    "type": "panel",
+    "size": [10, 0]
   },
 
   "filler": {
@@ -181,7 +201,7 @@
     "$text|default": "",
     "$text_alignment|default": "left",
     "$font_scale_factor|default": 1,
-    "$shadow_offset|default": [0, 1],
+    "$shadow_offset|default": [0, 0.5],
     "$max_size|default": ["default", "default"],
     "$label_bindings|default": [],
     "$localize_label|default": true,
