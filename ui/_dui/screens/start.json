@@ -1,6 +1,43 @@
 {
   "namespace": "dui:start",
 
+  "gathering_text_content": {
+    "type": "stack_panel",
+    "size": [ "100%cm", "100%c" ],
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "offset": [120, -2],
+    "controls": [
+      {
+        "event@dui:common.colored_mcTen_label": {
+          "$text": "#gathering_button_text",
+          "size": ["100%cm", "100%cm + 2px"],
+          "$shadow_offset": [0, 0.5],
+          "$label_bindings": [
+            { "binding_name": "#gathering_button_text" }
+          ]
+        }
+      },
+      { "caption@dui:start.gathering_caption_label": {} }
+    ]
+  },
+
+  "gathering_caption_label": {
+    "type": "label",
+    "text": "#text",
+    "size": [ 90, "default" ],
+    "font_scale_factor": 0.9,
+    "layer": 10,
+    "font_type": "smooth",
+    "bindings": [
+      {
+        "binding_name": "#gathering_countdown_text",
+        "binding_name_override": "#text",
+        "binding_condition": "always_when_visible"
+      }
+    ]
+  },
+
   "dui_button_stack": {
     "type": "stack_panel",
     "size": ["100%c", "100%cm"],

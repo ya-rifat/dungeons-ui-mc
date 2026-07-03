@@ -1,0 +1,8 @@
+{
+  "namespace": "crafting",
+
+  "inventory_screen@crafting.inventory_screen_base": {
+    "$background_alpha": 0.5,
+    "$screen_bg_content": "dui:background.default_dungeons_background"
+  }
+}

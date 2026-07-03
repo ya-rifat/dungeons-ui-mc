@@ -317,41 +317,17 @@
             "inner_panel": {
               "type": "image",
               "texture": "textures/dui/modal_background_thin",
-              "size": [200, 50],
+              "alpha": 0.8,
+              "size": [250, 60],
               "controls": [
-                {
-                  "event": {
-                    "type": "label",
-                    "text": "#gathering_button_text",
-                    "font_type": "MinecraftTen",
-                    "anchor_from": "top_left",
-                    "anchor_to": "top_left",
-                    "offset": [90, 7],
-                    "bindings": [
-                      { "binding_name": "#gathering_button_text" }
-                    ]
-                  }
-                },
-                {
-                  "caption_and_padding": {
-                    "type": "panel",
-                    "anchor_from": "top_left",
-                    "anchor_to": "top_left",
-                    "offset": [90, 19],
-                    "size": [ "100%c", "100%c" ],
-                    "layer": 14,
-                    "controls": [
-                      { "caption@start.gathering_caption_label": {} }
-                    ]
-                  }
-                },
+                { "gathering_text_content@dui:start.gathering_text_content": {} },
                 { "badge_and_caption@start.badge_and_caption": {} },
                 {
                   "gathering_button@dui:buttons.primary_button": {
-                    "size": [ 20, 20 ],
+                    "size": [20, 20],
                     "anchor_from": "right_middle",
                     "anchor_to": "right_middle",
-                    "offset": [-10, 0],
+                    "offset": [-12.5, 0],
                     "$button_text_offset": [1, 0],
                     "$pressed_button_name": "button.gathering",
                     "$button_text": "§r>",
@@ -377,59 +353,12 @@
   },
 
   "badge_and_caption": {
-    "size": ["80%", 30],
-    "offset": [0, -3],
+    "offset": [12.5, 0],
     "modifications": [
       {
         "array_name": "controls",
         "operation": "remove",
         "control_name": "caption_and_padding"
-      }
-    ]
-  },
-
-  "badge_and_caption_animated": {
-    "size": [ "80%", 30 ],
-    "offset": [0, -3],
-    "modifications": [
-      {
-        "array_name": "controls",
-        "operation": "remove",
-        "control_name": "caption_and_padding"
-      }
-    ]
-  },
-
-  "gathering_badge": {
-    "type": "image",
-    "size": [ "237%y", "100%" ],
-    "texture": "textures/ui/hud_tip_text_background",
-    "layer": 20,
-    "bindings": [
-      {
-        "binding_name": "#gathering_badge",
-        "binding_name_override": "#texture"
-      }
-    ]
-  },
-
-  "gathering_caption_label": {
-    "type": "label",
-    "text": "#text",
-    "size": [ 88, "default" ],
-    "layer": 10,
-    "font_type": "smooth",
-    "$gathering_caption_foreground_color|default": "$0_color_format",
-    "color": "$gathering_caption_foreground_color",
-    "bindings": [
-      {
-        "binding_name": "#gathering_countdown_text",
-        "binding_name_override": "#text",
-        "binding_condition": "always_when_visible"
-      },
-      {
-        "binding_name": "#gathering_caption_foreground_color",
-        "binding_name_override": "#color"
       }
     ]
   },
