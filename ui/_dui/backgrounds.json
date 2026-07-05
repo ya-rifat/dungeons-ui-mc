@@ -54,5 +54,41 @@
     "size": ["100%", "100%"],
     "texture": "$ui_background_texture",
     "layer": -100
+  },
+
+  "container_background": {
+    "type": "panel",
+    "$container_background_size|default": [ "100% - 6px", "100% - 6px" ],
+    "$container_background_offset|default": [0, 0],
+    "size": "$container_background_size",
+    "clips_children": true,
+    "controls": [
+      {
+        "filler": {
+          "type": "image",
+          "layer": 0,
+          "texture": "textures/dui_backgrounds/container_filler",
+          "allow_clipping": false
+        }
+      },
+      {
+        "background_image": {
+          "type": "image",
+          "layer": 1,
+          "texture": "textures/dui_backgrounds/container_background",
+          "size": [512, 256],
+          "offset": "$container_background_offset"
+        }
+      },
+      {
+        "border": {
+          "type": "image",
+          "size": [ "100% + 6px", "100% + 6px" ],
+          "layer": 2,
+          "texture": "textures/dui_backgrounds/container_border",
+          "allow_clipping": false
+        }
+      }
+    ]
   }
 }

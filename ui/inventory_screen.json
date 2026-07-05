@@ -2,7 +2,116 @@
   "namespace": "crafting",
 
   "inventory_screen@crafting.inventory_screen_base": {
-    "$background_alpha": 0.5,
+    "$background_alpha": 0.7,
     "$screen_bg_content": "dui:background.default_dungeons_background"
+  },
+
+  "recipe_inventory_screen_content/content_stack_panel": {
+    "size": [327, 166],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "replace",
+        "control_name": "center_fold",
+        "value": {
+          "center_fold@dui:common.hspacer": {
+            "bindings": [
+              {
+                "binding_type": "global",
+                "binding_name": "#is_recipe_book_layout",
+                "binding_name_override": "#visible"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+
+  // Player Inventory
+
+  "player_inventory": {
+    "$dui::dungeons_style": true,
+    "$container_background_offset": [-25, 25]
+  },
+
+  // Common
+
+  "crafting_grid_3x3_with_label/crafting_label": {
+    "alpha": 0
+  },
+
+  "crafting_grid_2x2_with_label/crafting_label": {
+    "alpha": 0
+  },
+
+  "cell_image": {
+    "$dui::dungeons_style|default": false
+  },
+
+  "cell_image_classic": {
+    "$texture|default": "textures/ui/cell_image",
+    "texture": "$texture",
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$texture": "textures/dui/cells/cell_image"
+      }
+    ]
+  },
+
+  "cell_image_normal": {
+    "$texture|default": "textures/ui/cell_image_normal",
+    "texture": "$texture",
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$texture": "textures/dui/cells/cell_image_normal"
+      }
+    ]
+  },
+
+  "cell_image_invert": {
+    "$texture|default": "textures/ui/cell_image_invert",
+    "texture": "$texture",
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$texture": "textures/dui/cells/cell_image_invert"
+      }
+    ]
+  },
+
+  "cell_image_red@crafting.cell_image": {
+    "$texture|default": "textures/ui/cell_image_red",
+    "texture": "$texture",
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$texture": "textures/dui/cells/cell_image_red"
+      }
+    ]
+  },
+
+  "cell_image_selected@common.cell_image": {
+    "$texture|default": "textures/ui/recipe_book_touch_cell_selected",
+    "texture": "$texture",
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$texture": "textures/dui/cells/recipe_book_touch_cell_selected"
+      }
+    ]
+  },
+
+  "cell_image_darkgrey@crafting.cell_image": {
+    "$texture|default": "textures/ui/cell_image_darkgrey",
+    "texture": "$texture",
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$texture": "textures/dui/cells/cell_image_darkgrey"
+      }
+    ]
   }
 }

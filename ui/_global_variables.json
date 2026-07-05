@@ -12,6 +12,7 @@
 
   // not recommended to modify these
   // ended up not using much ;-;
+  "$dui::is_active": true,
   "$settings_primary_color": [0.8, 0.8, 0.8],
 
   // defaults

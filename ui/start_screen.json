@@ -8,8 +8,8 @@
   // some anims
   "title_offset_in": {
     "anim_type": "offset",
-    "from": [-45, -50],
-    "to": [-45, 0],
+    "from": [-60, -50],
+    "to": [-60, 0],
     "duration": 0.5,
     "easing": "out_circ"
   },
