@@ -77,12 +77,152 @@
     "size": [ 3, "100%" ]
   },
 
-  "common_panel": {
+  // Containers //
+
+  "section_heading_label": {
+    "$section_title_color|default": "$title_text_color",
+    "color": "$section_title_color",
     "$dui::dungeons_style|default": false,
     "variables": [
       {
         "requires": "$dui::dungeons_style",
-        "$dialog_background": "dui:background.container_background",
+        "$section_title_color": "$primary_title_color"
+      }
+    ]
+  },
+
+  "layout_template_toggle": {
+    "$dui::dungeons_style|default": false,
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$default_texture": "textures/dui/tabs/TabTop",
+        "$hover_texture": "textures/dui/tabs/TabTopHover",
+        "$pressed_texture": "textures/dui/tabs/TabTopHover",
+        "$pressed_no_hover_texture": "textures/dui/tabs/TabTopHover",
+        "$default_border_visible": false,
+        "$hover_border_visible": false
+      }
+    ]
+  },
+
+  "layout_toggle_content/icon": {
+    "$icon_control_offset|default": [0, -1],
+    "offset": "$icon_control_offset",
+    "$dui::dungeons_style|default": false,
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$icon_control_offset": [0, 2]
+      }
+    ]
+  },
+
+  "layout_toggle": {
+    "$_size|default": [25, 18],
+    "$_offset|default": [0, 0],
+    "size": "$_size",
+    "offset": "$_offset",
+    "$dui::dungeons_style|default": false,
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$_size": [27, 24],
+        "$_offset": [0, -4]
+      }
+    ]
+  },
+
+  "highlight_slot": {
+    "$dui::dungeons_style|default": false,
+    "$texture|default": "textures/ui/highlight_slot",
+    "texture": "$texture",
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$texture": ""
+      }
+    ]
+  },
+
+  "white_border_slot": {
+    "$dui::dungeons_style|default": false,
+    "$texture|default": "textures/ui/focus_border_white",
+    "$size|default": ["100%", "100%"],
+    "size": "$size",
+    "texture": "$texture",
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$texture": "textures/dui/cells/white_border_slot",
+        "$size": ["100% + 2px", "100% + 2px"]
+      }
+    ]
+  },
+
+  "slot_selected": {
+    "$dui::dungeons_style|default": false,
+    "$texture|default": "textures/ui/pocket_ui_highlight_selected_slot",
+    "$size|default": ["100% + 5px", "100% + 5px"],
+    "size": "$size",
+    "texture": "$texture",
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$texture": "textures/dui/cells/white_border_slot",
+        "$size": ["100% + 2px", "100% + 2px"]
+      }
+    ]
+  },
+
+  "container_item": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          { "cell_rarity@dui:containers.cell_rarity": {} }
+        ]
+      }
+    ]
+  },
+
+  "cell_image": {
+    "$dui::dungeons_style|default": false,
+    "$dui::is_hotbar|default": false,
+    "$texture|default": "textures/ui/cell_image",
+    "texture": "$texture",
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$texture": "textures/dui/cells/cell_image"
+      },
+      {
+        "requires": "$dui::is_hotbar",
+        "$texture": "textures/dui/cells/hotbar_cell_image"
+      }
+    ]
+  },
+
+  "cell_image_selected": {
+    "$dui::dungeons_style|default": false,
+    "$texture|default": "textures/ui/recipe_book_touch_cell_selected",
+    "texture": "$texture",
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$texture": "textures/dui/cells/cell_image"
+      }
+    ]
+  },
+
+  "common_panel": {
+    "$dui::dungeons_style|default": false,
+    "$_dialog_background|default": "dui:background.container_background_right",
+    "variables": [
+      {
+        "requires": "$dui::dungeons_style",
+        "$dialog_background": "$_dialog_background",
         "$show_divider": false,
         "$show_close_button": false
       }

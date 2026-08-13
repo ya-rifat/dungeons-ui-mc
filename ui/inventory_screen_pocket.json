@@ -1,0 +1,7 @@
+{
+  "namespace": "crafting_pocket",
+
+  "recipe_inventory_screen_content_pocket": {
+    "$dui::dungeons_style": false
+  }
+}

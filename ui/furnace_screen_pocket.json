@@ -1,0 +1,7 @@
+{
+  "namespace": "furnace_pocket",
+
+  "furnace_panel": {
+    "$dui::dungeons_style": false
+  }
+}

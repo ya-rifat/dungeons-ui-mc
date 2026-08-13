@@ -14,6 +14,7 @@
   // ended up not using much ;-;
   "$dui::is_active": true,
   "$settings_primary_color": [0.8, 0.8, 0.8],
+  "$primary_title_color": [0.8, 0.8, 0.8],
 
   // defaults
   "$dropdown_radio_background_unchecked_color": [ 0, 0, 0, 0 ],

@@ -56,7 +56,28 @@
     "layer": -100
   },
 
-  "container_background": {
+  "container_background_right": {
+    "type": "image",
+    "offset": [0, 1],
+    "size": [178, 170],
+    "texture": "textures/dui_backgrounds/container_right"
+  },
+
+  "container_background_left": {
+    "type": "image",
+    "offset": [0, 1],
+    "size": [148, 170],
+    "texture": "textures/dui_backgrounds/container_left"
+  },
+
+  "container_background_large": {
+    "type": "image",
+    "offset": [0, 1],
+    "size": [329, 170],
+    "texture": "textures/dui_backgrounds/container_large"
+  },
+
+  "container_background": { // unused
     "type": "panel",
     "$container_background_size|default": [ "100% - 6px", "100% - 6px" ],
     "$container_background_offset|default": [0, 0],

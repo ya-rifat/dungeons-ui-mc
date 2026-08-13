@@ -10,6 +10,7 @@
     "ui/_dui/toggles.json",
 
     "ui/_dui/screens/command_block.json",
+    "ui/_dui/screens/containers.json",
     "ui/_dui/screens/progress.json",
     "ui/_dui/screens/settings.json",
     "ui/_dui/screens/start.json",

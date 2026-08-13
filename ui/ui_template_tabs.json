@@ -1,0 +1,8 @@
+{
+  "namespace": "common_tabs",
+
+  "tab_image": {
+    "$_tab_image_offset|default": [0, 0],
+    "offset": "$_tab_image_offset"
+  }
+}
