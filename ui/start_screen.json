@@ -62,7 +62,7 @@
             "skin_panel@start.skin_panel": {
               "anchor_from": "center",
               "anchor_to": "center",
-              "offset": [0, 0],
+              "offset": [0, -35],
               "size": ["50% - 75px", 150]
             }
           }
@@ -76,12 +76,46 @@
       {
         "array_name": "controls",
         "operation": "remove",
+        "control_name": "friendsdrawer_button_panel"
+      },
+      {
+        "array_name": "controls",
+        "operation": "remove",
         "control_name": "main_buttons_and_title_panel"
       },
       {
         "array_name": "controls",
         "operation": "remove",
         "control_name": "skin_panel"
+      }
+    ]
+  },
+
+  "external_link_popup_buttons": {
+    "size": [ "100% - 35px", 30 ],
+    "orientation": "horizontal",
+    "controls": [
+      {
+        "external_browser_button@dui:buttons.primary_button": {
+          "$pressed_button_name": "button.external_browser_button",
+          "size": [ "fill", "100%" ],
+          "$button_text": "$top_button_text",
+          "focus_identifier": "$pressed_button_name"
+        }
+      },
+      {
+        "spacer": {
+          "type": "panel",
+          "size": [8, 0]
+        }
+      },
+      {
+        "back_button_enabled@dui:buttons.primary_button": {
+          "size": [ "30%", "100%" ],
+          "$pressed_button_name": "button.external_browser_popup_close",
+          "$button_text": "$bottom_button_text",
+          "focus_identifier": "$pressed_button_name"
+        }
       }
     ]
   },
@@ -144,6 +178,45 @@
                       "$button_image_texture": "textures/dui/icons/inbox",
                       "$button_image_size": [12, 13]
                     }
+                  }
+                ]
+              }
+            },
+            {
+              "social_btn_padding": {
+                "type": "panel",
+                "size": [ 8, 0 ],
+                "bindings": [
+                  {
+                    "binding_name": "#profile_button_a_visible",
+                    "binding_name_override": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "social_btn": {
+                "type": "panel",
+                "size": [ "100%c", 25 ],
+                "$button_offset": [0, 0],
+                "$text_color": [1, 1, 1],
+                "controls": [
+                  {
+                    "profile_button@dui:buttons.secondary_button": {
+                      "size": ["100%c", 25],
+                      "$size_override": ["100%c + 4px", "100%"],
+                      "$pressed_button_name": "button.friends_drawer",
+                      "$button_content_panel": "dui:start.friendsdrawer_button_content",
+                      "property_bag": {
+                        "#context": "start"
+                      }
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#profile_button_a_visible",
+                    "binding_name_override": "#visible"
                   }
                 ]
               }
@@ -419,6 +492,7 @@
   },
 
   "skin_or_profile_panel": {
+    "offset": [0, 25],
     "size": [ "100%c", "100%c" ],
     "controls": [
       {
@@ -484,8 +558,7 @@
       }
     ],
     "anchor_from": "top_middle",
-    "anchor_to": "top_middle",
-    "offset": [0, -20]
+    "anchor_to": "top_middle"
   },
 
   "skin_viewer_panel/paper_doll_panel/paper_doll": {

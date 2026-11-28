@@ -1,6 +1,42 @@
 {
   "namespace": "dui:start",
 
+  "friendsdrawer_button_content@friendsbutton.friendsdrawer_button_content": {
+    "$social_icon_offset": [0, 5],
+    "controls": [
+      { "social_factory_stackpanel@$social_factory_stackpanel_control": {} },
+      {
+        "spacer": {
+          "type": "panel",
+          "size": [3, 0]
+        }
+      },
+      {
+        "text_wrapper": {
+          "type": "panel",
+          "size": [ "100%c", "100%" ],
+          "controls": [
+            {
+              "profile_button_label@common_buttons.new_ui_binding_button_label": {
+                "layer": 1,
+                "offset": [0, -1],
+                "font_scale_factor": 1.2,
+                "font_type": "smooth",
+                "shadow": false,
+                "$button_text_binding_type": "global",
+                "$button_text_size": [ "default", "default" ],
+                "$button_text_max_size": [ "default", 20 ],
+                "$button_binding_condition": "none",
+                "$button_text_grid_collection_name": "",
+                "$button_text": "#social_button_text"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
   "gathering_text_content": {
     "type": "stack_panel",
     "size": [ "100%cm", "100%c" ],
@@ -45,6 +81,7 @@
     "anchor_from": "bottom_right",
     "anchor_to": "bottom_right",
     "layer": 15,
+    "$button_image_offset": [0, 2],
     "offset": "@start.button_stack_offset_in",
     "controls": [
       {
@@ -67,7 +104,7 @@
           "$button_type": "image_text",
           "$button_image_texture": "textures/dui/icons/realms",
           "$button_image_size": [8, 10],
-          "$button_image_offset": [0, 1],
+          "$button_image_offset": [0, 2],
           "$button_text": "menu.realms",
           "$button_font_type": "smooth",
           "$button_font_scale_factor": 1.2
@@ -109,20 +146,29 @@
     "size": ["100% - 8px", "100% - 7px"],
     "controls": [
       {
-        "button_text": {
-          "type": "label",
-          "size": ["fill", "default"],
-          "text": "$button_text",
-          "font_type": "smooth",
-          "font_scale_factor": 1.2,
-          "$color|default": [1, 1, 1],
-          "variables": [
+        "text_wrapper": {
+          "type": "panel",
+          "size": ["fill", "100%c"],
+          "controls": [
             {
-              "requires": "$is_hovered",
-              "$color": [0.38, 0.81, 0.45]
+              "button_text": {
+                "type": "label",
+                "size": ["100%", "default"],
+                "text": "$button_text",
+                "font_type": "smooth",
+                "offset": [0, -2],
+                "font_scale_factor": 1.2,
+                "$color|default": [1, 1, 1],
+                "variables": [
+                  {
+                    "requires": "$is_hovered",
+                    "$color": [0.38, 0.81, 0.45]
+                  }
+                ],
+                "color": "$color"
+              }
             }
-          ],
-          "color": "$color"
+          ]
         }
       },
       {
@@ -175,7 +221,7 @@
           "anchor_to": "top_middle",
           "size": ["100%c", "100%cm"],
           "orientation": "horizontal",
-          "offset": [0, 7],
+          "offset": [0, 5.5],
           "controls": [
             {
               "online_game": {
@@ -217,7 +263,7 @@
                   {
                     "divider_image": {
                       "type": "image",
-                      "offset": [-1, 0],
+                      "offset": [-1, 1.5],
                       "texture": "textures/dui/divider_start_scrn",
                       "size": [2, 12]
                     }
@@ -241,6 +287,7 @@
                   {
                     "divider_image": {
                       "type": "image",
+                      "offset": [0, 2],
                       "texture": "textures/dui/up_arrow_start_scrn",
                       "size": [10, 10]
                     }

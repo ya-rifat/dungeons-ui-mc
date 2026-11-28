@@ -480,8 +480,27 @@
     "$hotbar_renderer_size": [ 22, 22 ]
   },
 
+  "hotbar_slots_renderer": {
+    "ignored": true
+  },
+
   "gui_hotbar_grid_item": {
-    "size": [24, 22]
+    "size": [24, 22],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "hotbar_bg": {
+              "type": "image",
+              "size": [22, 22],
+              "texture": "textures/ui/hotbar_bg"
+            }
+          }
+        ]
+      }
+    ]
   },
 
   "centered_gui_elements_at_bottom_middle/heart_rend": {

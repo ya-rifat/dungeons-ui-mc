@@ -1,5 +1,4 @@
-dui.version=Dungeons UI v - 0.2.1
-dui.description=Remake of Minecraft Dungeons UI for Minecraft Bedrock\n- Made by @ya_rifat\n- Version 0.2.1\nTo use animated background, activate the Animated Background pack and keep that above this pack\n
+dui.version=Dungeons UI v - 0.2.2
 
 ## Chat Screen
 dui.chat.coordinates.toggle=Coordinates

@@ -7,28 +7,28 @@
     ]
   },
   "header": {
-    "name": "dui.version",
-    "description": "dui.description",
+    "name": "Dungeons UI v - 0.2.2",
+    "description": "§pReload Minecraft after activating this pack§r\nRemake of Minecraft Dungeons UI for Minecraft Bedrock\n- Made by @ya_rifat\n- Version 0.2.2\nTo use animated background, activate the Animated Background pack and keep that above this pack\n",
     "min_engine_version": [
       1,
       21,
       0
     ],
-    "uuid": "4d02277c-51a8-4bed-908a-007a52c80f6f",
+    "uuid": "7d1982db-37d5-43af-ad1e-87d6b0ad6cc2",
     "version": [
       0,
       2,
-      1
+      2
     ]
   },
   "modules": [
     {
       "type": "resources",
-      "uuid": "a5c83427-b507-424a-8cce-8086f23678ff",
+      "uuid": "8f16184f-509b-4083-831e-270baf0505e0",
       "version": [
         0,
         2,
-        1
+        2
       ]
     }
   ]

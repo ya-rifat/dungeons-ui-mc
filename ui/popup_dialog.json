@@ -24,6 +24,13 @@
     ]
   },
 
+  "form_fit_screen_with_title_and_close_and_bottom_buttons": {
+    "$window_type": "common.dialog_background_hollow_2",
+    "$panel_size": [325, 150],
+    "$content_offset": [ 0, 0 ],
+    "$lower_size": [ "100%sm", 42 ]
+  },
+
   "form_fit_screen_with_title_and_close/panel_content": {
     "modifications": [
       {

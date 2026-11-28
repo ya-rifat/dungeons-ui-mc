@@ -27,6 +27,11 @@
     "$button_shadow_custom": true
   },
 
+  "social_button_stackpanel/image_panel/social_icon": {
+    "$social_icon_offset|default": [0, 0],
+    "offset": "$social_icon_offset"
+  },
+
   "social_button_stackpanel@friendsbutton.friendsdrawer_persona_icons":{
     "$social_icon_image|default": "#social_icon_hovered"
   },
